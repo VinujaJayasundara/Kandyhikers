@@ -8,29 +8,25 @@ import type { Catalog, Category, Place } from "./explore";
 import { photoCredits } from "./photoCredits";
 
 const categories: Category[] = [
-  { id: "cultural", name: "Cultural Tourism", tagline: "The Cultural Triangle and more: ancient cities, cave temples and sacred relics.", color: "red", icon: "landmark" },
-  { id: "eco", name: "Eco Tourism", tagline: "Rainforests, cloud forests and wild mountain ranges, explored gently.", color: "teal", icon: "leaf" },
-  { id: "community", name: "Community-Based Tourism", tagline: "Stay, cook and walk with village families, on their terms.", color: "rose", icon: "users" },
+  { id: "cultural", name: "Culture & Temples", tagline: "The Cultural Triangle and more: ancient cities, cave temples and sacred relics.", color: "red", icon: "landmark" },
+  { id: "eco", name: "Nature & Rainforests", tagline: "Rainforests, cloud forests and wild mountain ranges, explored gently.", color: "teal", icon: "leaf" },
+  { id: "community", name: "Village Life", tagline: "Stay, cook and walk with village families, on their terms.", color: "rose", icon: "users" },
   {
     id: "sports",
-    name: "Sports Tourism",
-    tagline: "Rafting, diving and paragliding: adventure on the water and in the air.",
+    name: "Water Adventures",
+    tagline: "White-water rafting, river safaris, diving and snorkeling.",
     color: "blue",
     icon: "waves",
-    groups: [
-      { id: "water", name: "Water" },
-      { id: "air", name: "Air" },
-    ],
   },
-  { id: "hikes", name: "Hikes", tagline: "Ridges, summits and tea-country trails, led by local guides.", color: "leaf", icon: "mountain" },
-  { id: "gems", name: "Gems", tagline: "See how Sri Lanka's sapphires are mined, cut and polished.", color: "violet", icon: "gem" },
-  { id: "spices", name: "Spices", tagline: "Spice gardens and cinnamon estates: smell, taste and learn.", color: "amber", icon: "sprout" },
-  { id: "handicrafts", name: "Handicrafts", tagline: "Masks, brass, lace and batik, made by families who've done it for generations.", color: "fuchsia", icon: "palette" },
+  { id: "hikes", name: "Hiking", tagline: "Ridges, summits and tea-country trails, led by local guides.", color: "leaf", icon: "mountain" },
+  { id: "gems", name: "Gems & Mining", tagline: "See how Sri Lanka's sapphires are mined, cut and polished.", color: "violet", icon: "gem" },
+  { id: "spices", name: "Spice Gardens", tagline: "Spice gardens and cinnamon estates: smell, taste and learn.", color: "amber", icon: "sprout" },
+  { id: "handicrafts", name: "Arts & Crafts", tagline: "Masks, brass, lace and batik, made by families who've done it for generations.", color: "fuchsia", icon: "palette" },
   { id: "waterfalls", name: "Waterfalls", tagline: "The island's tallest and most beautiful falls, from Ella to Horton Plains.", color: "sky", icon: "droplets" },
   { id: "caves", name: "Caves", tagline: "Legendary caves and hidden pools, reached on foot.", color: "stone", icon: "flashlight" },
-  { id: "safaris", name: "Safaris", tagline: "Leopards, elephants and birdlife. Pick one park or several.", color: "ochre", icon: "binoculars" },
+  { id: "safaris", name: "Wildlife Safaris", tagline: "Leopards, elephants and birdlife. Pick one park or several.", color: "ochre", icon: "binoculars" },
   { id: "beaches", name: "Beaches", tagline: "Surf bays, quiet coves and reefs on the south and east coasts.", color: "orange", icon: "palm" },
-  { id: "untouched", name: "Untouched Destinations", tagline: "Rare cultural and jungle experiences most travellers never see.", color: "olive", icon: "compass" },
+  { id: "untouched", name: "Hidden Sri Lanka", tagline: "Rare cultural and jungle experiences most travellers never see.", color: "olive", icon: "compass" },
 ];
 
 /** Places that open an existing trip page (image, duration and seasonal badge come from the trip). */
@@ -86,16 +82,11 @@ const places: Place[] = [
   { id: "heeloya-village", name: "Heeloya Village Experience (Knuckles)", category: "community", region: "hills", duration: "1–2 days", blurb: "Stay with a farming village in the Knuckles valley: paddy fields, river walks and home-cooked meals with your hosts.", image: IMG.devilsVillage },
   { id: "sigiriya-village", name: "Sigiriya Village Experience", category: "community", region: "triangle", duration: "Half day", blurb: "A village walk, a bullock-cart ride and farm-to-table cooking with a local family near Sigiriya." },
 
-  // Sports: water
-  { id: "white-water-rafting", name: "White-water rafting", category: "sports", group: "water", region: "hills", duration: "Half day", blurb: "Grade 2–3 rapids on the Kelani River at Kitulgala, with trained rafting crews." },
-  { id: "boat-safaris", name: "Boat safaris", category: "sports", group: "water", region: "south", duration: "Half day", blurb: "Mangrove and river safaris (Madu Ganga, Bentota) for crocodiles, monitor lizards and birds." },
-  tripPlace("sri-lanka-diving-experience", "sports", { name: "Scuba diving", group: "water", region: "south" }),
-  { id: "snorkeling", name: "Snorkeling", category: "sports", group: "water", region: "east", duration: "Half day", blurb: "Clear, shallow reefs at Pigeon Island (east) and Hikkaduwa (south), depending on the season.", image: IMG.coral },
-  // Sports: air
-  { id: "paragliding", name: "Paragliding", category: "sports", group: "air", region: "hills", duration: "Half day", blurb: "Tandem flights with licensed pilots over the hill country, weather permitting." },
-  { id: "hot-air-ballooning", name: "Hot air ballooning", category: "sports", group: "air", region: "triangle", duration: "Half day", blurb: "Sunrise balloon flights over the jungle, lakes and rock fortresses of the Cultural Triangle." },
-  { id: "paramotoring", name: "Paramotoring", category: "sports", group: "air", region: "south", duration: "Half day", blurb: "Powered paraglider flights along the coast with a certified pilot." },
-  { id: "skydiving", name: "Skydiving", category: "sports", group: "air", duration: "Full day", blurb: "Tandem skydives on special event days, run by licensed operators. Ask us for the next dates." },
+  // Water adventures
+  { id: "white-water-rafting", name: "White-water rafting", category: "sports", region: "hills", duration: "Half day", blurb: "Grade 2–3 rapids on the Kelani River at Kitulgala, with trained rafting crews." },
+  { id: "boat-safaris", name: "Boat safaris", category: "sports", region: "south", duration: "Half day", blurb: "Mangrove and river safaris (Madu Ganga, Bentota) for crocodiles, monitor lizards and birds." },
+  tripPlace("sri-lanka-diving-experience", "sports", { name: "Scuba diving", region: "south" }),
+  { id: "snorkeling", name: "Snorkeling", category: "sports", region: "east", duration: "Half day", blurb: "Clear, shallow reefs at Pigeon Island (east) and Hikkaduwa (south), depending on the season.", image: IMG.coral },
 
   // Hikes: every hike already on the site
   ...trips.filter((t) => t.category === "hiking").map((t) => tripPlace(t.slug, "hikes")),

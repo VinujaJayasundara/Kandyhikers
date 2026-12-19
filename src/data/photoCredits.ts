@@ -55,38 +55,6 @@ export const photoCredits: Record<string, PhotoCredit> = {
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Madu_Ganga,_Sri_Lanka.jpg"
   },
-  "/images/commons/paragliding.jpg": {
-    "title": "Paragliding with a child, Haute-Savoie, France",
-    "author": "Yann Forget",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Paragliding_with_a_child,_Haute-Savoie,_France.jpg",
-    "note": "Illustrative photo, taken in France"
-  },
-  "/images/commons/hot-air-ballooning.jpg": {
-    "title": "Hot air balloon at sunrise over Cappadocia, Turkey",
-    "author": "MusikAnimal",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Hot_air_balloon_at_sunrise_over_Cappadocia,_Turkey.JPG",
-    "note": "Illustrative photo, taken in Cappadocia, Turkey"
-  },
-  "/images/commons/paramotoring.jpg": {
-    "title": "Paramotor - Dudek Paragliders",
-    "author": "Radoslaw Ziomber",
-    "licence": "CC BY-SA 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Paramotor_-_Dudek_Paragliders.jpg",
-    "note": "Illustrative photo"
-  },
-  "/images/commons/skydiving.jpg": {
-    "title": "Skydive Tandem jump",
-    "author": "SkydivePhoto",
-    "licence": "CC0",
-    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Skydive_Tandem_jump.jpg",
-    "note": "Illustrative photo"
-  },
   "/images/commons/ratnapura-gems.jpg": {
     "title": "Hand-sorting washed gem gravel, Pelmadulla, Sri Lanka (2026)",
     "author": "Ilyes Makria / Joalys",

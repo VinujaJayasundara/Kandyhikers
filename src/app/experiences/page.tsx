@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import { IMG } from "@/data/trips";
 import { regions } from "@/data/destinations";
 import { site } from "@/data/site";
-import { getCatalog, toPlaceCard } from "@/lib/explore";
+import { getCatalog, sampleTripCards, toPlaceCard } from "@/lib/explore";
+import { SampleTrips } from "@/components/planner/SampleTrips";
 import { TopicCards } from "@/components/CategoryTiles";
 import { lite } from "@/data/explore";
 import { PageHero, Tag } from "@/components/ui";
@@ -39,10 +40,22 @@ export default async function ExperiencesPage() {
           We plan the route and send you a custom quote.
         </p>
         <p className="mt-2 max-w-xl text-sm font-semibold text-white">{site.pickup.line}</p>
+        <p className="mt-1 max-w-xl text-sm text-white/85">Free, no-obligation quote. We usually reply within a few hours.</p>
       </PageHero>
-      <section className="mx-auto max-w-[1400px] px-3 pt-10 sm:px-6 sm:pt-14">
+      <section id="sample-trips" className="mx-auto max-w-[1400px] scroll-mt-24 px-3 pt-10 sm:px-6 sm:pt-14">
+        <Tag>Not sure where to start?</Tag>
+        <h2 className="display mt-4 text-4xl text-moss-dark sm:text-5xl">Start from a sample trip</h2>
+        <p className="mt-3 max-w-xl text-sm text-muted">
+          Use one as it is, or add it to your trip and change anything: swap places, add days, slow it down.
+        </p>
+        <div data-reveal-children className="mt-8">
+          <SampleTrips trips={sampleTripCards(catalog)} categories={cats} />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1400px] px-3 pt-14 sm:px-6 sm:pt-20">
         <Tag>{cats.length} topics</Tag>
-        <h2 className="display mt-4 text-4xl text-moss-dark sm:text-5xl">Choose a topic</h2>
+        <h2 className="display mt-4 text-4xl text-moss-dark sm:text-5xl">Or choose by topic</h2>
         <p className="mt-3 max-w-xl text-sm text-muted">
           Each topic has its own places to pick from, just like choosing the parks on a safari.
         </p>

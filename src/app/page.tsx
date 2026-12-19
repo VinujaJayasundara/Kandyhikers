@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ShieldCheck, Users, Leaf, Compass, Plane, MapPinned, HeartHandshake, SlidersHorizontal, MessageCircle } from "lucide-react";
-import { IMG, getTrip, hiddenTrips, toCard } from "@/data/trips";
+import { IMG, getTrip, toCard } from "@/data/trips";
 import { site, whatsappLink } from "@/data/site";
-import { ButtonLink, Tag, TripCard, TripPhotoCard } from "@/components/ui";
+import { ButtonLink, Tag, TripPhotoCard } from "@/components/ui";
 import { CategoryTiles } from "@/components/CategoryTiles";
 import { getCatalog, tripCategoryMap } from "@/lib/explore";
 import { Accordion } from "@/components/Accordion";
@@ -195,6 +195,7 @@ export default async function Home() {
               <p className="text-center">
                 <span className="block text-[11px] uppercase tracking-widest text-white/70">Pricing</span>
                 <span className="font-display text-lg font-extrabold uppercase">Price on request</span>
+                <span className="block text-[11px] text-white/70">Free quote · reply within hours</span>
               </p>
               <Link
                 href="/contact"
@@ -251,26 +252,12 @@ export default async function Home() {
           <div data-reveal className="mt-10">
             <CategoryTiles catalog={catalog} />
           </div>
-          <div className="mt-8 text-center">
+          <div className="mt-8 flex flex-wrap justify-center gap-2">
             <ButtonLink href="/experiences">Browse everything &amp; build a custom trip</ButtonLink>
+            <ButtonLink href="/experiences#sample-trips" variant="outline">See sample trips</ButtonLink>
           </div>
         </section>
       </div>
-
-      {/* ───── Hidden Sri Lanka: lesser-known tours (trips with `hidden` in trips.ts) ───── */}
-      <section id="hidden-sri-lanka" className="mx-auto max-w-[1400px] scroll-mt-24 px-3 py-14 sm:px-6 sm:py-20">
-        <Tag>Off the beaten path</Tag>
-        <h2 className="display mt-4 max-w-3xl text-4xl text-moss-dark sm:text-5xl">Hidden Sri Lanka – Off the Beaten Path</h2>
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-          Rare cultural and jungle experiences most travelers never see. Every visit is arranged with, and led by, the
-          communities themselves.
-        </p>
-        <div data-reveal-children className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {hiddenTrips().map((t) => (
-            <TripCard key={t.slug} trip={toCard(t)} categories={tripCats[t.slug]} />
-          ))}
-        </div>
-      </section>
 
       {/* ───── How it works — stacked cards ───── */}
       <section className="mx-auto max-w-[1400px] px-3 py-14 sm:px-6 sm:py-20">
@@ -349,6 +336,23 @@ export default async function Home() {
             radius={26}
           />
         </div>
+
+        {/* Collage of guests with {site.leadGuide} */}
+        <figure data-reveal className="mx-auto mt-12 max-w-3xl">
+          <div className="overflow-hidden rounded-[var(--radius-panel)] bg-white p-2 shadow-xl ring-1 ring-line sm:p-3">
+            <Image
+              src="/images/guests/guests-collage.jpg"
+              alt={`Collage of Kandy Hikers guests from around the world with ${site.leadGuide}, at tea estates, waterfalls and lakes in Sri Lanka`}
+              width={1400}
+              height={1400}
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="h-auto w-full rounded-[calc(var(--radius-panel)-0.5rem)]"
+            />
+          </div>
+          <figcaption className="mt-3 text-center text-sm text-muted">
+            {site.leadGuide} with guests from around the world, at tea estates, waterfalls and lakes across Sri Lanka.
+          </figcaption>
+        </figure>
       </section>
 
       {/* ───── Packing guide (accordion) ───── */}

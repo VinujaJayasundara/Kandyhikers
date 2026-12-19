@@ -11,6 +11,7 @@ import { getTrip, regionsOf } from "@/data/trips";
 import { regions } from "@/data/destinations";
 import { lite, type Catalog, type CategoryLite, type Place, type PlaceCardData, type PlaceDetails } from "@/data/explore";
 import { placeDetails } from "@/data/placeDetails";
+import { sampleTrips } from "@/data/sampleTrips";
 
 export const EXPLORE_TAG = "explore";
 
@@ -105,4 +106,15 @@ export function tripCategoryMap({ categories, places }: Catalog): Record<string,
     }
   }
   return out;
+}
+
+/** Sample trips with their places resolved from the catalog (missing places are skipped). */
+export function sampleTripCards({ places }: Catalog) {
+  return sampleTrips.map((t) => ({
+    ...t,
+    places: t.places.flatMap((id) => {
+      const p = places.find((x) => x.id === id);
+      return p ? [{ id: p.id, name: p.name, category: p.category }] : [];
+    }),
+  }));
 }

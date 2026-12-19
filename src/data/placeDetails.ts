@@ -157,7 +157,7 @@ export const placeDetails: Record<string, PlaceDetails> = {
     tips: ["Easy to combine with Sigiriya or Dambulla", "Tell us about any dietary needs; meals are vegetarian-friendly"],
   },
 
-  /* ───────── Sports: water ───────── */
+  /* ───────── Water adventures ───────── */
   "white-water-rafting": {
     overview:
       "Kitulgala, on the Kelani River, is Sri Lanka's best-known rafting spot. A typical run covers about 5 km of grade 2–3 rapids through forest, with calm stretches in between for a swim. Trained rafting crews give a safety briefing first, with helmets and life jackets for everyone.",
@@ -200,60 +200,6 @@ export const placeDetails: Record<string, PlaceDetails> = {
     bestTime: "East coast: May to September. South coast: November to April.",
     fromKandy: "About 4 hours to Trincomalee, or 3.5–4 hours to Hikkaduwa",
     tips: ["Please don't touch or stand on the coral", "Use reef-safe sun cream", "Masks and fins can be rented on site"],
-  },
-
-  /* ───────── Sports: air ───────── */
-  paragliding: {
-    overview:
-      "Tandem paragliding flights with a licensed pilot over the hill country: green valleys, tea estates and ridges below you. No experience is needed, as the pilot flies and you enjoy the view. Flights depend completely on the wind and weather on the day.",
-    highlights: [
-      "Tandem flight with a licensed pilot",
-      "Views over valleys and tea country",
-      "No experience needed",
-      "Photos and video from the air (with most operators)",
-    ],
-    bestTime: "Drier months with steady winds. We check conditions with the pilots before booking.",
-    fromKandy: "Depends on the take-off site that is flying",
-    tips: ["Keep a spare day in case the weather changes", "Operators set weight and age limits", "Wear closed shoes"],
-  },
-  "hot-air-ballooning": {
-    overview:
-      "A sunrise balloon flight over the Cultural Triangle. Drift over jungle, lakes, paddy fields and villages, with the rock fortress of Sigiriya and the hills in the distance. Flights usually last about an hour, followed by a celebration on landing.",
-    highlights: [
-      "Sunrise from the air",
-      "Views of jungle, lakes and paddy fields",
-      "Sigiriya rock on the horizon",
-      "Wildlife and elephants are sometimes seen from above",
-    ],
-    bestTime: "Usually run in the drier months. Flights only go in calm weather.",
-    fromKandy: "About 2.5 hours (pickups are very early, so stay near Sigiriya or Dambulla the night before)",
-    tips: ["Pickup is usually before dawn", "Book ahead: places are limited", "Bring a light jacket for the early morning"],
-  },
-  paramotoring: {
-    overview:
-      "Paramotoring is paragliding with a small engine on the pilot's back, so you can take off from flat ground and fly low along beaches, lagoons and coastline. Tandem flights are run by certified pilots, and like all flying they depend on the weather.",
-    highlights: [
-      "Low flights along the coastline",
-      "Views over lagoons, beaches and fishing villages",
-      "Tandem flight with a certified pilot",
-      "Short and exciting: about 15–20 minutes in the air",
-    ],
-    bestTime: "Calm, dry days. We confirm with the operator first.",
-    fromKandy: "Depends on the operator's flying site",
-    tips: ["Keep a spare day in case of wind or rain", "Operators set weight and age limits"],
-  },
-  skydiving: {
-    overview:
-      "Skydiving in Sri Lanka is rare and only happens on special event days, run by licensed operators. If a date matches your trip, a tandem jump gives you a free fall over the island strapped to an experienced instructor. Ask us and we'll check what is coming up.",
-    highlights: [
-      "Tandem jump with an experienced instructor",
-      "Free fall, then a slow parachute ride down",
-      "Views of the coast or the plains",
-      "A very rare experience in Sri Lanka",
-    ],
-    bestTime: "Only on announced event dates.",
-    fromKandy: "Depends on the event location",
-    tips: ["Dates are limited, so ask us early", "Operators set strict health, weight and age rules"],
   },
 
   /* ───────── Gems ───────── */
