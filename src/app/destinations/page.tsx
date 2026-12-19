@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { IMG, tripsFor } from "@/data/trips";
+import { kindOf } from "@/data/catalog";
+import { site } from "@/data/site";
+import { KindLegend, kindStyle } from "@/components/KindBadge";
 import { places, regions, seasons, type Region } from "@/data/destinations";
 import { ButtonLink, PageHero, Tag } from "@/components/ui";
 import { DestinationMap } from "./DestinationMap";
@@ -13,11 +16,19 @@ export const metadata: Metadata = {
 
 const months = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const seasonStyle = ["bg-paper", "bg-moss-light/60", "bg-moss"];
+// One hue, light → dark. The light step also gets an outline so its cells stay visible on the card.
+const seasonStyle = ["bg-season-off ring-1 ring-inset ring-field/40", "bg-season-good", "bg-season-best"];
 const seasonLabel = ["Wetter / off-season", "Good", "Best"];
 
+// Hikes first, then tours, so the two colours group together.
+const sortedTripsFor = (p: (typeof places)[number]) =>
+  tripsFor(p).sort((a, b) => Number(kindOf(a.category) === "tour") - Number(kindOf(b.category) === "tour"));
+
 const placeTrips = Object.fromEntries(
-  places.map((p) => [p.slug, tripsFor(p).map((t) => ({ slug: t.slug, title: t.title, duration: t.duration, difficulty: t.difficulty }))]),
+  places.map((p) => [
+    p.slug,
+    sortedTripsFor(p).map((t) => ({ slug: t.slug, title: t.title, duration: t.duration, difficulty: t.difficulty, kind: kindOf(t.category) })),
+  ]),
 );
 
 export default function DestinationsPage() {
@@ -25,8 +36,8 @@ export default function DestinationsPage() {
     <>
       <PageHero image={IMG.pekoeTrail} eyebrow="Destinations" title="Where we'll take you">
         <p className="mt-4 max-w-xl text-white/85">
-          Every trip starts from Kandy, in the middle of the island. From here it&apos;s an hour to the cloud forest
-          and a morning&apos;s drive to the coast.
+          Our base is Kandy, in the middle of the island: an hour to the cloud forest and a morning&apos;s drive to
+          the coast. {site.pickup.line}
         </p>
       </PageHero>
 
@@ -45,11 +56,14 @@ export default function DestinationsPage() {
                 <Tag>{inRegion.length} {inRegion.length === 1 ? "place" : "places"}</Tag>
                 <h2 className="display mt-4 text-4xl text-moss-dark sm:text-5xl">{regions[r].label}</h2>
               </div>
-              <p className="max-w-sm text-sm text-muted">{regions[r].blurb}</p>
+              <div className="max-w-sm">
+                <p className="text-sm text-muted">{regions[r].blurb}</p>
+                <KindLegend className="mt-3 text-muted sm:justify-end" />
+              </div>
             </div>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div data-reveal-children className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {inRegion.map((p) => {
-                const list = tripsFor(p);
+                const list = sortedTripsFor(p);
                 return (
                   <article key={p.slug} id={p.slug} className="flex scroll-mt-24 flex-col overflow-hidden rounded-[var(--radius-panel)] bg-card">
                     <div className="relative aspect-[16/10]">
@@ -69,8 +83,9 @@ export default function DestinationsPage() {
                           <li key={t.slug}>
                             <Link
                               href={`/experiences/${t.slug}`}
-                              className="inline-block rounded-full bg-paper px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-moss hover:text-white"
+                              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${kindStyle[kindOf(t.category)].soft} ${kindStyle[kindOf(t.category)].hover}`}
                             >
+                              <span className="font-bold uppercase tracking-wider opacity-80">{kindOf(t.category) === "hike" ? "Hike" : "Tour"}</span>
                               {t.title}
                             </Link>
                           </li>
@@ -87,7 +102,7 @@ export default function DestinationsPage() {
 
       {/* When to go */}
       <section className="mx-auto max-w-[1400px] px-3 py-14 sm:px-6 sm:py-20">
-        <div id="when-to-go" className="scroll-mt-24 rounded-[var(--radius-panel)] bg-card p-6 sm:p-10">
+        <div data-reveal id="when-to-go" className="scroll-mt-24 rounded-[var(--radius-panel)] bg-card p-6 sm:p-10">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <Tag>When to go</Tag>
@@ -100,7 +115,7 @@ export default function DestinationsPage() {
             <ul className="flex flex-wrap gap-4 text-xs text-muted">
               {seasonLabel.map((l, i) => (
                 <li key={l} className="flex items-center gap-2">
-                  <span className={`h-3 w-3 rounded-sm ${seasonStyle[i]} ${i === 0 ? "border border-line" : ""}`} /> {l}
+                  <span className={`h-3 w-3 rounded-sm ${seasonStyle[i]}`} /> {l}
                 </li>
               ))}
             </ul>
@@ -135,10 +150,10 @@ export default function DestinationsPage() {
           <p className="mt-4 text-xs text-muted">General guide only. Weather varies year to year, so ask us before you book.</p>
         </div>
 
-        <div className="mt-3 flex flex-col items-start justify-between gap-6 rounded-[var(--radius-panel)] bg-moss p-8 text-white sm:flex-row sm:items-center sm:p-10">
+        <div data-reveal className="mt-3 flex flex-col items-start justify-between gap-6 rounded-[var(--radius-panel)] bg-moss p-8 text-white sm:flex-row sm:items-center sm:p-10">
           <div>
             <h2 className="display text-3xl">Not sure where to go?</h2>
-            <p className="mt-2 max-w-lg text-sm text-white/80">
+            <p className="mt-2 max-w-lg text-sm text-white/90">
               Tell us your dates and what you enjoy, and we&apos;ll suggest a route that fits the season.
             </p>
           </div>

@@ -23,17 +23,17 @@ export default function JournalPage() {
       <section className="mx-auto max-w-[1400px] px-3 py-12 sm:px-6">
         {featured && <PostCard post={featured} large />}
         {rest.length > 0 && (
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal-children className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((p) => (
               <PostCard key={p.slug} post={p} />
             ))}
           </div>
         )}
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[var(--radius-panel)] bg-moss p-8 text-white sm:flex-row sm:items-center sm:p-10">
+        <div data-reveal className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[var(--radius-panel)] bg-moss p-8 text-white sm:flex-row sm:items-center sm:p-10">
           <div>
             <h2 className="display text-3xl">Want to see it for yourself?</h2>
-            <p className="mt-2 max-w-lg text-sm text-white/80">Every trail in these stories is one we guide.</p>
+            <p className="mt-2 max-w-lg text-sm text-white/90">Every trail in these stories is one we guide.</p>
           </div>
           <ButtonLink href="/experiences" variant="light">Browse experiences</ButtonLink>
         </div>

@@ -14,24 +14,27 @@ import path from "path";
 import { cacheTag } from "next/cache";
 import { Redis } from "@upstash/redis";
 import seed from "../../data/testimonials.json";
+import type { ReviewMedia } from "@/data/reviewMedia";
+import { deleteMedia } from "./reviewMedia";
 
 export interface Testimonial {
   id: string;
-  trip: string; // trip slug
+  trip?: string; // trip slug; empty = general review
   name: string;
   country?: string;
   rating: number; // 1–5
   message: string;
   createdAt: string; // ISO
   approved: boolean;
+  deleted?: boolean; // Redis mode: removed by an admin (kept as a tombstone)
+  media?: ReviewMedia[]; // optional photos / one video
 }
 
 /**
- * false = new testimonials show immediately.
- * true  = they're saved with approved: false and only appear once approved
- *         (edit data/testimonials.json locally, or the entry in the Upstash data browser).
+ * Reviews need an admin's approval when ADMIN_PASSWORD is set (approve them at /admin/reviews).
+ * Without it, new reviews show immediately.
  */
-export const REQUIRE_APPROVAL = false;
+export const REQUIRE_APPROVAL = Boolean(process.env.ADMIN_PASSWORD);
 
 export const TESTIMONIALS_TAG = "testimonials";
 
@@ -53,20 +56,56 @@ async function readFile(): Promise<Testimonial[]> {
   }
 }
 
-async function appendToFile(entry: Testimonial) {
-  const all = await readFile();
+async function writeFile(all: Testimonial[]) {
   await fs.mkdir(path.dirname(FILE), { recursive: true });
   const tmp = `${FILE}.${process.pid}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify([...all, entry], null, 2), "utf8");
+  await fs.writeFile(tmp, JSON.stringify(all, null, 2), "utf8");
   await fs.rename(tmp, FILE); // atomic replace, so a crash never leaves half a file
+}
+
+async function appendToFile(entry: Testimonial) {
+  await writeFile([...(await readFile()), entry]);
 }
 
 /* ───────── Public API ───────── */
 async function readAll(): Promise<Testimonial[]> {
   if (!redis) return readFile();
+  const stored = (await redis.lrange<Testimonial>(REDIS_KEY, 0, -1)).filter((t) => t && typeof t === "object");
+  // Later entries win, so an admin's edit (pushed as a new copy) replaces the original.
+  const byId = new Map<string, Testimonial>();
+  for (const t of [...(seed as Testimonial[]), ...stored]) byId.set(t.id, t);
+  return [...byId.values()].filter((t) => !t.deleted);
+}
+
+/** Every review including unapproved ones, newest first. Not cached: for the admin page. */
+export async function getAllTestimonialsForAdmin(): Promise<Testimonial[]> {
+  return (await readAll()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+/** Approve, hide (unapprove) or delete one review. Returns false if it wasn't found. */
+export async function moderateTestimonial(id: string, action: "approve" | "hide" | "delete"): Promise<boolean> {
+  const change = (t: Testimonial): Testimonial =>
+    action === "delete" ? { ...t, deleted: true, approved: false } : { ...t, approved: action === "approve" };
+
+  if (!redis) {
+    const all = await readFile();
+    const i = all.findIndex((t) => t.id === id);
+    if (i < 0) return false;
+    if (action === "delete") await deleteMedia(all[i].media);
+    const next = action === "delete" ? all.filter((t) => t.id !== id) : all.map((t, j) => (j === i ? change(t) : t));
+    await writeFile(next);
+    return true;
+  }
+
+  const current = (await readAll()).find((t) => t.id === id);
+  if (!current) return false;
+  if (action === "delete") await deleteMedia(current.media);
   const stored = await redis.lrange<Testimonial>(REDIS_KEY, 0, -1);
-  const ids = new Set(stored.map((t) => t.id));
-  return [...(seed as Testimonial[]).filter((t) => !ids.has(t.id)), ...stored];
+  const i = stored.findIndex((t) => t && typeof t === "object" && t.id === id);
+  // Replace in place when it's in Redis; reviews bundled from the JSON seed get an overriding copy.
+  if (i >= 0) await redis.lset(REDIS_KEY, i, change(current));
+  else await redis.rpush(REDIS_KEY, change(current));
+  return true;
 }
 
 /** Approved testimonials, newest first. Cached until a new one is added. */

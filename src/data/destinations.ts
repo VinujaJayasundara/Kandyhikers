@@ -36,7 +36,7 @@ export const places: Place[] = [
     lat: 7.29,
     lon: 80.63,
     label: "right",
-    blurb: "The hill capital and home of the Temple of the Tooth. Hanthana and Brandy Rock start minutes from town.",
+    blurb: "The hill capital and home of the Temple of the Tooth. Hanthana starts minutes from town.",
     fromKandy: "Our base",
     bestTime: "All year · driest Jan – Apr",
     image: IMG.kandy,
@@ -80,7 +80,7 @@ export const places: Place[] = [
     fromKandy: "≈ 3 h drive",
     bestTime: "Jan – Apr",
     image: IMG.tea,
-    tripDestinations: ["Hill country"],
+    tripDestinations: ["Hill country", "Nuwara Eliya"],
   },
   {
     slug: "ella",

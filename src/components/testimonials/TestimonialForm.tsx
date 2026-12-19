@@ -3,12 +3,23 @@
 import { useActionState, useState } from "react";
 import { CheckCircle2, Star } from "lucide-react";
 import { addTestimonial, type TestimonialFormState } from "@/app/actions/testimonials";
+import type { MediaMode } from "@/data/reviewMedia";
+import { MediaPicker } from "./MediaPicker";
 
 const initial: TestimonialFormState = { status: "idle" };
 
 /** Pass `trip` to fix the experience (trip pages); pass `tripOptions` to let the visitor choose. */
-export function TestimonialForm({ trip, tripOptions }: { trip?: string; tripOptions?: { slug: string; title: string }[] }) {
+export function TestimonialForm({
+  trip,
+  tripOptions,
+  mediaMode = "off",
+}: {
+  trip?: string;
+  tripOptions?: { slug: string; title: string }[];
+  mediaMode?: MediaMode;
+}) {
   const [state, action, pending] = useActionState(addTestimonial, initial);
+  const [uploading, setUploading] = useState(false);
   // Remount (and clear) the fields after each successful submit.
   const [formKey, setFormKey] = useState(0);
   const [lastState, setLastState] = useState(state);
@@ -20,7 +31,7 @@ export function TestimonialForm({ trip, tripOptions }: { trip?: string; tripOpti
   const v = state.status === "error" ? state.values ?? {} : {};
   const e = state.errors ?? {};
   const field = "mt-1.5 w-full rounded-2xl border bg-paper px-4 py-3 text-sm outline-none focus:border-moss";
-  const border = (k: keyof typeof e) => (e[k] ? "border-red-600" : "border-line");
+  const border = (k: keyof typeof e) => (e[k] ? "border-red-600" : "border-field");
   const label = "text-xs font-semibold uppercase tracking-widest text-muted";
   const err = (k: keyof typeof e) =>
     e[k] && <p id={`${k}-err`} className="mt-1 text-xs text-red-700">{e[k]}</p>;
@@ -41,9 +52,9 @@ export function TestimonialForm({ trip, tripOptions }: { trip?: string; tripOpti
           <input type="hidden" name="trip" value={trip} />
         ) : (
           <div className="sm:col-span-2">
-            <label htmlFor="t-trip" className={label}>Experience</label>
+            <label htmlFor="t-trip" className={label}>Experience (optional)</label>
             <select id="t-trip" name="trip" defaultValue={v.trip ?? ""} className={`${field} ${border("trip")}`} aria-invalid={!!e.trip} aria-describedby={e.trip ? "trip-err" : undefined}>
-              <option value="" disabled>Which experience did you do?</option>
+              <option value="">General review / not sure</option>
               {tripOptions?.map((t) => (
                 <option key={t.slug} value={t.slug}>{t.title}</option>
               ))}
@@ -84,6 +95,14 @@ export function TestimonialForm({ trip, tripOptions }: { trip?: string; tripOpti
           {err("message")}
         </div>
 
+        {mediaMode !== "off" && (
+          <div className="sm:col-span-2">
+            <span className={label}>Photos or video (optional)</span>
+            <MediaPicker mode={mediaMode} onBusyChange={setUploading} />
+            {err("media")}
+          </div>
+        )}
+
         {/* Honeypot: hidden from people, bots tend to fill it in. */}
         <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
           <label htmlFor="t-website">Website</label>
@@ -93,10 +112,10 @@ export function TestimonialForm({ trip, tripOptions }: { trip?: string; tripOpti
         <div className="sm:col-span-2">
           <button
             type="submit"
-            disabled={pending}
+            disabled={pending || uploading}
             className="rounded-full bg-moss px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-moss-dark disabled:opacity-60"
           >
-            {pending ? "Sending…" : "Submit review"}
+            {pending ? "Sending…" : uploading ? "Uploading…" : "Submit review"}
           </button>
         </div>
       </form>
@@ -124,7 +143,7 @@ function StarInput({ defaultValue }: { defaultValue: number }) {
           <Star
             aria-hidden
             className={`h-8 w-8 rounded transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-moss ${
-              n <= shown ? "fill-sun text-sun" : "fill-line text-line"
+              n <= shown ? "fill-star text-star" : "fill-transparent text-field"
             }`}
           />
         </label>

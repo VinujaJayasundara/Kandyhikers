@@ -1,9 +1,10 @@
 // All tours and hikes live here as one list of `Trip`s.
 // Facts taken from the original site: prices for Sigiriya, Ella, Safari and Diving,
-// and duration/difficulty for Alagalla and Brandy Rock.
+// and duration/difficulty for Alagalla.
 // Everything marked `draft: true` holds estimated copy — confirm before launch.
 
-import { IMG, type Category, type Difficulty } from "./catalog";
+import { IMG, kindOf, type Category, type Difficulty, type Kind } from "./catalog";
+import { places, type Region } from "./destinations";
 export { IMG, categories, formatPrice, type Category, type Difficulty } from "./catalog";
 
 
@@ -28,10 +29,34 @@ export interface Trip {
   images: string[];
   featured?: boolean;
   draft?: boolean;
+  /** Places on the route (sights, beaches), or choices the guest picks (national parks). */
+  stops?: TripStops;
+  /** Part of the "Hidden Sri Lanka" collection: shown in its own section, with these hashtags. */
+  hidden?: { tags: string[] };
+  /** Seasonal trip: bookable only for dates inside the season an admin sets at /admin/seasons. */
+  seasonal?: { usually: string; note: string };
 }
 
+export interface TripStop {
+  id: string;
+  name: string;
+  blurb: string;
+  /** Short extra line, e.g. best months. */
+  meta?: string;
+  /** Leave out until there is a real photo of this place; a placeholder tile is shown instead. */
+  image?: string;
+}
 
+export interface TripStops {
+  title: string;
+  intro?: string;
+  items: TripStop[];
+  /** When set, guests tick the stops they want and the list goes into their enquiry. */
+  pick?: { label: string };
+}
 
+/** Hashtags for the Hidden Sri Lanka collection. */
+const HIDDEN_TAGS = ["#HiddenGem", "#IndigenousCulture", "#VeddaHeritage", "#JungleTrail", "#OffTheBeatenPath", "#AuthenticSriLanka"];
 
 const STD_BRING = ["Comfortable hiking shoes", "1.5–2 L of water", "Rain jacket", "Sun protection", "Light snacks"];
 
@@ -61,7 +86,7 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Transport", "Bottled water"],
     excluded: ["Site entrance ticket", "Lunch", "Tips"],
     bring: STD_BRING,
-    images: [IMG.sigiriya, IMG.pidurangala, IMG.forest],
+    images: [IMG.sigiriya, IMG.sigiriyaFrescoes, IMG.sigiriyaLionPaw, IMG.sigiriyaWaterGardens, IMG.pidurangala],
     featured: true,
   },
   {
@@ -88,7 +113,7 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Breakfast pack", "Bottled water"],
     excluded: ["Transport to Ella", "Tips"],
     bring: STD_BRING,
-    images: [IMG.nineArch, IMG.hikerValley, IMG.tea],
+    images: [IMG.nineArch, IMG.ellaGuests, IMG.ellaDescent, IMG.ellaValley, IMG.ellaGuide, IMG.trainTunnel, IMG.tea],
     featured: true,
   },
   {
@@ -96,10 +121,10 @@ export const trips: Trip[] = [
     title: "National Parks Safari",
     category: "wildlife",
     destination: "Yala / Minneriya",
-    summary: "Jeep safari for leopards, elephant herds and over 200 bird species.",
+    summary: "Build your own safari across Yala, Wilpattu, Minneriya and more: leopards, elephant herds and rich birdlife.",
     overview:
-      "A morning or afternoon game drive in one of Sri Lanka's national parks, chosen by season: Yala for leopards, Minneriya for the elephant gathering. We work with operators who keep a respectful distance from the animals.",
-    duration: "Half or full day",
+      "Build your own safari: pick one park or several and we plan the route, the jeeps and the timing around the seasons. Yala for leopards, Minneriya for the elephant gathering, Wilpattu for quiet lakes, and more. We work with operators who keep a respectful distance from the animals.",
+    duration: "Half day to multi-day",
     difficulty: "Easy",
     groupSize: "Up to 6 per jeep",
     priceFrom: 9500,
@@ -116,6 +141,58 @@ export const trips: Trip[] = [
     bring: ["Binoculars", "Neutral-coloured clothing", "Hat", "Sun protection"],
     images: [IMG.leopard, IMG.elephant, IMG.elephants],
     featured: true,
+    stops: {
+      title: "Choose your national parks",
+      intro: "Tick one or more parks. We'll suggest the best order, the best time of day and how many days you need.",
+      pick: { label: "National parks" },
+      items: [
+        {
+          id: "yala",
+          name: "Yala",
+          blurb: "Sri Lanka's most famous park, with one of the highest densities of leopards in the world, plus elephants, sloth bears and crocodiles.",
+          meta: "South-east · best Feb – Jul",
+          image: IMG.leopard,
+        },
+        {
+          id: "wilpattu",
+          name: "Wilpattu",
+          blurb: "The island's largest park: quiet forest tracks around natural lakes (villus), with leopards, sloth bears and far fewer jeeps.",
+          meta: "North-west · best Feb – Oct",
+        },
+        {
+          id: "minneriya",
+          name: "Minneriya",
+          blurb: "Home of \"The Gathering\": in the dry season hundreds of elephants come to graze on the shores of the ancient Minneriya tank.",
+          meta: "Cultural Triangle · best Jul – Oct",
+          image: IMG.elephants,
+        },
+        {
+          id: "udawalawe",
+          name: "Udawalawe",
+          blurb: "Open grassland around a large reservoir, with elephant herds seen almost year-round. Close to the Elephant Transit Home.",
+          meta: "South · all year",
+          image: IMG.elephant,
+        },
+        {
+          id: "wasgamuwa",
+          name: "Wasgamuwa",
+          blurb: "A wild, little-visited park between the Mahaweli and Amban rivers, known for big elephant herds and rich birdlife.",
+          meta: "Central · best Jun – Sep",
+        },
+        {
+          id: "kumana",
+          name: "Kumana",
+          blurb: "A bird lover's park next to Yala, with mangrove lagoons that host huge nesting colonies, plus leopards and elephants.",
+          meta: "East · best Apr – Jul",
+        },
+        {
+          id: "horton-plains",
+          name: "Horton Plains",
+          blurb: "Not a jeep safari but a highland walk: cloud forest and grassland at 2,000 m, ending at the World's End cliff. Look out for sambar deer.",
+          meta: "Hill country · best Jan – Mar",
+        },
+      ],
+    },
   },
   {
     slug: "sri-lanka-diving-experience",
@@ -139,7 +216,7 @@ export const trips: Trip[] = [
     included: ["Full dive equipment", "Instructor", "Boat transfer"],
     excluded: ["Transport to the coast", "Underwater photos"],
     bring: ["Swimwear", "Towel", "Reef-safe sunscreen"],
-    images: [IMG.diver, IMG.beachWhite, IMG.boats],
+    images: [IMG.diver, IMG.coral, IMG.boats],
   },
   {
     slug: "sacred-kandy-tour",
@@ -162,7 +239,7 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Transport within Kandy"],
     excluded: ["Entrance tickets", "Tips"],
     bring: ["Clothing that covers shoulders and knees", "Socks for temple floors"],
-    images: [IMG.kandy, IMG.tea, IMG.forest],
+    images: [IMG.kandy, IMG.kandyLake, IMG.bahirawakanda],
     draft: true,
   },
   {
@@ -187,6 +264,73 @@ export const trips: Trip[] = [
     bring: ["Swimwear", "Reef-safe sunscreen"],
     images: [IMG.beachPalms, IMG.beachWhite, IMG.boats],
     draft: true,
+    stops: {
+      title: "Beaches we can take you to",
+      intro:
+        "Sri Lanka has two beach seasons: the south and west coasts are best from November to April, the east coast from May to September. Tell us which beaches you like and we'll plan around the weather.",
+      items: [
+        {
+          id: "weligama",
+          name: "Weligama",
+          blurb: "A wide, sandy bay with gentle waves: one of the best places on the island to take your first surf lesson.",
+          meta: "South coast · Nov – Apr",
+        },
+        {
+          id: "arugam-bay",
+          name: "Arugam Bay",
+          blurb: "A world-famous surf point with a laid-back village, close to Kumana National Park and the Pada Yatra route.",
+          meta: "East coast · May – Sep",
+        },
+        {
+          id: "unawatuna",
+          name: "Unawatuna",
+          blurb: "A sheltered, curved bay a few minutes from Galle Fort, with calm water for swimming and snorkelling.",
+          meta: "South coast · Nov – Apr",
+        },
+        {
+          id: "mirissa",
+          name: "Mirissa",
+          blurb: "Palm-backed beach and the island's best-known spot for blue whale and dolphin watching trips. Don't miss Coconut Tree Hill.",
+          meta: "South coast · Nov – Apr",
+        },
+        {
+          id: "nilaveli",
+          name: "Nilaveli",
+          blurb: "Long, quiet white sand north of Trincomalee, with boat trips to snorkel the reefs of Pigeon Island.",
+          meta: "East coast · May – Sep",
+        },
+        {
+          id: "hikkaduwa",
+          name: "Hikkaduwa",
+          blurb: "A lively beach town with a shallow reef where sea turtles often feed close to shore.",
+          meta: "South-west coast · Nov – Apr",
+        },
+        {
+          id: "bentota",
+          name: "Bentota",
+          blurb: "Golden sand where the Bentota river meets the sea, with river safaris, water sports and relaxed resorts.",
+          meta: "West coast · Nov – Apr",
+        },
+        {
+          id: "pasikudah",
+          name: "Pasikudah",
+          blurb: "A huge, shallow lagoon-like bay where you can wade far out in calm, clear water. Great for families.",
+          meta: "East coast · May – Sep",
+        },
+        {
+          id: "tangalle",
+          name: "Tangalle",
+          blurb: "Quiet, wide beaches and coves on the deep south coast, near the Rekawa turtle nesting beach.",
+          meta: "South coast · Nov – Apr",
+        },
+        {
+          id: "uppuveli",
+          name: "Uppuveli (Trincomalee)",
+          blurb: "A relaxed beach close to Trincomalee town, its temples and harbour, with whale and dolphin trips in season.",
+          meta: "East coast · May – Sep",
+        },
+      ],
+    },
   },
   {
     slug: "galle-fort-heritage-tour",
@@ -209,7 +353,7 @@ export const trips: Trip[] = [
     included: ["Certified guide"],
     excluded: ["Transport to Galle", "Museum tickets"],
     bring: ["Hat", "Sun protection", "Water"],
-    images: [IMG.boats, IMG.beachPalms, IMG.beachWhite],
+    images: [IMG.galleAerial, IMG.galleLighthouse, IMG.galleChurch, IMG.galleMosque, IMG.boats, IMG.beachPalms, IMG.beachWhite],
     draft: true,
   },
 
@@ -235,7 +379,7 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Bottled water", "Snack pack"],
     excluded: ["Transport", "Tips"],
     bring: STD_BRING,
-    images: [IMG.mistyHiker, IMG.tea, IMG.forest],
+    images: [IMG.hanthanaRidge, IMG.hanthanaGuide, IMG.hanthanaSummit, IMG.hanthanaPeak, IMG.hanthanaRange, IMG.hanthanaPines],
     featured: true,
     draft: true,
   },
@@ -260,7 +404,7 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Lunch", "Forest permit"],
     excluded: ["Tips"],
     bring: [...STD_BRING, "Leech socks"],
-    images: [IMG.forest, IMG.trail, IMG.mountains],
+    images: [IMG.knucklesGuide, IMG.forest, IMG.waterfall],
     featured: true,
     draft: true,
   },
@@ -285,7 +429,7 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Bottled water"],
     excluded: ["Accommodation", "Transport"],
     bring: STD_BRING,
-    images: [IMG.pekoeTrail, IMG.tea, IMG.hikerValley],
+    images: [IMG.pekoeRidge, IMG.pekoeTeaPath, IMG.pekoeGroup, IMG.pekoeTeaHills, IMG.pekoeBridge, IMG.pekoeForest, IMG.pekoeTrail, IMG.tea, IMG.hikerValley],
     draft: true,
   },
   {
@@ -309,7 +453,7 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Bottled water"],
     excluded: ["Transport", "Tips"],
     bring: STD_BRING,
-    images: [IMG.mountains, IMG.trail, IMG.forest],
+    images: [IMG.mountains, IMG.forest, IMG.waterfall],
     draft: true,
   },
   {
@@ -333,31 +477,221 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Bottled water"],
     excluded: ["Transport", "Tips"],
     bring: STD_BRING,
-    images: [IMG.trail, IMG.mistyHiker, IMG.mountains],
+    images: [IMG.tent, IMG.mountains, IMG.mistyHiker],
   },
+
+  // ─── From the WordPress home page. Details beyond its one-line summaries are estimates. ───
   {
-    slug: "brandy-rock",
-    title: "Brandy Rock",
+    slug: "devils-staircase",
+    title: "Devil's Staircase",
     category: "hiking",
-    destination: "Kandy",
-    summary: "A demanding climb to an exposed rock summit with big views.",
+    destination: "Haputale",
+    summary: "A thrilling hill-country trail with steep, zig-zagging climbs.",
     overview:
-      "Brandy Rock is a tough climb with steep, exposed sections, best for fit hikers. The reward is one of the widest summit views in the region.",
-    duration: "4–5 hrs",
+      "The Devil's Staircase is one of Sri Lanka's most dramatic mountain trails: a steep, winding route through tea country and forest, with wide views over the southern hills as you climb.",
+    duration: "Full day",
     difficulty: "Challenging",
     groupSize: "2–8 guests",
     priceFrom: null,
-    highlights: ["Exposed rock summit", "Wide panoramic views", "Steep forest trail"],
+    highlights: ["Steep zig-zag climbs", "Tea-country views", "Forest sections"],
     itinerary: [
-      { title: "Trailhead", detail: "Early start to avoid the midday heat." },
-      { title: "Ascent", detail: "Steep climb with rock sections." },
-      { title: "Summit & return", detail: "Rest on the summit, then descend." },
+      { title: "Early start", detail: "Pick-up and drive to the trailhead." },
+      { title: "The staircase", detail: "Climb the steep switchbacks at a steady pace." },
+      { title: "Viewpoint & return", detail: "Rest at the top, then head back." },
     ],
     included: ["Certified guide", "Bottled water"],
-    excluded: ["Transport", "Tips"],
+    excluded: ["Transport", "Meals", "Tips"],
     bring: STD_BRING,
-    images: [IMG.peaksClouds, IMG.trail, IMG.hikerValley],
-    featured: true,
+    images: [IMG.trail, IMG.devilsRoad, IMG.devilsValley, IMG.devilsWaterfall, IMG.devilsGuide, IMG.devilsVillage, IMG.mountains, IMG.peaksClouds],
+    draft: true,
+  },
+  {
+    slug: "ravana-cave-ella",
+    title: "Ravana Cave in Ella",
+    category: "hiking",
+    destination: "Ella",
+    summary: "A legendary cave linked to King Ravana, with hill-country views.",
+    overview:
+      "A short but steep climb to the Ravana Cave above Ella, a site linked to the legend of King Ravana. It's full of mystery and history, and the views back over the hill country are worth every step.",
+    duration: "Half day",
+    difficulty: "Moderate",
+    groupSize: "2–10 guests",
+    priceFrom: null,
+    highlights: ["Ravana legend and history", "Cave visit", "Hill-country views"],
+    itinerary: [
+      { title: "Meet in Ella", detail: "Meet your guide in Ella town." },
+      { title: "Climb to the cave", detail: "Steep stone steps up to the cave entrance." },
+      { title: "Explore & return", detail: "Explore the cave, hear the legend, then walk back down." },
+    ],
+    included: ["Certified guide", "Bottled water"],
+    excluded: ["Entrance ticket", "Transport", "Tips"],
+    bring: STD_BRING,
+    images: [IMG.ravanaCave, IMG.trainTunnel, IMG.tea],
+    draft: true,
+  },
+  {
+    slug: "padayathra",
+    title: "Kataragama Pada Yatra",
+    category: "cultural",
+    destination: "Kumana & Kataragama",
+    summary: "Walk the ancient foot pilgrimage to Kataragama: about 90 km through the Kumana and Yala jungles.",
+    overview:
+      "The Pada Yatra is one of Sri Lanka's oldest traditions: a foot pilgrimage to the sacred town of Kataragama, walked by Hindu, Buddhist and Vedda devotees alike. The final jungle stretch covers about 90 km through Kumana and Yala, with nights spent in the jungle along the way. We walk with you at the pilgrims' pace, in a spirit of respect, and arrive in Kataragama in time for the Esala festival.",
+    duration: "Multi-day",
+    difficulty: "Challenging",
+    groupSize: "2–8 guests",
+    priceFrom: null,
+    highlights: ["About 90 km on foot", "Kumana & Yala jungle route", "Nights in the jungle", "Arrival for the Esala festival"],
+    itinerary: [
+      { title: "Okanda", detail: "Meet the pilgrims at Okanda, where the jungle route through Kumana opens." },
+      { title: "Jungle walking days", detail: "Walk with the pilgrims through Kumana and Yala, about 15–20 km a day, camping in the jungle at night." },
+      { title: "Kataragama", detail: "Cross the Menik Ganga and arrive in Kataragama for the start of the Esala festival." },
+    ],
+    included: ["Certified guide", "Route planning", "Camping support"],
+    excluded: ["Transport to Okanda", "Meals", "Tips"],
+    bring: [...STD_BRING, "Clothes that cover shoulders and knees", "Light sleeping bag", "Head torch"],
+    images: [IMG.padayathra, IMG.hikerValley, IMG.forest],
+    draft: true,
+    seasonal: {
+      usually: "June – July",
+      note: "The jungle route through Kumana opens shortly before the Kataragama Esala festival, and the exact dates change every year.",
+    },
+  },
+
+  // ─── Hidden Sri Lanka: off the beaten path. To add another (e.g. Dambana, Rathugala),
+  //     copy one of these and keep `hidden: { tags: HIDDEN_TAGS }`. ───
+  {
+    slug: "pollebedda-vedda-village",
+    title: "Pollebedda Vedda Village Experience",
+    category: "cultural",
+    destination: "Maha Oya",
+    summary: "Meet one of Sri Lanka's indigenous Vedda communities in the Maha Oya area, on a visit led by the community itself.",
+    overview:
+      "The Vedda, who call themselves Wanniyala-Aetto (\"forest dwellers\"), are the island's indigenous people. At Pollebedda, near Maha Oya, members of the community welcome small groups into their village to share their way of life in their own words: how they live with the forest, their language, their beliefs and the changes they face today. This is a visit, not a show. The community decides what is shared, part of the fee goes directly to the village, and photos are only taken with permission.",
+    duration: "Full day",
+    difficulty: "Easy",
+    groupSize: "2–8 guests",
+    priceFrom: null,
+    highlights: ["Visit led by the community", "Life with the forest", "Fee shared with the village", "Small groups only"],
+    itinerary: [
+      { title: "Drive to Maha Oya", detail: "Morning drive from Kandy through the Mahiyanganaya hills." },
+      { title: "Welcome to the village", detail: "Meet your hosts, who introduce their community, history and customs." },
+      { title: "Time together", detail: "Walk, talk and share a simple meal, at the pace our hosts set." },
+      { title: "Return", detail: "Drive back to Kandy in the late afternoon." },
+    ],
+    included: ["Certified guide", "Transport from Kandy", "Contribution to the community"],
+    excluded: ["Tips", "Personal purchases"],
+    bring: ["Modest clothing", "Comfortable walking shoes", "Water", "Sun protection"],
+    images: [IMG.forest, IMG.hikerValley, IMG.waterfall],
+    draft: true,
+    hidden: { tags: HIDDEN_TAGS },
+  },
+  {
+    slug: "jungle-heritage-of-the-veddas",
+    title: "Jungle Heritage of the Veddas",
+    category: "cultural",
+    destination: "Maha Oya",
+    summary: "Learn about traditional forest life, hunting heritage and ancient customs, from Vedda guides in their own forest.",
+    overview:
+      "A forest walk with Vedda guides who grew up in these jungles. They show how their families have lived from the forest for generations: finding honey and medicinal plants, reading animal tracks, and the hunting skills and customs passed down from their ancestors. The walk is shaped by our hosts, and they decide what they share. Part of the fee goes directly to the community.",
+    duration: "Half day",
+    difficulty: "Moderate",
+    groupSize: "2–8 guests",
+    priceFrom: null,
+    highlights: ["Walk with Vedda guides", "Forest knowledge & medicinal plants", "Hunting heritage & customs", "Fee shared with the community"],
+    itinerary: [
+      { title: "Meet your guides", detail: "Meet the Vedda guides at the edge of the forest near Maha Oya." },
+      { title: "Forest walk", detail: "2–3 hours on forest trails, with stories and skills along the way." },
+      { title: "Rest & talk", detail: "Time to ask questions and share tea before heading back." },
+    ],
+    included: ["Certified guide", "Vedda forest guides", "Contribution to the community"],
+    excluded: ["Transport", "Tips"],
+    bring: ["Long trousers", "Closed shoes", "Insect repellent", "Water"],
+    images: [IMG.waterfall, IMG.forest, IMG.hikerValley],
+    draft: true,
+    hidden: { tags: HIDDEN_TAGS },
+  },
+
+  // ─── Nuwara Eliya ───
+  {
+    slug: "nuwara-eliya-tour",
+    title: "Nuwara Eliya Hill Country Tour",
+    category: "cultural",
+    destination: "Nuwara Eliya",
+    summary: "\"Little England\": tea estates, colonial landmarks, lakes, waterfalls and cool highland air.",
+    overview:
+      "Nuwara Eliya sits at nearly 1,900 m, the highest town in Sri Lanka. Its cool climate, colonial buildings and rolling tea estates earned it the name \"Little England\". We build the day (or two) around the places you most want to see, from a tea factory visit to sunrise at Moon Plains.",
+    duration: "1–2 days",
+    difficulty: "Easy",
+    groupSize: "2–12 guests",
+    priceFrom: null,
+    highlights: ["Tea factory visit", "Gregory Lake", "Colonial post office", "Moon Plains viewpoint"],
+    itinerary: [
+      { title: "Drive up from Kandy", detail: "About 2.5 hours through tea country, with waterfall stops on the way." },
+      { title: "Town & tea", detail: "Gregory Lake, Victoria Park, the post office and a tea factory visit." },
+      { title: "Hills & views", detail: "Moon Plains, Single Tree Hill or Hakgala Garden, depending on the weather." },
+    ],
+    included: ["Certified guide", "Transport", "Tea factory visit"],
+    excluded: ["Entrance tickets", "Meals", "Accommodation", "Tips"],
+    bring: ["Warm layer (evenings are cold)", "Rain jacket", "Comfortable shoes"],
+    images: [IMG.tea, IMG.mistyHiker, IMG.peaksClouds],
+    draft: true,
+    stops: {
+      title: "Places you can visit",
+      intro: "Choose your favourites and we'll plan the route.",
+      items: [
+        {
+          id: "gregory-lake",
+          name: "Gregory Lake",
+          blurb: "A colonial-era lake at the edge of town, with boat rides, pony rides and a lakeside walking path.",
+        },
+        {
+          id: "victoria-park",
+          name: "Victoria Park",
+          blurb: "A Victorian park in the town centre, with flower beds, a stream and some of the best birdwatching in town.",
+        },
+        {
+          id: "hakgala",
+          name: "Hakgala Botanical Garden",
+          blurb: "Terraced gardens below Hakgala Rock, famous for roses, ferns and cool cloud-forest air.",
+        },
+        {
+          id: "seetha-amman",
+          name: "Seetha Amman Temple",
+          blurb: "A colourful Hindu temple beside a mountain stream, linked to the Ramayana legend of Sita.",
+        },
+        {
+          id: "lovers-leap",
+          name: "Lover's Leap Waterfall",
+          blurb: "A tall, slender waterfall above town, reached by a short walk through tea, with a legend of two young lovers.",
+        },
+        {
+          id: "pedro-estate",
+          name: "Pedro Tea Estate",
+          blurb: "One of the area's oldest working tea factories: see how leaf becomes tea, then taste it overlooking the estate.",
+        },
+        {
+          id: "post-office",
+          name: "Nuwara Eliya Post Office",
+          blurb: "A red-brick, Tudor-style colonial building from the 1890s, still working as the town's post office.",
+        },
+        {
+          id: "moon-plains",
+          name: "Moon Plains",
+          blurb: "A highland grassland with a 360° view over the hills. On a clear morning you can see several of the island's highest peaks.",
+        },
+        {
+          id: "ambewela",
+          name: "Ambewela Farm",
+          blurb: "A dairy farm on open highland pasture, often called \"Little New Zealand\", on the way to Horton Plains.",
+        },
+        {
+          id: "single-tree-hill",
+          name: "Single Tree Hill",
+          blurb: "A short hike through tea estates to one of the highest points around town, with views over Nuwara Eliya and the lake.",
+        },
+      ],
+    },
   },
 ];
 
@@ -366,11 +700,20 @@ export const getTrip = (slug: string) => trips.find((t) => t.slug === slug);
 export const destinations = Array.from(new Set(trips.map((t) => t.destination)));
 
 
+// Trip destinations that aren't a pin on the destinations map.
+const extraRegions: Record<string, Region[]> = { Haputale: ["hills"], "Kumana & Kataragama": ["east"], "Maha Oya": ["east"] };
+
+/** Map regions a trip belongs to (via the places on /destinations). */
+export const regionsOf = (destination: string): Region[] => {
+  const found = places.filter((p) => p.tripDestinations.includes(destination)).map((p) => p.region);
+  return [...new Set([...found, ...(extraRegions[destination] ?? [])])];
+};
+
 /** Just the fields a trip card needs; use toCard() before passing trips to client components. */
 export type TripCardData = Pick<
   Trip,
   "slug" | "title" | "category" | "destination" | "summary" | "duration" | "difficulty" | "groupSize" | "priceFrom" | "featured" | "images"
->;
+> & { kind: Kind; regions: Region[]; seasonal: boolean; tags?: string[] };
 export const toCard = (t: Trip): TripCardData => ({
   slug: t.slug,
   title: t.title,
@@ -383,7 +726,14 @@ export const toCard = (t: Trip): TripCardData => ({
   priceFrom: t.priceFrom,
   featured: t.featured,
   images: t.images.slice(0, 1),
+  kind: kindOf(t.category),
+  regions: regionsOf(t.destination),
+  seasonal: Boolean(t.seasonal),
+  tags: t.hidden?.tags,
 });
+
+/** The "Hidden Sri Lanka" collection. */
+export const hiddenTrips = () => trips.filter((t) => t.hidden);
 
 /** Trips at a place on the destinations map. */
 export const tripsFor = (place: { tripDestinations: string[] }) =>

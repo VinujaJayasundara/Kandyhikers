@@ -49,7 +49,7 @@ export default function GuidePage() {
 
         <div className="max-w-3xl space-y-12">
           <Section id="getting-here" eyebrow="Getting here" title="Arriving in Kandy">
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div data-reveal-children className="grid gap-3 sm:grid-cols-2">
               {gettingHere.map((g) => (
                 <div key={g.title} className="rounded-[var(--radius-panel)] bg-card p-6">
                   <h3 className="font-display font-bold uppercase">{g.title}</h3>
@@ -71,7 +71,7 @@ export default function GuidePage() {
               Every experience has a difficulty grade. If you&apos;re unsure, tell us how much you usually walk and
               we&apos;ll suggest a route, or adjust the pace for your group.
             </p>
-            <ol className="mt-6 space-y-3">
+            <ol data-reveal-children className="mt-6 space-y-3">
               {fitnessLevels.map((f, i) => {
                 const list = trips.filter((t) => t.difficulty === f.level);
                 return (
@@ -112,10 +112,10 @@ export default function GuidePage() {
           </Section>
 
           <Section id="culture" eyebrow="Temples & culture" title="Respecting local customs">
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul data-reveal-children className="grid gap-3 sm:grid-cols-2">
               {culture.map((c, i) => (
                 <li key={c} className="flex gap-4 rounded-[var(--radius-panel)] bg-card p-5 text-sm">
-                  <span className="display text-xl text-moss-light">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="display text-xl text-moss">{String(i + 1).padStart(2, "0")}</span>
                   <span className="leading-relaxed">{c}</span>
                 </li>
               ))}
@@ -131,14 +131,14 @@ export default function GuidePage() {
                 </div>
               ))}
             </dl>
-            <div className="mt-6 rounded-[var(--radius-panel)] bg-moss p-6 text-white">
+            <div data-reveal className="mt-6 rounded-[var(--radius-panel)] bg-moss p-6 text-white">
               <p className="flex items-center gap-2 font-display text-sm font-bold uppercase">
                 <Phone className="h-4 w-4" /> Emergency numbers in Sri Lanka
               </p>
               <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {emergency.map((e) => (
                   <div key={e.label}>
-                    <dt className="text-xs text-white/70">{e.label}</dt>
+                    <dt className="text-xs text-white/85">{e.label}</dt>
                     <dd>
                       <a href={`tel:${e.value}`} className="display text-2xl hover:underline">{e.value}</a>
                     </dd>
@@ -149,7 +149,7 @@ export default function GuidePage() {
           </Section>
 
           <Section id="money" eyebrow="Money & practical" title="Good to know">
-            <dl className="grid gap-3 sm:grid-cols-2">
+            <dl data-reveal-children className="grid gap-3 sm:grid-cols-2">
               {practical.map((p) => (
                 <div key={p.title} className="rounded-[var(--radius-panel)] bg-card p-5">
                   <dt className="font-display text-sm font-bold uppercase">{p.title}</dt>
@@ -180,7 +180,7 @@ export default function GuidePage() {
             />
           </Section>
 
-          <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--radius-panel)] bg-card p-8 sm:flex-row sm:items-center print:hidden">
+          <div data-reveal className="flex flex-col items-start justify-between gap-6 rounded-[var(--radius-panel)] bg-card p-8 sm:flex-row sm:items-center print:hidden">
             <div>
               <h2 className="display text-2xl">Still have a question?</h2>
               <p className="mt-1 text-sm text-muted">Message a guide directly. We usually reply within a few hours.</p>

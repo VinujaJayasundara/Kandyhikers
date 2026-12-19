@@ -79,11 +79,19 @@ const mahaweli: LL[] = [
   [81.05, 7.66], [81.09, 7.9], [81.15, 8.15], [81.21, 8.35], [81.25, 8.47],
 ];
 
+/**
+ * Region colours for pins, routes and the region key.
+ * Chosen with the dataviz palette validator (all-pairs, on the map's land colour): every pair
+ * stays distinguishable for normal vision (ΔE ≥ 16) and for colour-blind visitors (ΔE ≥ 9).
+ * Green and blue are left out on purpose: they mean Hike and Tour everywhere on the site,
+ * and green is also the highland shading. Orange and gold are light against the land, so the
+ * pins keep their white outline and every pin has a text label.
+ */
 export const regionColor: Record<Region, string> = {
-  hills: "#55613f",
-  triangle: "#b4674c",
-  south: "#c48a1c",
-  east: "#3b7480",
+  hills: "#5a3d99", // purple
+  triangle: "#d0601c", // terracotta orange
+  south: "#e0ae2a", // sand gold
+  east: "#a32d6a", // wild rose
 };
 
 /* ───────────── Pieces ───────────── */
@@ -124,12 +132,12 @@ function Pin({ p, on, hover }: { p: Place; on: boolean; hover: boolean }) {
         textAnchor={left ? "end" : "start"}
         className={`map-label ${on ? "font-bold" : hover ? "font-semibold" : "font-medium"}`}
         fontSize={on ? 14 : 12.5}
-        fill={on || hover ? "var(--color-ink)" : "#4d5345"}
+        fill={on || hover ? "var(--color-ink)" : "#46504a"}
       >
         {p.name}
       </text>
       {p.base && (
-        <text x={left ? x - 12 : x + 12} y={y + 4} textAnchor={left ? "end" : "start"} className="map-label" fontSize={10} fill="#6b705f" letterSpacing={1.5}>
+        <text x={left ? x - 12 : x + 12} y={y + 4} textAnchor={left ? "end" : "start"} className="map-label" fontSize={10} fill="#626b65" letterSpacing={1.5}>
           OUR BASE
         </text>
       )}
@@ -257,12 +265,12 @@ export function SriLankaMap({
       </g>
 
       {/* Landmarks (context only) */}
-      <g className="map-label" fontSize={10} fill="#6b705f">
+      <g className="map-label" fontSize={10} fill="#626b65">
         {/* Adam's Peak */}
-        <path d={`M${px(80.5)} ${py(6.81) - 6} l5 8 h-10Z`} fill="#6b705f" />
+        <path d={`M${px(80.5)} ${py(6.81) - 6} l5 8 h-10Z`} fill="#626b65" />
         <text x={px(80.5) - 8} y={py(6.81) + 2} textAnchor="end">Adam&apos;s Peak</text>
         {/* Colombo */}
-        <circle cx={px(79.86)} cy={py(6.93)} r={3} fill="#fff" stroke="#6b705f" strokeWidth={1.5} />
+        <circle cx={px(79.86)} cy={py(6.93)} r={3} fill="#fff" stroke="#626b65" strokeWidth={1.5} />
         <text x={px(79.86) - 7} y={py(6.93) + 3.5} textAnchor="end">Colombo</text>
       </g>
 
@@ -292,7 +300,7 @@ export function SriLankaMap({
       </g>
 
       {/* Scale bar */}
-      <g transform={`translate(${W - 24 - scalePx} ${H - 26})`} className="map-label" fontSize={9} fill="#4d5345">
+      <g transform={`translate(${W - 24 - scalePx} ${H - 26})`} className="map-label" fontSize={9} fill="#46504a">
         <rect width={scalePx / 2} height={5} fill="var(--color-ink)" />
         <rect x={scalePx / 2} width={scalePx / 2} height={5} fill="#fff" stroke="var(--color-ink)" strokeWidth={0.8} />
         <text y={-5}>0</text>

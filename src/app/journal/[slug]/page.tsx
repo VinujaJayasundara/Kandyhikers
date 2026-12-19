@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, Lightbulb } from "lucide-react";
 import { formatDate, getPost, posts, readingMinutes, sortedPosts, type Block } from "@/data/journal";
-import { getTrip } from "@/data/trips";
+import { getTrip, toCard } from "@/data/trips";
 import { ButtonLink, Tag, TripCard } from "@/components/ui";
 import { PostCard } from "@/components/PostCard";
 
@@ -98,9 +98,9 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
             <h2 className="display text-3xl text-moss-dark">Do it with a guide</h2>
             <ButtonLink href="/contact" variant="outline">Ask us about it</ButtonLink>
           </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal-children className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {trips.map((t) => (
-              <TripCard key={t.slug} trip={t} />
+              <TripCard key={t.slug} trip={toCard(t)} />
             ))}
           </div>
         </section>
@@ -109,7 +109,7 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
       {more.length > 0 && (
         <section className="mx-auto mt-20 max-w-[1400px] px-3 sm:px-6">
           <h2 className="display text-3xl text-moss-dark">More from the journal</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal-children className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((p) => (
               <PostCard key={p.slug} post={p} />
             ))}

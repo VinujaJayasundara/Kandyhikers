@@ -48,7 +48,7 @@ export function Footer() {
           </Link>
         </div>
         <Image
-          src={IMG.peaksClouds}
+          src={IMG.mistyHiker}
           alt=""
           width={1800}
           height={700}

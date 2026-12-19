@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone, Clock, Plane } from "lucide-react";
 import { IMG, trips } from "@/data/trips";
 import { site, whatsappLink } from "@/data/site";
 import { PageHero } from "@/components/ui";
-import { EnquiryForm } from "./EnquiryForm";
+import { EnquiryForm, type EnquiryTrip } from "./EnquiryForm";
+import { getSeasons } from "@/lib/seasons";
 import { MapEmbed } from "./MapEmbed";
 
 export const metadata: Metadata = {
@@ -12,15 +13,21 @@ export const metadata: Metadata = {
   description: "Plan your Sri Lanka hike or tour with a certified local guide in Kandy.",
 };
 
-const tripOptions = trips.map((t) => ({ slug: t.slug, title: t.title }));
-
-export default function ContactPage() {
+export default async function ContactPage() {
+  const seasons = await getSeasons();
+  const tripOptions: EnquiryTrip[] = trips.map((t) => ({
+    slug: t.slug,
+    title: t.title,
+    ...(t.seasonal && { seasonal: { season: seasons[t.slug] ?? null } }),
+    ...(t.stops?.pick && { pickLabel: t.stops.pick.label }),
+  }));
   const details = [
     { icon: MessageCircle, label: "WhatsApp", value: site.phone, href: whatsappLink() },
     { icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
     { icon: MapPin, label: "Office", value: site.address },
     { icon: Clock, label: "Hours", value: "Every day, 7am – 9pm (Sri Lanka time)" },
+    { icon: Plane, label: site.pickup.title, value: site.pickup.line },
   ];
 
   return (
@@ -49,7 +56,7 @@ export default function ContactPage() {
                 <li key={label} className="flex gap-4">
                   <Icon className="mt-0.5 h-5 w-5 shrink-0 text-white/70" />
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-white/60">{label}</p>
+                    <p className="text-xs uppercase tracking-widest text-white/90">{label}</p>
                     {href ? (
                       <a
                         href={href}
@@ -66,7 +73,7 @@ export default function ContactPage() {
               ))}
             </ul>
           </div>
-          <div className="min-h-[280px] flex-1 overflow-hidden rounded-[var(--radius-panel)] bg-line">
+          <div data-reveal className="min-h-[280px] flex-1 overflow-hidden rounded-[var(--radius-panel)] bg-line">
             <MapEmbed address={site.address} />
           </div>
         </div>

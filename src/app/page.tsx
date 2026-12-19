@@ -1,12 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck, Users, Leaf, Compass } from "lucide-react";
-import { IMG, categories, getTrip, toCard, trips, type Category } from "@/data/trips";
+import { ArrowUpRight, ShieldCheck, Users, Leaf, Compass, Plane } from "lucide-react";
+import { IMG, categories, getTrip, hiddenTrips, toCard, trips, type Category } from "@/data/trips";
 import { places } from "@/data/destinations";
 import { site } from "@/data/site";
-import { ButtonLink, Tag, TripPhotoCard } from "@/components/ui";
+import { ButtonLink, Tag, TailorMadeBanner, TripCard, TripPhotoCard } from "@/components/ui";
 import { CategoryExplorer } from "@/components/CategoryExplorer";
 import { Accordion } from "@/components/Accordion";
+import { RecentReviews } from "@/components/testimonials/RecentReviews";
+import { GuestWall } from "@/components/GuestWall";
+import { guestPhotos } from "@/data/guests";
 
 const steps = [
   {
@@ -24,7 +27,7 @@ const steps = [
   {
     n: "03",
     title: "Hit the trail",
-    body: "Your certified guide meets you in Kandy or at your hotel. Water, permits and local know-how are sorted.",
+    body: "Your certified guide picks you up from the airport, Kandy, or wherever you're staying in Sri Lanka. Water, permits and local know-how are sorted.",
     bg: "bg-moss text-white",
   },
 ];
@@ -32,7 +35,7 @@ const steps = [
 const packing = [
   {
     title: "Footwear — grippy, broken-in, ankle support",
-    body: "Trails around Kandy get muddy and rocky after rain. Trail runners work for easy walks; hiking boots for Knuckles, Alagalla and Brandy Rock.",
+    body: "Trails around Kandy get muddy and rocky after rain. Trail runners work for easy walks; hiking boots for Knuckles and Alagalla.",
   },
   {
     title: "Rain layer — the hills make their own weather",
@@ -53,10 +56,11 @@ const packing = [
 ];
 
 const why = [
+  { icon: Plane, title: "Airport pickup", body: "Start from the airport, Kandy or anywhere in Sri Lanka." },
   { icon: ShieldCheck, title: "Certified guides", body: "Licensed, first-aid trained locals." },
   { icon: Users, title: "Small groups", body: "Private or up to 12 guests." },
   { icon: Leaf, title: "Responsible travel", body: "Leave-no-trace, local suppliers." },
-  { icon: Compass, title: "Tailor-made", body: "Routes shaped to your fitness." },
+  { icon: Compass, title: "Tailor-made", body: "Every hike and tour arranged to your needs." },
 ];
 
 const explorerGroups = Object.fromEntries(
@@ -64,9 +68,9 @@ const explorerGroups = Object.fromEntries(
 ) as Record<Category, ReturnType<typeof toCard>[]>;
 
 export default function Home() {
-  const big = getTrip("knuckles-mountain-range")!;
-  const a = getTrip("hanthana-mountain-range")!;
-  const b = getTrip("ella-rock-scenic-hike")!;
+  const big = toCard(getTrip("knuckles-mountain-range")!);
+  const a = toCard(getTrip("hanthana-mountain-range")!);
+  const b = toCard(getTrip("ella-rock-scenic-hike")!);
 
   return (
     <>
@@ -88,6 +92,10 @@ export default function Home() {
           <div className="relative px-5 pb-6 sm:px-10">
             <p className="max-w-md text-sm text-white/85 sm:text-base">
               Guided hiking &amp; adventure tours across Sri Lanka, led by certified local experts from Kandy.
+            </p>
+            <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold backdrop-blur sm:text-sm">
+              <Plane className="h-4 w-4 shrink-0" aria-hidden />
+              <span>{site.pickup.title} · {site.pickup.short} in Sri Lanka</span>
             </p>
             <h1 className="display mt-4 text-[17vw] leading-[0.82] sm:text-[15vw] xl:text-[13.5rem]">Sri Lanka</h1>
 
@@ -119,12 +127,12 @@ export default function Home() {
 
       {/* ───── Intro bento ───── */}
       <section className="mx-auto max-w-[1400px] px-3 py-3">
-        <div className="grid gap-3 md:grid-cols-4 md:grid-rows-[auto_auto]">
+        <div data-reveal-children className="grid gap-3 md:grid-cols-4 md:grid-rows-[auto_auto]">
           <div className="flex flex-col justify-between rounded-[var(--radius-panel)] bg-moss p-8 text-white md:col-span-2">
             <Tag dark>About us</Tag>
             <div className="mt-10">
               <h2 className="display text-3xl sm:text-4xl">Your local partner for trails, temples &amp; wild places</h2>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/80">
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/90">
                 We&apos;re a team of certified Sri Lankan guides led by {site.leadGuide}. From misty ridge walks above
                 Kandy to sunrise on Sigiriya, we plan small-group adventures that are safe, unhurried and good for the
                 communities we pass through.
@@ -153,7 +161,7 @@ export default function Home() {
           </div>
 
           <div className="relative min-h-[260px] overflow-hidden rounded-[var(--radius-panel)] md:col-span-3">
-            <Image src={IMG.campfire} alt="Hikers gathered around a campfire at dusk" fill sizes="(min-width:768px) 75vw, 100vw" className="object-cover" />
+            <Image src={IMG.campfire} alt="Kandy Hikers guide with guests on a hill-country trip" fill sizes="(min-width:768px) 75vw, 100vw" className="object-cover" />
           </div>
 
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line md:grid-cols-1">
@@ -181,23 +189,41 @@ export default function Home() {
             View all
           </ButtonLink>
         </div>
-        <div className="mt-10 grid gap-3 md:grid-cols-2">
+        <div data-reveal-children className="mt-10 grid gap-3 md:grid-cols-2">
           <TripPhotoCard trip={a} className="h-[380px]" sizes="(min-width:768px) 50vw, 100vw" />
           <TripPhotoCard trip={b} className="h-[380px]" sizes="(min-width:768px) 50vw, 100vw" />
           <TripPhotoCard trip={big} className="h-[460px] md:col-span-2" sizes="100vw" />
         </div>
+        <TailorMadeBanner className="mt-3" />
       </section>
 
-      {/* ───── Explore by type ───── */}
-      <section className="mx-auto max-w-[1400px] px-3 py-12 sm:px-6 sm:py-16">
-        <div className="text-center">
-          <Tag>Explore by type</Tag>
-          <h2 className="display mx-auto mt-4 max-w-4xl text-4xl text-moss-dark sm:text-6xl">
-            One island, every kind of adventure
-          </h2>
-        </div>
-        <div className="mt-10">
-          <CategoryExplorer groups={explorerGroups} />
+      {/* ───── Explore by type (mint band + map contours) ───── */}
+      <div className="band band-mint contours">
+        <section className="mx-auto max-w-[1400px] px-3 py-12 sm:px-6 sm:py-16">
+          <div className="text-center">
+            <Tag>Explore by type</Tag>
+            <h2 className="display mx-auto mt-4 max-w-4xl text-4xl text-moss-dark sm:text-6xl">
+              One island, every kind of adventure
+            </h2>
+          </div>
+          <div data-reveal className="mt-10">
+            <CategoryExplorer groups={explorerGroups} />
+          </div>
+        </section>
+      </div>
+
+      {/* ───── Hidden Sri Lanka: lesser-known tours (trips with `hidden` in trips.ts) ───── */}
+      <section id="hidden-sri-lanka" className="mx-auto max-w-[1400px] scroll-mt-24 px-3 py-14 sm:px-6 sm:py-20">
+        <Tag>Off the beaten path</Tag>
+        <h2 className="display mt-4 max-w-3xl text-4xl text-moss-dark sm:text-5xl">Hidden Sri Lanka – Off the Beaten Path</h2>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+          Rare cultural and jungle experiences most travelers never see. Every visit is arranged with, and led by, the
+          communities themselves.
+        </p>
+        <div data-reveal-children className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {hiddenTrips().map((t) => (
+            <TripCard key={t.slug} trip={toCard(t)} />
+          ))}
         </div>
       </section>
 
@@ -218,6 +244,7 @@ export default function Home() {
             {steps.map((s, i) => (
               <li
                 key={s.n}
+                data-reveal="pop"
                 className={`sticky mb-4 rounded-[var(--radius-panel)] p-8 shadow-sm ${s.bg}`}
                 style={{ top: `${7 + i * 1.5}rem` }}
               >
@@ -225,15 +252,40 @@ export default function Home() {
                   <h3 className="display text-3xl sm:text-4xl">{s.title}</h3>
                   <span className="display text-3xl opacity-60">{s.n}</span>
                 </div>
-                <p className="mt-6 max-w-md text-sm leading-relaxed opacity-80">{s.body}</p>
+                <p className="mt-6 max-w-md text-sm leading-relaxed opacity-90">{s.body}</p>
                 {i === steps.length - 1 && (
                   <div className="relative mt-8 h-56 overflow-hidden rounded-2xl">
-                    <Image src={IMG.trail} alt="Hikers on a mountain trail" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+                    <Image src={IMG.trail} alt="Rocky trail through forest on the Devil's Staircase" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
                   </div>
                 )}
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* ───── Reviews: 3 best-rated, plus the review form ───── */}
+      <div className="band band-sand contours pt-14 sm:pt-20">
+        <RecentReviews limit={3} sort="top" collapsibleForm />
+      </div>
+
+      {/* ───── Past guests photo wall (src/data/guests.ts) ───── */}
+      <section id="guests" className="mx-auto max-w-[1400px] scroll-mt-24 px-3 py-14 sm:px-6 sm:py-20">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <Tag>Our guests</Tag>
+            <h2 className="display mt-4 max-w-3xl text-4xl text-moss-dark sm:text-5xl">Travellers we&apos;ve guided</h2>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+              Real moments from real trips: couples, families and friends from around the world, on the trails, tea
+              estates and safaris of Sri Lanka.
+            </p>
+          </div>
+          <ButtonLink href="/about#guests" variant="outline">
+            See all {guestPhotos.length} photos
+          </ButtonLink>
+        </div>
+        <div className="mt-10">
+          <GuestWall photos={guestPhotos.slice(0, 8)} />
         </div>
       </section>
 
@@ -247,11 +299,11 @@ export default function Home() {
               Tropical heat at the trailhead, cool mist on the ridge, sometimes both in one morning. Here&apos;s what our
               guides tell every group.
             </p>
-            <div className="relative mt-8 hidden h-72 overflow-hidden rounded-[var(--radius-panel)] lg:block">
-              <Image src={IMG.tent} alt="View from a tent opening onto forest" fill sizes="50vw" className="object-cover" />
+            <div data-reveal className="relative mt-8 hidden h-72 overflow-hidden rounded-[var(--radius-panel)] lg:block">
+              <Image src={IMG.tent} alt="Hiker resting under a rock overhang above the valley" fill sizes="50vw" className="object-cover" />
             </div>
           </div>
-          <div className="lg:pt-16">
+          <div data-reveal className="lg:pt-16">
             <Accordion items={packing} />
             <Link href="/guide" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-moss hover:underline">
               Read the full travel guide <ArrowUpRight className="h-4 w-4" />
@@ -260,18 +312,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───── Why us strip ───── */}
-      <section className="mx-auto max-w-[1400px] px-3 pb-20 sm:px-6">
-        <div className="grid gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {why.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="bg-card p-8">
-              <Icon className="h-7 w-7 text-moss" />
-              <p className="mt-4 font-display text-base font-bold uppercase">{title}</p>
-              <p className="mt-1 text-sm text-muted">{body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* ───── Why us strip (mint band) ───── */}
+      <div className="band band-mint mb-3 pt-14 sm:pt-16">
+        <section className="mx-auto max-w-[1400px] px-3 pb-14 sm:px-6 sm:pb-16">
+          <Tag>Why choose us</Tag>
+          <div data-reveal className="mt-4 grid gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line sm:grid-cols-2 lg:grid-cols-5">
+            {why.map(({ icon: Icon, title, body }, i) => (
+              <div key={title} className={`p-8 ${i === 0 ? "bg-sand/60 sm:col-span-2 lg:col-span-1" : "bg-card"}`}>
+                <Icon className="h-7 w-7 text-moss" />
+                <p className="mt-4 font-display text-base font-bold uppercase">{title}</p>
+                <p className="mt-1 text-sm text-muted">{body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
     </>
   );
 }

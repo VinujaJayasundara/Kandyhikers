@@ -5,6 +5,8 @@ import { IMG, trips } from "@/data/trips";
 import { places } from "@/data/destinations";
 import { site } from "@/data/site";
 import { ButtonLink, PageHero, Tag } from "@/components/ui";
+import { GuestWall } from "@/components/GuestWall";
+import { guestPhotos } from "@/data/guests";
 
 export const metadata: Metadata = {
   title: "About",
@@ -20,25 +22,19 @@ const values = [
   { icon: Mountain, title: "Know the hills", body: "We've walked these trails in every season, so we know when and where to go." },
 ];
 
-// TODO: replace with real guide names, photos and bios.
+// The team, as listed on the WordPress site's About page.
 const guides = [
   {
     name: site.leadGuide,
-    role: "Founder & lead guide",
-    bio: "Retired army officer who has led treks in the Knuckles and central hills for years. Plans every route personally.",
-    image: IMG.mistyHiker,
+    role: "Lead certified guide & mentor",
+    bio: "Lead guide and psychologist with 30+ years of hiking and leadership experience. Trained in wilderness first aid, navigation and sustainable tourism.",
+    image: IMG.guideIvor,
   },
   {
-    name: "Guide name",
-    role: "Hiking guide · Knuckles & Hanthana",
-    bio: "Grew up in a village on the edge of the Knuckles forest and knows its trails, birds and plants.",
-    image: IMG.hikerValley,
-  },
-  {
-    name: "Guide name",
-    role: "Cultural & wildlife guide",
-    bio: "Specialist in the Cultural Triangle and Yala, with a background in history and wildlife tracking.",
-    image: IMG.trail,
+    name: "Vinuja Jayasundara",
+    role: "Web developer",
+    bio: "Designed and built the Kandy Hikers website, and keeps it running.",
+    image: IMG.guideVinuja,
   },
 ];
 
@@ -53,7 +49,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero image={IMG.campfire} eyebrow="About us" title="Local guides, from the hills of Kandy">
-        <p className="mt-4 max-w-xl text-white/85">{site.description}</p>
+        <p className="mt-4 max-w-xl text-white/85">Certified local experts. Unforgettable trails. Responsible tourism.</p>
       </PageHero>
 
       {/* Story */}
@@ -61,29 +57,32 @@ export default function AboutPage() {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <Tag>Our story</Tag>
-            <h2 className="display mt-4 text-4xl text-moss-dark sm:text-5xl">Started by a guide who never stopped walking</h2>
+            <h2 className="display mt-4 text-4xl text-moss-dark sm:text-5xl">How did we get here?</h2>
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">
               <p>
-                {site.name} was started in Kandy by {site.leadGuide}, who spent years leading people through the
-                central hills and wanted visitors to see Sri Lanka the way locals do: on foot, at an easy pace, with
-                someone who knows the way.
+                {site.name} began as a simple idea during countless treks across Sri Lanka&apos;s forests, hills and
+                sacred trails. While exploring places like Kumana, Kataragama and the Knuckles Range, our founder and
+                team realised that many people wanted to experience these journeys but lacked reliable guides and clear
+                information.
               </p>
               <p>
-                Today we&apos;re a small team of certified guides. We plan hikes, cultural tours, safaris and coastal trips
-                across the island, but Kandy is still home, and the misty ridges around it are where most of our
-                adventures begin.
+                Combining years of hiking and leadership experience with technology and planning skills, we built{" "}
+                {site.name} as a trusted way to book guided hikes and eco-friendly adventure tours. What started as a
+                passion project among friends has grown into a community of hikers, explorers and nature lovers with
+                one shared goal: to make Sri Lanka&apos;s most beautiful trails safe, accessible and unforgettable for
+                everyone.
               </p>
             </div>
             <div className="mt-8">
               <ButtonLink href="/contact">Plan a trip with us</ButtonLink>
             </div>
           </div>
-          <div className="relative h-[420px] overflow-hidden rounded-[var(--radius-panel)]">
+          <div data-reveal className="relative h-[420px] overflow-hidden rounded-[var(--radius-panel)]">
             <Image src={IMG.tea} alt="Tea plantations in the Sri Lankan hill country" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </div>
         </div>
 
-        <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line md:grid-cols-4">
+        <dl data-reveal className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="bg-card p-8">
               <dd className="display text-4xl text-moss-dark sm:text-5xl">{s.value}</dd>
@@ -97,7 +96,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-[1400px] px-3 pb-20 sm:px-6">
         <Tag>How we work</Tag>
         <h2 className="display mt-4 max-w-3xl text-4xl text-moss-dark sm:text-5xl">What you can count on</h2>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal-children className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {values.map(({ icon: Icon, title, body }) => (
             <div key={title} className="rounded-[var(--radius-panel)] bg-card p-8">
               <Icon className="h-7 w-7 text-moss" />
@@ -108,15 +107,35 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Founder quote */}
+      <section className="mx-auto max-w-[1400px] px-3 pb-20 sm:px-6">
+        <figure data-reveal className="grid overflow-hidden rounded-[var(--radius-panel)] bg-moss text-white md:grid-cols-[1.4fr_1fr]">
+          <blockquote className="flex flex-col justify-center p-8 sm:p-12">
+            <p className="text-xl leading-relaxed sm:text-2xl">
+              &ldquo;Every trail is more than just a path through nature; it&apos;s a journey inward. My goal with{" "}
+              {site.name} is to guide people safely into the wild so they can discover not only Sri Lanka&apos;s beauty
+              but also their own strength and resilience.&rdquo;
+            </p>
+            <figcaption className="mt-6 text-sm">
+              <span className="font-semibold">{site.leadGuide}</span>
+              <span className="text-white/85"> · Lead guide &amp; mentor</span>
+            </figcaption>
+          </blockquote>
+          <div className="relative min-h-[320px]">
+            <Image src={IMG.knucklesGuide} alt="Our guide standing above the forest in the Knuckles Range" fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover" />
+          </div>
+        </figure>
+      </section>
+
       {/* Guides */}
       <section id="guides" className="mx-auto max-w-[1400px] scroll-mt-24 px-3 pb-20 sm:px-6">
-        <Tag>Our guides</Tag>
+        <Tag>Our team</Tag>
         <h2 className="display mt-4 text-4xl text-moss-dark sm:text-5xl">Meet the team</h2>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div data-reveal-children="pop" className="mt-10 grid max-w-4xl gap-4 sm:grid-cols-2">
           {guides.map((g, i) => (
             <article key={g.name + i} className="overflow-hidden rounded-[var(--radius-panel)] bg-card">
-              <div className="relative aspect-[4/3]">
-                <Image src={g.image} alt={g.name} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
+              <div className="relative aspect-[4/5]">
+                <Image src={g.image} alt={g.name} fill sizes="(min-width:640px) 450px, 100vw" className="object-cover object-top" />
               </div>
               <div className="p-6">
                 <h3 className="font-display text-lg font-extrabold uppercase">{g.name}</h3>
@@ -125,6 +144,19 @@ export default function AboutPage() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* Past guests */}
+      <section id="guests" className="mx-auto max-w-[1400px] scroll-mt-24 px-3 pb-20 sm:px-6">
+        <Tag>Our guests</Tag>
+        <h2 className="display mt-4 max-w-3xl text-4xl text-moss-dark sm:text-5xl">Travellers we&apos;ve guided</h2>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+          Couples, families, friends and solo travellers from around the world, on the trails, tea estates, temples and
+          safaris of Sri Lanka.
+        </p>
+        <div className="mt-10">
+          <GuestWall photos={guestPhotos} masonry />
         </div>
       </section>
     </>

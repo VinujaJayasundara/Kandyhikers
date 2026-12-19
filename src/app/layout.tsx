@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Inter } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { WarpReveal } from "@/components/WarpReveal";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -14,6 +16,11 @@ export const metadata: Metadata = {
   description: site.description,
 };
 
+// Colours the phone browser bar to match the site.
+export const viewport: Viewport = {
+  themeColor: "#f4f3ee",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${inter.variable} antialiased`}>
@@ -22,6 +29,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <WarpReveal />
+        <ScrollReveal />
       </body>
     </html>
   );

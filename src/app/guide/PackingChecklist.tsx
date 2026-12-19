@@ -67,7 +67,7 @@ export function PackingChecklist() {
                       <input type="checkbox" className="peer sr-only" checked={checked} onChange={() => toggle(item)} />
                       <span
                         className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-moss ${
-                          checked ? "border-moss bg-moss text-white" : "border-line bg-white"
+                          checked ? "border-moss bg-moss text-white" : "border-field bg-white"
                         }`}
                       >
                         {checked && <Check className="h-3.5 w-3.5" />}

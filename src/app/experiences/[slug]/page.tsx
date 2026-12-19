@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, Clock, MapPin, Mountain, Users, X, MessageCircle, ChevronLeft } from "lucide-react";
-import { categories, formatPrice, getTrip, trips } from "@/data/trips";
-import { whatsappLink } from "@/data/site";
+import { Check, Clock, MapPin, Mountain, Users, X, MessageCircle, ChevronLeft, Plane, HeartHandshake, SlidersHorizontal } from "lucide-react";
+import { categories, formatPrice, getTrip, toCard, trips } from "@/data/trips";
+import { kindOf } from "@/data/catalog";
+import { site, whatsappLink } from "@/data/site";
 import { Gallery } from "@/components/Gallery";
-import { Tag, TripCard } from "@/components/ui";
+import { PickupBanner, Tag, TripCard } from "@/components/ui";
+import { KindBadge } from "@/components/KindBadge";
 import { TripReviews } from "@/components/testimonials/TripReviews";
+import { SeasonalBadge } from "@/components/SeasonalBadge";
+import { SeasonBox } from "@/components/SeasonBox";
+import { TripStops } from "@/components/TripStops";
+import { getSeason } from "@/lib/seasons";
 
 export function generateStaticParams() {
   return trips.map((t) => ({ slug: t.slug }));
@@ -24,7 +30,8 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
   const trip = getTrip(slug);
   if (!trip) notFound();
 
-  const related = trips.filter((t) => t.category === trip.category && t.slug !== trip.slug).slice(0, 3);
+  const season = trip.seasonal ? await getSeason(trip.slug) : null;
+  const related = trips.filter((t) => t.category === trip.category && t.slug !== trip.slug).slice(0, 3).map(toCard);
   const facts = [
     { icon: Clock, label: "Duration", value: trip.duration },
     { icon: Mountain, label: "Difficulty", value: trip.difficulty },
@@ -40,8 +47,21 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
 
       <header className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <Tag>{categories[trip.category].label}</Tag>
+          <div className="flex flex-wrap items-center gap-2">
+            <KindBadge kind={kindOf(trip.category)} />
+            <Tag>{categories[trip.category].label}</Tag>
+            {trip.seasonal && <SeasonalBadge />}
+          </div>
           <h1 className="display mt-4 max-w-4xl text-4xl text-moss-dark sm:text-6xl">{trip.title}</h1>
+          {trip.hidden && (
+            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tags">
+              {trip.hidden.tags.map((t) => (
+                <li key={t} className="rounded-full bg-moss/10 px-3 py-1 text-xs font-semibold text-moss-dark">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </header>
 
@@ -49,17 +69,19 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
         <Gallery images={trip.images} title={trip.title} />
       </div>
 
-      <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line md:grid-cols-4">
+      <ul className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line md:grid-cols-4">
         {facts.map(({ icon: Icon, label, value }) => (
-          <div key={label} className="flex items-center gap-3 bg-card p-5">
-            <Icon className="h-5 w-5 shrink-0 text-moss" />
+          <li key={label} className="flex items-center gap-3 bg-card p-5">
+            <Icon className="h-5 w-5 shrink-0 text-moss" aria-hidden />
             <div>
-              <dt className="text-xs text-muted">{label}</dt>
-              <dd className="text-sm font-semibold">{value}</dd>
+              <p className="text-xs text-muted">{label}</p>
+              <p className="text-sm font-semibold">{value}</p>
             </div>
-          </div>
+          </li>
         ))}
-      </dl>
+      </ul>
+
+      <PickupBanner className="mt-3" />
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_380px]">
         <div className="space-y-14">
@@ -72,6 +94,22 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
               ))}
             </ul>
           </section>
+
+          {trip.hidden && (
+            <section className="rounded-[var(--radius-panel)] bg-sand/50 p-6">
+              <h2 className="flex items-center gap-2 font-display font-bold uppercase">
+                <HeartHandshake className="h-5 w-5 text-moss" aria-hidden /> How these visits work
+              </h2>
+              <ul className="mt-4 space-y-2 text-sm text-ink/85">
+                <li className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-moss" />Visits are arranged with the community and led by its members. It is their home, not a show.</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-moss" />Small groups only, so visits stay unhurried and personal.</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-moss" />Part of every booking goes directly to the community.</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-moss" />Please ask before taking photos, and dress modestly.</li>
+              </ul>
+            </section>
+          )}
+
+          {trip.stops && <TripStops stops={trip.stops} trip={{ slug: trip.slug, title: trip.title }} />}
 
           <section>
             <h2 className="display text-2xl">Itinerary</h2>
@@ -91,7 +129,7 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
             </ol>
           </section>
 
-          <section className="grid gap-6 sm:grid-cols-2">
+          <section data-reveal-children className="grid gap-6 sm:grid-cols-2">
             <div className="rounded-[var(--radius-panel)] bg-card p-6">
               <h2 className="font-display font-bold uppercase">Included</h2>
               <ul className="mt-4 space-y-2 text-sm">
@@ -123,27 +161,51 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
         {/* Sticky enquiry box */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-[var(--radius-panel)] bg-card p-6 shadow-sm">
-            {trip.priceFrom !== null && <p className="text-xs text-muted">From</p>}
-            <p className="display text-3xl">{formatPrice(trip)}</p>
-            {trip.priceNote && <p className="text-sm text-muted">{trip.priceNote}</p>}
-            {trip.groupDiscount && (
-              <p className="mt-4 rounded-xl bg-sand/50 px-4 py-3 text-sm">{trip.groupDiscount}</p>
+            {trip.seasonal ? (
+              <SeasonBox trip={{ slug: trip.slug, title: trip.title }} seasonal={trip.seasonal} season={season} />
+            ) : (
+              <>
+              {trip.priceFrom !== null && <p className="text-xs text-muted">From</p>}
+              <p className="display text-3xl">{formatPrice(trip)}</p>
+              {trip.priceNote && <p className="text-sm text-muted">{trip.priceNote}</p>}
+              {trip.groupDiscount && (
+                <p className="mt-4 rounded-xl bg-sand/50 px-4 py-3 text-sm">{trip.groupDiscount}</p>
+              )}
+              <a
+                href={whatsappLink(`Hi! I'm interested in the ${trip.title}. Could you share availability?`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 flex items-center justify-center gap-2 rounded-full bg-moss py-3.5 text-sm font-semibold text-white transition-colors hover:bg-moss-dark"
+              >
+                <MessageCircle className="h-4 w-4" /> Enquire on WhatsApp
+              </a>
+              <Link
+                href={`/contact?trip=${trip.slug}`}
+                className="mt-2 block rounded-full border border-ink py-3.5 text-center text-sm font-semibold transition-colors hover:bg-ink hover:text-white"
+              >
+                Send an enquiry
+              </Link>
+              </>
             )}
-            <a
-              href={whatsappLink(`Hi! I'm interested in the ${trip.title}. Could you share availability?`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 flex items-center justify-center gap-2 rounded-full bg-moss py-3.5 text-sm font-semibold text-white transition-colors hover:bg-moss-dark"
-            >
-              <MessageCircle className="h-4 w-4" /> Enquire on WhatsApp
-            </a>
-            <Link
-              href={`/contact?trip=${trip.slug}`}
-              className="mt-2 block rounded-full border border-ink py-3.5 text-center text-sm font-semibold transition-colors hover:bg-ink hover:text-white"
-            >
-              Send an enquiry
-            </Link>
             <p className="mt-4 text-center text-xs text-muted">No payment needed to enquire.</p>
+            <div className="mt-5 border-t border-line pt-5">
+              <p className="flex items-center gap-2 text-sm font-semibold">
+                <SlidersHorizontal className="h-4 w-4 text-moss" aria-hidden /> Arranged to your needs
+              </p>
+              <p className="mt-2 text-xs text-muted">
+                Change the dates, pace, length or route, add another trip, or make it private. Just tell us when you enquire.
+              </p>
+            </div>
+            <div className="mt-5 border-t border-line pt-5">
+              <p className="flex items-center gap-2 text-sm font-semibold">
+                <Plane className="h-4 w-4 text-moss" aria-hidden /> We can pick you up from
+              </p>
+              <ul className="mt-2 space-y-1 text-xs text-muted">
+                {site.pickup.points.map((p) => (
+                  <li key={p}>· {p}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </aside>
       </div>
@@ -153,7 +215,7 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
       {related.length > 0 && (
         <section className="mt-20">
           <h2 className="display text-3xl text-moss-dark">You might also like</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal-children className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((t) => (
               <TripCard key={t.slug} trip={t} />
             ))}

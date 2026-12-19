@@ -4,11 +4,12 @@ import { headers } from "next/headers";
 import { updateTag } from "next/cache";
 import { trips } from "@/data/trips";
 import { REQUIRE_APPROVAL, TESTIMONIALS_TAG, canSaveTestimonials, saveTestimonial } from "@/lib/testimonials";
+import { parseMedia } from "@/lib/reviewMedia";
 
 export type TestimonialFormState = {
   status: "idle" | "success" | "error";
   message?: string;
-  errors?: Partial<Record<"name" | "country" | "rating" | "message" | "trip", string>>;
+  errors?: Partial<Record<"name" | "country" | "rating" | "message" | "trip" | "media", string>>;
   values?: Record<string, string>;
 };
 
@@ -40,7 +41,10 @@ export async function addTestimonial(_prev: TestimonialFormState, formData: Form
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) errors.rating = "Please choose a star rating.";
   if (values.message.length < 20) errors.message = "Please write at least 20 characters.";
   if (values.message.length > 1000) errors.message = "Please keep it under 1,000 characters.";
-  if (!trips.some((t) => t.slug === values.trip)) errors.trip = "Please choose the experience you did.";
+  // The experience is optional (general reviews are welcome), but must be a real one if given.
+  if (values.trip && !trips.some((t) => t.slug === values.trip)) errors.trip = "Please choose an experience from the list.";
+  const media = parseMedia(str("media"));
+  if (media === null) errors.media = "Something went wrong with the attached photos or video. Please remove them and try again.";
   if (Object.keys(errors).length) return { status: "error", errors, values };
 
   const h = await headers();
@@ -56,11 +60,12 @@ export async function addTestimonial(_prev: TestimonialFormState, formData: Form
 
   try {
     await saveTestimonial({
-      trip: values.trip,
+      trip: values.trip || undefined,
       name: values.name,
       country: values.country || undefined,
       rating,
       message: values.message,
+      media: media?.length ? media : undefined,
     });
   } catch (err) {
     console.error("Could not save testimonial", err);

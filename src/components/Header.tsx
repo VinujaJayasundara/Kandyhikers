@@ -46,7 +46,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
       <div
         className={`mx-auto flex h-16 max-w-[1400px] items-center justify-between rounded-2xl px-4 transition-colors duration-300 sm:px-6 ${
-          solid ? "bg-paper/90 text-ink shadow-sm backdrop-blur-md" : "bg-transparent text-white"
+          solid ? "bg-paper/90 text-ink shadow-sm backdrop-blur-md" : "bg-transparent text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.35)]"
         }`}
       >
         <Logo />

@@ -2,21 +2,42 @@
 
 /*
   Design tokens — Kandy Hikers
-  Earthy moss green (ties to the logo), warm paper greys, sand/clay accents,
+  Forest green (ties to the logo), warm paper greys, sand/clay accents,
   bold uppercase grotesk headings.
 */
 @theme {
-  --color-paper: #eeeeea;
-  --color-card: #f7f7f4;
-  --color-line: #dcdcd5;
-  --color-ink: #1d2218;
-  --color-muted: #64695c;
-  --color-moss: #5f6a47;
-  --color-moss-dark: #3d4530;
-  --color-moss-light: #8e9873;
+  --color-paper: #f4f3ee;
+  --color-card: #fbfaf6;
+  --color-line: #dfded5;
+  --color-ink: #15201a;
+  --color-muted: #525c55; /* ≥ 4.8:1 on paper, card and the sand highlight */
+  --color-moss: #1f6b4a;
+  --color-moss-dark: #123f2c;
+  --color-moss-light: #7fb89a;
   --color-sand: #e6cfae;
   --color-clay: #d5a08b;
-  --color-sun: #e9b949;
+  --color-sun: #f2c14e;
+
+  /* Form field borders: 3:1 against paper/card so inputs are easy to find (dividers keep --color-line). */
+  --color-field: #78817b;
+  /* Rating stars: deep gold, 3:1 on cards. Empty stars are outlines in --color-field. */
+  --color-star: #b07a0c;
+  /* "When to go" calendar: one hue, light → dark. */
+  --color-season-off: #e3e7e2;
+  --color-season-good: #8cbfa3;
+  --color-season-best: #1f6b4a;
+
+  /* Hike = green, Tour = blue. Used for every Hike/Tour badge, tab and chip on the site. */
+  --color-hike: #3b7a1e;
+  --color-hike-soft: #e3f0d6;
+  --color-hike-ink: #2c5a15;
+  --color-tour: #2a62a8;
+  --color-tour-soft: #dde8f6;
+  --color-tour-ink: #1c4377;
+  /* "Seasonal – Limited Time" (e.g. the Pada Yatra): burnt orange, distinct from hike green / tour blue. White on it 5.5:1. */
+  --color-limited: #b3471d;
+  --color-limited-soft: #fbe3d6;
+  --color-limited-ink: #7a2e10;
 
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -40,6 +61,42 @@ body {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   line-height: 0.95;
+}
+
+/* ───── Section backgrounds ─────
+   .band       inset rounded panel that breaks the page into clear sections (matches the hero inset)
+   .band-mint  soft forest tint   ·  .band-sand  soft sand tint
+   .contours   faint topographic map lines in two corners (public/patterns/contours.svg) */
+.band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-inline: 0.75rem;
+  border-radius: var(--radius-panel);
+}
+.band-mint {
+  background: color-mix(in oklab, var(--color-moss) 9%, var(--color-paper));
+}
+.band-sand {
+  background: color-mix(in oklab, var(--color-sand) 45%, var(--color-paper));
+}
+.contours::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.16;
+  background:
+    url("/patterns/contours.svg") right -180px top -220px / 560px no-repeat,
+    url("/patterns/contours.svg") left -260px bottom -300px / 680px no-repeat;
+}
+@media (min-width: 768px) {
+  .contours::before {
+    background:
+      url("/patterns/contours.svg") right -220px top -300px / 820px no-repeat,
+      url("/patterns/contours.svg") left -320px bottom -420px / 980px no-repeat;
+  }
 }
 
 :focus-visible {
@@ -66,9 +123,9 @@ body {
   --map-land: #e9dcc0;
   --map-land-light: #f5eedd;
   --map-coast: #a99a76;
-  --map-relief-1: #d7dcbc;
-  --map-relief-2: #b9c497;
-  --map-relief-3: #93a26f;
+  --map-relief-1: #d5e2c8;
+  --map-relief-2: #b0cca6;
+  --map-relief-3: #86b08a;
   --map-river: #6fa8b5;
 }
 .map-label {

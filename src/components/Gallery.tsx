@@ -44,6 +44,17 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
               sizes={i === 0 ? "(min-width:640px) 66vw, 100vw" : "33vw"}
               className="object-cover transition-transform duration-700 hover:scale-105"
             />
+            {/* Phones only show the first photo, so say how many there are. */}
+            {i === 0 && images.length > 1 && (
+              <span className="absolute bottom-3 left-3 rounded-full bg-ink/75 px-3 py-1.5 text-xs font-semibold text-white sm:hidden">
+                {images.length} photos
+              </span>
+            )}
+            {i === 2 && images.length > 3 && (
+              <span className="absolute bottom-3 left-3 rounded-full bg-ink/75 px-3 py-1.5 text-xs font-semibold text-white">
+                +{images.length - 3} photos
+              </span>
+            )}
           </button>
         ))}
       </div>

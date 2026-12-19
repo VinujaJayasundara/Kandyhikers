@@ -43,3 +43,6 @@ next-env.d.ts
 # raw photo library (4 GB) — only /public/images is part of the site
 /Images/
 *.tmp
+
+# review photos/videos uploaded while running locally
+/data/uploads/

@@ -1,7 +1,8 @@
-import { getTestimonials } from "@/lib/testimonials";
+import { REQUIRE_APPROVAL, getTestimonials } from "@/lib/testimonials";
 import { Stars } from "./Stars";
 import { TestimonialCard } from "./TestimonialCard";
 import { TestimonialForm } from "./TestimonialForm";
+import { mediaMode } from "@/lib/reviewMedia";
 
 /** Reviews block for a single trip page: summary, list, and the add-a-review form. */
 export async function TripReviews({ trip, title }: { trip: string; title: string }) {
@@ -22,7 +23,7 @@ export async function TripReviews({ trip, title }: { trip: string; title: string
       </div>
 
       {list.length > 0 ? (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal-children className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((t) => (
             <TestimonialCard key={t.id} t={t} />
           ))}
@@ -33,11 +34,13 @@ export async function TripReviews({ trip, title }: { trip: string; title: string
         </p>
       )}
 
-      <div className="mt-6 rounded-[var(--radius-panel)] bg-card p-6 sm:p-10">
+      <div data-reveal className="mt-6 rounded-[var(--radius-panel)] bg-card p-6 sm:p-10">
         <h3 className="display text-2xl">Share your experience</h3>
-        <p className="mt-2 text-sm text-muted">Your review helps other travellers choose their adventure.</p>
+        <p className="mt-2 text-sm text-muted">
+          Your review helps other travellers choose their adventure.{REQUIRE_APPROVAL && " We check new reviews before they go live."}
+        </p>
         <div className="mt-6">
-          <TestimonialForm trip={trip} />
+          <TestimonialForm trip={trip} mediaMode={mediaMode()} />
         </div>
       </div>
     </section>

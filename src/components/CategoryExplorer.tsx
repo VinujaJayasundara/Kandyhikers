@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { categories, type Category } from "@/data/catalog";
+import { categories, kindOf, type Category } from "@/data/catalog";
 import type { TripCardData } from "@/data/trips";
+import { KindBadge, kindStyle } from "./KindBadge";
 
 const keys = Object.keys(categories) as Category[];
 
@@ -25,7 +26,7 @@ export function CategoryExplorer({ groups }: { groups: Record<Category, TripCard
             aria-selected={active === k}
             onClick={() => setActive(k)}
             className={`rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-widest transition-colors ${
-              active === k ? "bg-ink text-white" : "bg-card text-muted hover:text-ink"
+              active === k ? kindStyle[kindOf(k)].solid : "bg-card text-muted hover:text-ink"
             }`}
           >
             {categories[k].label}
@@ -38,7 +39,8 @@ export function CategoryExplorer({ groups }: { groups: Record<Category, TripCard
           <Image key={cat.image} src={cat.image} alt={cat.label} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
           <div className="absolute bottom-0 p-8">
-            <h3 className="display text-4xl">{cat.label}</h3>
+            <KindBadge kind={kindOf(active)} />
+            <h3 className="display mt-3 text-4xl">{cat.label}</h3>
             <p className="mt-3 max-w-md text-sm text-white/85">{cat.blurb}</p>
           </div>
         </div>
@@ -53,7 +55,8 @@ export function CategoryExplorer({ groups }: { groups: Record<Category, TripCard
                   <Image src={t.images[0]} alt="" fill sizes="96px" className="object-cover" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="font-display text-sm font-bold uppercase">{t.title}</p>
+                  <KindBadge kind={t.kind} variant="soft" />
+                  <p className="mt-1 font-display text-sm font-bold uppercase">{t.title}</p>
                   <p className="mt-1 text-xs text-muted">
                     {t.destination} · {t.duration} · {t.difficulty}
                   </p>
