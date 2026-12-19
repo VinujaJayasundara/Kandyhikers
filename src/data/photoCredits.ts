@@ -149,5 +149,184 @@ export const photoCredits: Record<string, PhotoCredit> = {
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Hemp_Work_at_the_Kandyan_Art_Association.jpg",
     "note": "Dumbara weaving loom, Kandyan Art Association"
+  },
+  "/images/commons/yala.jpg": {
+    "title": "Sri-lankan-leopard-yala-casey-klebba",
+    "author": "Casey Klebba",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sri-lankan-leopard-yala-casey-klebba.jpg"
+  },
+  "/images/commons/wilpattu.jpg": {
+    "title": "A Sri Lankan leopard (Panthera pardus kotiya) on a trail in Wilpattu National Park",
+    "author": "W.Hasitha Gayal Welgama",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Sri_Lankan_leopard_(Panthera_pardus_kotiya)_on_a_trail_in_Wilpattu_National_Park.jpg"
+  },
+  "/images/commons/minneriya.jpg": {
+    "title": "Elephants of Minneriya National Park, Sri Lanka",
+    "author": "Eli Solidum",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephants_of_Minneriya_National_Park,_Sri_Lanka.jpg"
+  },
+  "/images/commons/udawalawe.jpg": {
+    "title": "Dead Wood in the Udawalawe National Park",
+    "author": "Peter Addor",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dead_Wood_in_the_Udawalawe_National_Park.jpg"
+  },
+  "/images/commons/wasgamuwa.jpg": {
+    "title": "Elepahant at Wasgamuwa National Park, SriLanka",
+    "author": "Chamrith",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elepahant_at_Wasgamuwa_National_Park,_SriLanka.jpg"
+  },
+  "/images/commons/kumana.jpg": {
+    "title": "Wet Lands of Kumana National Park",
+    "author": "Dilanthaonline",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wet_Lands_of_Kumana_National_Park.jpg"
+  },
+  "/images/commons/horton-plains-sambar.jpg": {
+    "title": "Sambar Deer in Horton plains",
+    "author": "Nalin.Adikaram",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sambar_Deer_in_Horton_plains.jpg"
+  },
+  "/images/commons/sinharaja.jpg": {
+    "title": "Sinharaja Forest Sri Lanka",
+    "author": "Ruchira159",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinharaja_Forest_Sri_Lanka.jpg"
+  },
+  "/images/commons/st-clairs-devon.jpg": {
+    "title": "St. Clair's Falls - panoramio",
+    "author": "Pol van den Scheetek",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:St._Clair%27s_Falls_-_panoramio.jpg"
+  },
+  "/images/commons/peak-wilderness.jpg": {
+    "title": "Adams Peak, Sri Buddha",
+    "author": "CaCo789",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adams_Peak,_Sri_Buddha.jpg"
+  },
+  "/images/commons/knuckles-caves.jpg": {
+    "title": "Duwili Ella cave behind the waterfall",
+    "author": "Gayan Rajapakshe",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Duwili_Ella_cave_behind_the_waterfall.jpg",
+    "note": "Cave behind Duwili Ella, Knuckles range"
+  },
+  "/images/commons/kandy-nature.jpg": {
+    "title": "Roystonea oleracea in Peradeniya Royal Botanic Gardens",
+    "author": "Dudva",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Roystonea_oleracea_in_Peradeniya_Royal_Botanic_Gardens.jpg"
+  },
+  "/images/commons/heeloya-village.jpg": {
+    "title": "Meemure Paddy Fields",
+    "author": "Astronomyinertia",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Meemure_Paddy_Fields.JPG",
+    "note": "Meemure, a neighbouring Knuckles village"
+  },
+  "/images/commons/snorkeling.jpg": {
+    "title": "The Beauty of Pigeon Island - Beautiful Ocean",
+    "author": "Mishen D.Perera",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Beauty_of_Pigeon_Island_-_Beautiful_Ocean.jpg"
+  },
+  "/images/commons/hunasgiriya.jpg": {
+    "title": "Landscape in hunnasgiriya",
+    "author": "Yumeshan Lakshitha",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Landscape_in_hunnasgiriya.jpg"
+  },
+  "/images/commons/hunasgiriya-2.jpg": {
+    "title": "Knuckels at Hunnasgiriya",
+    "author": "Dhananjaya Bulathwatte",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Knuckels_at_Hunnasgiriya.jpg"
+  },
+  "/images/commons/pollebedda.jpg": {
+    "title": "Tisahamy Aththo with Some Vedda Women",
+    "author": "MediaJet (photo owned by P. Jayawardene)",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tisahamy_Aththo_with_Some_Vedda_Women.jpg",
+    "note": "Vedda chief Tisahamy Aththo with Vedda women"
+  },
+  "/images/commons/pollebedda-2.jpg": {
+    "title": "Vedda stone tools",
+    "author": "Frantishak",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vedda_stone_tools.JPG"
+  },
+  "/images/commons/veddas.jpg": {
+    "title": "Vedda Divination, the shaman holds a bow Wellcome M0005322",
+    "author": "Wellcome Collection",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vedda_Divination,_the_shaman_holds_a_bow_Wellcome_M0005322.jpg",
+    "note": "Historical photo"
+  },
+  "/images/commons/veddas-2.jpg": {
+    "title": "Tisahamy Aththo (Vedda Chief)",
+    "author": "MediaJet (photo owned by P. Jayawardene)",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tisahamy_Aththo_(Vedda_Chief).jpg"
+  },
+  "/images/commons/kataragama.jpg": {
+    "title": "Kataragama temple entrance",
+    "author": "Adbar",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kataragama_temple_entrance.jpg"
+  },
+  "/images/commons/ravana-cave-2.jpg": {
+    "title": "Ravana Cave 2023-05-04",
+    "author": "Alexey Komarov",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ravana_Cave_2023-05-04.jpg"
+  },
+  "/images/commons/kandy-perahera.jpg": {
+    "title": "Elephants of Kandy Esala Perahera",
+    "author": "Daniel Liabeuf",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephants_of_Kandy_Esala_Perahera.jpg"
+  },
+  "/images/commons/mirissa.jpg": {
+    "title": "Mirissa-Plage (3)",
+    "author": "Ji-Elle",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mirissa-Plage_(3).jpg"
+  },
+  "/images/commons/knuckles-range.jpg": {
+    "title": "The Knuckles Mountain Range",
+    "author": "Nethupa Lekamge",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Knuckles_Mountain_Range.jpg"
   }
 };

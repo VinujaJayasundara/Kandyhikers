@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ShieldCheck, Users, Leaf, Compass, Plane, MapPinned, HeartHandshake, SlidersHorizontal, MessageCircle } from "lucide-react";
-import { IMG, getTrip, toCard } from "@/data/trips";
+import { IMG } from "@/data/trips";
 import { site, whatsappLink } from "@/data/site";
-import { ButtonLink, Tag, TripPhotoCard } from "@/components/ui";
+import { ButtonLink, Tag } from "@/components/ui";
 import { CategoryTiles } from "@/components/CategoryTiles";
-import { getCatalog, tripCategoryMap } from "@/lib/explore";
+import { getCatalog } from "@/lib/explore";
 import { Accordion } from "@/components/Accordion";
 import { RecentReviews } from "@/components/testimonials/RecentReviews";
 import { BounceCards } from "@/components/BounceCards";
@@ -74,10 +74,6 @@ const reasons = [
 
 export default async function Home() {
   const catalog = await getCatalog();
-  const tripCats = tripCategoryMap(catalog);
-  const big = toCard(getTrip("knuckles-mountain-range")!);
-  const a = toCard(getTrip("hanthana-mountain-range")!);
-  const b = toCard(getTrip("ella-rock-scenic-hike")!);
 
   return (
     <>
@@ -214,26 +210,6 @@ export default async function Home() {
               </a>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ───── Popular experiences ───── */}
-      <section className="mx-auto max-w-[1400px] px-3 py-14 sm:px-6 sm:py-20">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <Tag>Popular experiences</Tag>
-            <h2 className="display mt-4 max-w-3xl text-4xl text-moss-dark sm:text-5xl">
-              Mountain trails &amp; hidden summits, guided by locals
-            </h2>
-          </div>
-          <ButtonLink href="/experiences" variant="outline">
-            View all
-          </ButtonLink>
-        </div>
-        <div data-reveal-children className="mt-10 grid gap-3 md:grid-cols-2">
-          <TripPhotoCard trip={a} categories={tripCats[a.slug]} className="h-[380px]" sizes="(min-width:768px) 50vw, 100vw" />
-          <TripPhotoCard trip={b} categories={tripCats[b.slug]} className="h-[380px]" sizes="(min-width:768px) 50vw, 100vw" />
-          <TripPhotoCard trip={big} categories={tripCats[big.slug]} className="h-[460px] md:col-span-2" sizes="100vw" />
         </div>
       </section>
 

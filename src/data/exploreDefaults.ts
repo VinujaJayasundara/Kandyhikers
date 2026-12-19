@@ -71,22 +71,22 @@ const places: Place[] = [
   tripPlace("padayathra", "cultural", { region: "east" }),
 
   // Eco
-  { id: "kandy-nature", name: "Kandy", category: "eco", region: "hills", duration: "Half day", blurb: "Forest reserves, the Royal Botanic Gardens and green hills on the edge of the city, our home base.", image: IMG.kandyLake },
-  { id: "peak-wilderness", name: "Peak Wilderness Sanctuary", category: "eco", region: "hills", duration: "1–2 days", blurb: "The protected forest around Adam's Peak, rich in endemic birds, streams and misty montane forest.", image: IMG.peaksClouds },
+  { id: "kandy-nature", name: "Kandy", category: "eco", region: "hills", duration: "Half day", blurb: "Forest reserves, the Royal Botanic Gardens and green hills on the edge of the city, our home base." },
+  { id: "peak-wilderness", name: "Peak Wilderness Sanctuary", category: "eco", region: "hills", duration: "1–2 days", blurb: "The protected forest around Adam's Peak, rich in endemic birds, streams and misty montane forest." },
   tripPlace("knuckles-mountain-range", "eco", { id: "knuckles-eco", name: "Knuckles Mountain Range", region: "hills" }),
-  { id: "sinharaja", name: "Rainforests: Sinharaja Forest Reserve", category: "eco", region: "south", duration: "Full day", blurb: "The island's last large lowland rainforest and a UNESCO site, with mixed flocks of endemic birds.", image: IMG.forest },
+  { id: "sinharaja", name: "Rainforests: Sinharaja Forest Reserve", category: "eco", region: "south", duration: "Full day", blurb: "The island's last large lowland rainforest and a UNESCO site, with mixed flocks of endemic birds." },
   { id: "horton-plains-eco", name: "Cloud forests & misty mountains: Horton Plains", category: "eco", region: "hills", duration: "Half day", blurb: "Highland grassland and cloud forest at 2,000 m, ending at the World's End cliff.", image: IMG.hortonPlains },
   tripPlace("nuwara-eliya-tour", "eco", { region: "hills" }),
 
   // Community
-  { id: "heeloya-village", name: "Heeloya Village Experience (Knuckles)", category: "community", region: "hills", duration: "1–2 days", blurb: "Stay with a farming village in the Knuckles valley: paddy fields, river walks and home-cooked meals with your hosts.", image: IMG.devilsVillage },
+  { id: "heeloya-village", name: "Heeloya Village Experience (Knuckles)", category: "community", region: "hills", duration: "1–2 days", blurb: "Stay with a farming village in the Knuckles valley: paddy fields, river walks and home-cooked meals with your hosts." },
   { id: "sigiriya-village", name: "Sigiriya Village Experience", category: "community", region: "triangle", duration: "Half day", blurb: "A village walk, a bullock-cart ride and farm-to-table cooking with a local family near Sigiriya." },
 
   // Water adventures
   { id: "white-water-rafting", name: "White-water rafting", category: "sports", region: "hills", duration: "Half day", blurb: "Grade 2–3 rapids on the Kelani River at Kitulgala, with trained rafting crews." },
   { id: "boat-safaris", name: "Boat safaris", category: "sports", region: "south", duration: "Half day", blurb: "Mangrove and river safaris (Madu Ganga, Bentota) for crocodiles, monitor lizards and birds." },
   tripPlace("sri-lanka-diving-experience", "sports", { name: "Scuba diving", region: "south" }),
-  { id: "snorkeling", name: "Snorkeling", category: "sports", region: "east", duration: "Half day", blurb: "Clear, shallow reefs at Pigeon Island (east) and Hikkaduwa (south), depending on the season.", image: IMG.coral },
+  { id: "snorkeling", name: "Snorkeling", category: "sports", region: "east", duration: "Half day", blurb: "Clear, shallow reefs at Pigeon Island (east) and Hikkaduwa (south), depending on the season." },
 
   // Hikes: every hike already on the site
   ...trips.filter((t) => t.category === "hiking").map((t) => tripPlace(t.slug, "hikes")),
@@ -110,13 +110,13 @@ const places: Place[] = [
   { id: "ravana-falls", name: "Ravana Falls (Ella)", category: "waterfalls", region: "hills", duration: "Half day", blurb: "A wide, tiered waterfall beside the Ella road, linked to the Ramayana legend.", image: "/images/guests/guests-08.jpg" },
   { id: "diyaluma-falls", name: "Diyaluma Falls", category: "waterfalls", region: "hills", duration: "Half day", blurb: "One of the island's highest falls, with natural rock pools to swim in at the top." },
   { id: "bambarakanda-falls", name: "Bambarakanda Falls", category: "waterfalls", region: "hills", duration: "Half day", blurb: "Sri Lanka's tallest waterfall, dropping 263 m through pine forest." },
-  { id: "st-clairs-devon", name: "St. Clair's and Devon Falls", category: "waterfalls", region: "hills", duration: "Half day", blurb: "Two famous falls in the tea country around Talawakelle, best seen on the drive to Nuwara Eliya.", image: IMG.waterfall },
+  { id: "st-clairs-devon", name: "St. Clair's and Devon Falls", category: "waterfalls", region: "hills", duration: "Half day", blurb: "Two famous falls in the tea country around Talawakelle, best seen on the drive to Nuwara Eliya." },
   { id: "bakers-falls", name: "Baker's Falls (Horton Plains)", category: "waterfalls", region: "hills", duration: "Half day", blurb: "A pretty waterfall on the Horton Plains walking loop, on the way back from World's End." },
   { id: "dunhinda-falls", name: "Dunhinda Falls (Badulla)", category: "waterfalls", region: "hills", duration: "Half day", blurb: "A misty, veil-like waterfall reached by a short forest walk near Badulla." },
 
   // Caves
   { id: "nuwaragala-cave", name: "Nuwaragala Cave", category: "caves", region: "east", duration: "Full day", blurb: "A huge rock and cave complex in the eastern jungle, with ancient inscriptions and wide views." },
-  { id: "knuckles-caves", name: "Caves of the Knuckles Mountain Range", category: "caves", region: "hills", duration: "Full day", blurb: "Rock shelters and caves along the Knuckles trails, some once used by monks and villagers.", image: IMG.tent },
+  { id: "knuckles-caves", name: "Caves of the Knuckles Mountain Range", category: "caves", region: "hills", duration: "Full day", blurb: "Rock shelters and caves along the Knuckles trails, some once used by monks and villagers." },
   tripPlace("ravana-cave-ella", "caves", { id: "ravana-cave", region: "hills" }), // also called Nil Diya Pokuna
 
   // Safaris and beaches (from the trip pages)
