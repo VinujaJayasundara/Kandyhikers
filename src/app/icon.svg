@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Browser-tab icon: simplified LogoMark (no trail, so it stays crisp at 16px). -->
+  <!-- Browser-tab icon: LogoMark without the trail, so it stays crisp at 16px. -->
   <defs>
     <clipPath id="b"><circle cx="32" cy="32" r="32"/></clipPath>
   </defs>
   <g clip-path="url(#b)">
-    <rect width="64" height="64" fill="#123f2c"/>
-    <circle cx="45" cy="20" r="7" fill="#f2c14e"/>
-    <path d="M2 50 L22 30 L30 38 L40 25 L64 50 V64 H2Z" fill="#7fb89a"/>
-    <path d="M-2 56 L26 18 L54 56Z" fill="#f5eedd"/>
-    <path d="M26 18 L54 56 H34 L31 38Z" fill="#d6caa9"/>
-    <path d="M-2 54 Q32 47 66 54 V66 H-2Z" fill="#1f6b4a"/>
+    <rect width="64" height="64" fill="#b3261e"/>
+    <circle cx="44" cy="20" r="8.5" fill="#f4b400"/>
+    <path d="M0 52 L22 20 L34 36 L42 27 L64 52Z" fill="#141414"/>
+    <path d="M22 20 L27 27 L23.8 26 L21.5 28.5 L19 26 L17.6 27Z" fill="#f6ead2"/>
+    <path d="M-2 60 L18 45 L30 52 L46 40 L66 60 V66 H-2Z" fill="#1e7a46"/>
   </g>
 </svg>
