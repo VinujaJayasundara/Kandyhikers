@@ -94,24 +94,25 @@ export default async function Home() {
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/60" />
+          {/* Phones: darker from the middle down so the text stays readable over the bright sky. */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/45 to-black/80 md:from-black/45 md:via-transparent md:to-black/60" />
 
-          <div className="relative px-5 pb-6 sm:px-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80 sm:text-sm">
+          <div className="relative px-5 pb-6 pt-28 sm:px-10 md:pt-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-sm sm:tracking-[0.2em]">
               Personally guided by {site.leadGuide}
             </p>
-            <h1 className="display mt-3 max-w-5xl text-[2.6rem] leading-[0.92] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+            <h1 className="display mt-3 max-w-5xl text-[2.1rem] leading-[0.95] [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
               Plan Your Tours in Sri Lanka with an Experienced Guide
             </h1>
-            <p className="mt-5 max-w-xl text-sm text-white/90 sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-white sm:mt-5 sm:text-base">
               From ancient temples to misty mountains, hidden villages to golden beaches, we plan journeys around you.
             </p>
-            <p className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full bg-sun px-3.5 py-1.5 text-xs font-semibold text-ink sm:text-sm">
+            <p className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full bg-sun px-3 py-1.5 text-[11px] font-semibold leading-snug text-ink sm:px-3.5 sm:text-sm">
               <Plane className="h-4 w-4 shrink-0" aria-hidden />
               <span>{site.pickup.line}</span>
             </p>
 
-            <div className="mt-6 flex flex-col gap-6 border-t border-white/25 pt-5 text-xs sm:flex-row sm:items-end sm:justify-between">
+            <div className="mt-5 flex flex-col gap-6 text-xs sm:mt-6 sm:flex-row sm:items-end sm:justify-between sm:border-t sm:border-white/25 sm:pt-5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   href="/contact"
@@ -123,7 +124,7 @@ export default async function Home() {
                   Explore Experiences
                 </ButtonLink>
               </div>
-              <dl className="grid grid-cols-3 gap-6 text-white/70 sm:min-w-[380px]">
+              <dl className="hidden grid-cols-3 gap-6 text-white/70 sm:grid sm:min-w-[380px]">
                 <div>
                   <dt>Base</dt>
                   <dd className="mt-1 font-semibold text-white">Kandy</dd>
