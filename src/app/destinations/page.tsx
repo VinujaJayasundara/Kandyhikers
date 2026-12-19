@@ -100,8 +100,9 @@ export default function DestinationsPage() {
         );
       })}
 
-      {/* When to go */}
-      <section className="mx-auto max-w-[1400px] px-3 py-14 sm:px-6 sm:py-20">
+      {/* When to go (mint band) */}
+      <div className="band band-mint contours ridges mt-14 mb-3 sm:mt-20">
+      <section className="mx-auto max-w-[1400px] px-3 pt-14 sm:px-6 sm:pt-20">
         <div data-reveal id="when-to-go" className="scroll-mt-24 rounded-[var(--radius-panel)] bg-card p-6 sm:p-10">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
@@ -160,6 +161,7 @@ export default function DestinationsPage() {
           <ButtonLink href="/contact" variant="light">Ask a local guide</ButtonLink>
         </div>
       </section>
+      </div>
     </>
   );
 }

@@ -8,8 +8,11 @@ import { ButtonLink, Tag, TailorMadeBanner, TripCard, TripPhotoCard } from "@/co
 import { CategoryExplorer } from "@/components/CategoryExplorer";
 import { Accordion } from "@/components/Accordion";
 import { RecentReviews } from "@/components/testimonials/RecentReviews";
-import { GuestWall } from "@/components/GuestWall";
+import { BounceCards } from "@/components/BounceCards";
 import { guestPhotos } from "@/data/guests";
+
+// Five guest photos for the bouncing stack (guests-NN.jpg).
+const bounceGuests = [20, 4, 5, 12, 9].map((n) => guestPhotos.find((p) => p.src.endsWith(`-${String(n).padStart(2, "0")}.jpg`))!);
 
 const steps = [
   {
@@ -198,7 +201,7 @@ export default function Home() {
       </section>
 
       {/* ───── Explore by type (mint band + map contours) ───── */}
-      <div className="band band-mint contours">
+      <div className="band band-mint contours ridges">
         <section className="mx-auto max-w-[1400px] px-3 py-12 sm:px-6 sm:py-16">
           <div className="text-center">
             <Tag>Explore by type</Tag>
@@ -270,8 +273,8 @@ export default function Home() {
       </div>
 
       {/* ───── Past guests photo wall (src/data/guests.ts) ───── */}
-      <section id="guests" className="mx-auto max-w-[1400px] scroll-mt-24 px-3 py-14 sm:px-6 sm:py-20">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <section id="guests" className="mx-auto max-w-[1400px] scroll-mt-24 overflow-x-clip px-3 py-14 sm:px-6 sm:py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr]">
           <div>
             <Tag>Our guests</Tag>
             <h2 className="display mt-4 max-w-3xl text-4xl text-moss-dark sm:text-5xl">Travellers we&apos;ve guided</h2>
@@ -279,13 +282,30 @@ export default function Home() {
               Real moments from real trips: couples, families and friends from around the world, on the trails, tea
               estates and safaris of Sri Lanka.
             </p>
+            <div className="mt-8">
+              <ButtonLink href="/about#guests" variant="outline">
+                See all {guestPhotos.length} photos
+              </ButtonLink>
+            </div>
           </div>
-          <ButtonLink href="/about#guests" variant="outline">
-            See all {guestPhotos.length} photos
-          </ButtonLink>
-        </div>
-        <div className="mt-10">
-          <GuestWall photos={guestPhotos.slice(0, 8)} />
+          <BounceCards
+            className="mx-auto"
+            images={bounceGuests.map((p) => ({ src: p.src, alt: `Kandy Hikers guests: ${p.caption}` }))}
+            containerWidth={640}
+            containerHeight={360}
+            cardSize={220}
+            spread={80}
+            rotation={7}
+            arc={6}
+            pushDistance={90}
+            hoverScale={1.08}
+            bounciness={0.6}
+            animationDelay={0.2}
+            animationStagger={0.08}
+            borderWidth={6}
+            borderColor="#fbfaf6"
+            radius={26}
+          />
         </div>
       </section>
 
@@ -313,7 +333,7 @@ export default function Home() {
       </section>
 
       {/* ───── Why us strip (mint band) ───── */}
-      <div className="band band-mint mb-3 pt-14 sm:pt-16">
+      <div className="band band-mint contours ridges mb-3 pt-14 sm:pt-16">
         <section className="mx-auto max-w-[1400px] px-3 pb-14 sm:px-6 sm:pb-16">
           <Tag>Why choose us</Tag>
           <div data-reveal className="mt-4 grid gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line sm:grid-cols-2 lg:grid-cols-5">

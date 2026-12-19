@@ -41,7 +41,9 @@ export default function ExperiencesPage() {
           <ExperiencesBrowser trips={cards} regions={regionOptions} />
         </Suspense>
       </section>
-      <RecentReviews />
+      <div className="band band-sand contours mb-3 pt-14 sm:pt-20">
+        <RecentReviews />
+      </div>
     </>
   );
 }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" preserveAspectRatio="none">
+  <!-- Two layered mountain ridges, used faintly along the bottom of tinted sections (.ridges). -->
+  <path fill="#1f6b4a" fill-opacity="0.55" d="M0 150 L90 108 L160 128 L260 62 L340 104 L420 84 L520 132 L610 70 L700 40 L790 92 L880 74 L980 118 L1080 58 L1170 86 L1250 66 L1350 110 L1440 80 L1530 102 L1600 88 L1600 220 L0 220 Z"/>
+  <path fill="#1f6b4a" d="M0 186 L110 150 L200 168 L300 128 L400 162 L500 140 L590 172 L700 118 L800 154 L900 136 L1010 170 L1110 126 L1210 160 L1300 142 L1400 176 L1500 138 L1600 160 L1600 220 L0 220 Z"/>
+</svg>

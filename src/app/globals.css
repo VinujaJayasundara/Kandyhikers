@@ -49,8 +49,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Faint paper grain over the whole page: a tiny tiled noise image, so it costs almost nothing to draw. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 body {
-  background: var(--color-paper);
+  background: var(--grain), var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
@@ -75,10 +80,32 @@ body {
   border-radius: var(--radius-panel);
 }
 .band-mint {
-  background: color-mix(in oklab, var(--color-moss) 9%, var(--color-paper));
+  background: var(--grain), color-mix(in oklab, var(--color-moss) 9%, var(--color-paper));
 }
 .band-sand {
-  background: color-mix(in oklab, var(--color-sand) 45%, var(--color-paper));
+  background: var(--grain), color-mix(in oklab, var(--color-sand) 45%, var(--color-paper));
+}
+/* .ridges  faint mountain horizon along the bottom of a band (public/patterns/ridges.svg) */
+.ridges {
+  padding-bottom: 3.5rem;
+}
+.ridges::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 5rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.1;
+  background: url("/patterns/ridges.svg") bottom / 100% 100% no-repeat;
+}
+@media (min-width: 768px) {
+  .ridges {
+    padding-bottom: 5rem;
+  }
+  .ridges::after {
+    height: 8rem;
+  }
 }
 .contours::before {
   content: "";
@@ -167,4 +194,23 @@ body {
   textarea {
     font-size: 16px;
   }
+}
+
+/* BounceCards: each card pops in (scale 0 → 1) once the stack scrolls into view. */
+.bounce-card {
+  transform: scale(0);
+}
+.bounce-card.is-in {
+  animation-name: bounce-in;
+  animation-duration: 700ms;
+  animation-fill-mode: both;
+}
+@keyframes bounce-in {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bounce-card,
+  .bounce-card.is-in { transform: none; animation: none; }
+  .bounce-cards > li { transition: none !important; }
 }

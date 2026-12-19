@@ -92,8 +92,9 @@ export default function AboutPage() {
         </dl>
       </section>
 
-      {/* Values */}
-      <section className="mx-auto max-w-[1400px] px-3 pb-20 sm:px-6">
+      {/* Values (mint band) */}
+      <div className="band band-mint contours ridges mb-20">
+      <section className="mx-auto max-w-[1400px] px-3 pt-14 sm:px-6 sm:pt-20">
         <Tag>How we work</Tag>
         <h2 className="display mt-4 max-w-3xl text-4xl text-moss-dark sm:text-5xl">What you can count on</h2>
         <div data-reveal-children className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -106,6 +107,7 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+      </div>
 
       {/* Founder quote */}
       <section className="mx-auto max-w-[1400px] px-3 pb-20 sm:px-6">
@@ -147,8 +149,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Past guests */}
-      <section id="guests" className="mx-auto max-w-[1400px] scroll-mt-24 px-3 pb-20 sm:px-6">
+      {/* Past guests (sand band) */}
+      <div className="band band-sand contours mb-3">
+      <section id="guests" className="mx-auto max-w-[1400px] scroll-mt-24 px-3 py-14 sm:px-6 sm:py-20">
         <Tag>Our guests</Tag>
         <h2 className="display mt-4 max-w-3xl text-4xl text-moss-dark sm:text-5xl">Travellers we&apos;ve guided</h2>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
@@ -159,6 +162,7 @@ export default function AboutPage() {
           <GuestWall photos={guestPhotos} masonry />
         </div>
       </section>
+      </div>
     </>
   );
 }
