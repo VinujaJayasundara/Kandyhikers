@@ -189,6 +189,7 @@ export const trips: Trip[] = [
           id: "horton-plains",
           name: "Horton Plains",
           blurb: "Not a jeep safari but a highland walk: cloud forest and grassland at 2,000 m, ending at the World's End cliff. Look out for sambar deer.",
+          image: IMG.hortonPlains,
           meta: "Hill country · best Jan – Mar",
         },
       ],
@@ -634,7 +635,7 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Transport", "Tea factory visit"],
     excluded: ["Entrance tickets", "Meals", "Accommodation", "Tips"],
     bring: ["Warm layer (evenings are cold)", "Rain jacket", "Comfortable shoes"],
-    images: [IMG.tea, IMG.mistyHiker, IMG.peaksClouds],
+    images: [IMG.hillSunrise, IMG.seethaAmman, IMG.gregoryLake, IMG.moonPlains, IMG.hortonPlains, IMG.tea, IMG.mistyHiker],
     draft: true,
     stops: {
       title: "Places you can visit",
@@ -644,6 +645,7 @@ export const trips: Trip[] = [
           id: "gregory-lake",
           name: "Gregory Lake",
           blurb: "A colonial-era lake at the edge of town, with boat rides, pony rides and a lakeside walking path.",
+          image: IMG.gregoryLake,
         },
         {
           id: "victoria-park",
@@ -659,6 +661,7 @@ export const trips: Trip[] = [
           id: "seetha-amman",
           name: "Seetha Amman Temple",
           blurb: "A colourful Hindu temple beside a mountain stream, linked to the Ramayana legend of Sita.",
+          image: IMG.seethaAmman,
         },
         {
           id: "lovers-leap",
@@ -679,6 +682,7 @@ export const trips: Trip[] = [
           id: "moon-plains",
           name: "Moon Plains",
           blurb: "A highland grassland with a 360° view over the hills. On a clear morning you can see several of the island's highest peaks.",
+          image: IMG.moonPlains,
         },
         {
           id: "ambewela",

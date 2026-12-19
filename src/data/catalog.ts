@@ -56,6 +56,12 @@ export const IMG = {
   elephant: own("safari-elephants-jeep"),
   elephants: own("elephant-herd"),
   tea: own("tea-estate"),
+  // Nuwara Eliya
+  hillSunrise: own("hill-country-sunrise"),
+  gregoryLake: own("gregory-lake"),
+  seethaAmman: own("seetha-amman-temple"),
+  moonPlains: own("moon-plains"),
+  hortonPlains: own("horton-plains-stream"),
   kandy: own("kandy-temple-of-the-tooth"),
   pekoeTrail: own("pekoe-trail-hike"),
   peaksClouds: own("misty-grassland"),

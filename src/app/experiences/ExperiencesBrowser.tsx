@@ -14,14 +14,17 @@ import {
   type DurationGroup,
   type Kind,
 } from "@/data/catalog";
+import { Search, X } from "lucide-react";
 import type { TripCardData } from "@/data/trips";
-import { TripCard } from "@/components/ui";
+import { TailorMadeCard, TripCard } from "@/components/ui";
 import { kindStyle } from "@/components/KindBadge";
 
 const difficulties: Difficulty[] = ["Easy", "Moderate", "Moderate to Challenging", "Challenging"];
 const durations = Object.keys(durationLabel) as DurationGroup[];
 type Sort = "featured" | "price-asc" | "price-desc";
 type Show = Kind | "all";
+/** The "Plan your own trip" card goes after this many trips. */
+const TAILOR_AT = 5;
 
 /**
  * Tabs: All / Hikes / Tours, each with the filters that make sense for it.
@@ -45,6 +48,16 @@ export function ExperiencesBrowser({ trips, regions }: { trips: TripCardData[]; 
   const [duration, setDuration] = useState<DurationGroup | "all">("all");
   const [difficulty, setDifficulty] = useState<Difficulty | "all">("all");
   const [sort, setSort] = useState<Sort>("featured");
+  const [query, setQuery] = useState("");
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  // Every typed word must appear somewhere in the trip's searchable text.
+  const matches = (t: TripCardData) => {
+    if (!words.length) return true;
+    const text = [t.title, t.destination, t.summary, categories[t.category].label, kindLabel[t.kind].one, t.difficulty, ...(t.tags ?? [])]
+      .join(" ")
+      .toLowerCase();
+    return words.every((w) => text.includes(w));
+  };
 
   const setUrl = (next: { kind?: Show; type?: Category | "all" }) => {
     const q = new URLSearchParams();
@@ -67,6 +80,7 @@ export function ExperiencesBrowser({ trips, regions }: { trips: TripCardData[]; 
   const results = (() => {
     const list = trips.filter(
       (t) =>
+        matches(t) &&
         (show === "all" || t.kind === show) &&
         (show !== "tour" || tourType === "all" || t.category === tourType) &&
         (show !== "hike" || difficulty === "all" || t.difficulty === difficulty) &&
@@ -79,8 +93,9 @@ export function ExperiencesBrowser({ trips, regions }: { trips: TripCardData[]; 
     return [...list].sort((a, b) => (sort === "price-asc" ? p(a.priceFrom) - p(b.priceFrom) : p(b.priceFrom) - p(a.priceFrom)));
   })();
 
-  const filtered = region !== "all" || duration !== "all" || difficulty !== "all" || tourType !== "all";
+  const filtered = words.length > 0 || region !== "all" || duration !== "all" || difficulty !== "all" || tourType !== "all";
   const clear = () => {
+    setQuery("");
     setRegion("all");
     setDuration("all");
     setDifficulty("all");
@@ -95,6 +110,32 @@ export function ExperiencesBrowser({ trips, regions }: { trips: TripCardData[]; 
 
   return (
     <div className="min-w-0">
+      {/* Search */}
+      <form role="search" onSubmit={(e) => e.preventDefault()} className="relative mb-3 sm:mb-4 sm:max-w-md">
+        <label htmlFor="f-search" className="sr-only">Search hikes and tours</label>
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
+        <input
+          id="f-search"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search: Ella, waterfall, safari…"
+          autoComplete="off"
+          enterKeyHint="search"
+          className="w-full rounded-full border border-field bg-card py-3 pl-11 pr-11 text-base placeholder:text-muted/80 focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/30 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Clear search"
+            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-line hover:text-ink"
+          >
+            <X className="h-4 w-4" aria-hidden />
+          </button>
+        )}
+      </form>
+
       {/* All / Hikes / Tours */}
       <div role="group" aria-label="Show" className="flex flex-wrap gap-2">
         {(["all", "hike", "tour"] as Show[]).map((k) => {
@@ -175,17 +216,26 @@ export function ExperiencesBrowser({ trips, regions }: { trips: TripCardData[]; 
       </div>
 
       {results.length > 0 ? (
-        <div data-reveal-children className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {results.map((t) => (
-            <TripCard key={t.slug} trip={t} />
+        <div data-reveal-children className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {results.slice(0, TAILOR_AT).map((t) => (
+            <TripCard key={t.slug} trip={t} compact />
+          ))}
+          {/* "Plan your own trip" sits among the trips, after the first few (or last if there are fewer). */}
+          <TailorMadeCard compact />
+          {results.slice(TAILOR_AT).map((t) => (
+            <TripCard key={t.slug} trip={t} compact />
           ))}
         </div>
       ) : (
-        <div className="mt-4 rounded-[var(--radius-panel)] bg-card p-12 text-center text-muted">
-          Nothing matches those filters.
-          <button className="ml-2 font-semibold text-moss underline" onClick={clear}>
-            Clear filters
-          </button>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          <div className="rounded-[var(--radius-panel)] bg-card p-8 text-center text-muted sm:col-span-1 lg:col-span-2">
+            {words.length ? <>Nothing matches &ldquo;{query.trim()}&rdquo;.</> : "Nothing matches those filters."}
+            <button className="ml-2 font-semibold text-moss underline" onClick={clear}>
+              Clear {words.length ? "search" : "filters"}
+            </button>
+            <p className="mt-2 text-sm">We can still arrange it for you, just ask.</p>
+          </div>
+          <TailorMadeCard compact />
         </div>
       )}
     </div>

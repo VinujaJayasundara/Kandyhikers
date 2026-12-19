@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { IMG, toCard, trips } from "@/data/trips";
 import { regions } from "@/data/destinations";
 import { site } from "@/data/site";
-import { PageHero, TailorMadeBanner, TripCard } from "@/components/ui";
+import { PageHero, TripCard } from "@/components/ui";
 import { ExperiencesBrowser } from "./ExperiencesBrowser";
 import { RecentReviews } from "@/components/testimonials/RecentReviews";
 
@@ -27,14 +27,13 @@ export default function ExperiencesPage() {
         </p>
         <p className="mt-2 max-w-xl text-sm font-semibold text-white">{site.pickup.line}</p>
       </PageHero>
-      <section className="mx-auto max-w-[1400px] px-3 py-12 sm:px-6">
-        <TailorMadeBanner className="mb-10" />
+      <section className="mx-auto max-w-[1400px] px-3 py-6 sm:px-6 sm:py-12">
         {/* Filters read ?type= from the URL, so they render on the client. */}
         <Suspense
           fallback={
-            <div className="grid gap-4 pt-28 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 pt-28 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {cards.map((t) => (
-                <TripCard key={t.slug} trip={t} />
+                <TripCard key={t.slug} trip={t} compact />
               ))}
             </div>
           }

@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock, MessageCircle, Mountain, Plane, SlidersHorizontal } from "lucide-react";
-import { formatPrice } from "@/data/catalog";
+import { formatPrice, kindLabel } from "@/data/catalog";
 import { site, whatsappLink } from "@/data/site";
 import type { TripCardData } from "@/data/trips";
-import { KindBadge } from "./KindBadge";
+import { KindBadge, kindStyle } from "./KindBadge";
 import { SeasonalBadge } from "./SeasonalBadge";
 
 export function Tag({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
@@ -73,35 +73,48 @@ export function TripPhotoCard({ trip, className = "", sizes }: { trip: TripCardD
   );
 }
 
-/** Standard listing card. */
-export function TripCard({ trip }: { trip: TripCardData }) {
+/**
+ * Standard listing card. `compact` turns it into a short row (photo left, details right) on phones,
+ * so long lists need far less scrolling; from `sm` up it is the normal card.
+ */
+export function TripCard({ trip, compact = false }: { trip: TripCardData; compact?: boolean }) {
+  // c(compact, normal): class lists written out in full so Tailwind can see them.
+  const c = (compactClasses: string, normalClasses: string) => (compact ? compactClasses : normalClasses);
   return (
     <Link
       href={`/experiences/${trip.slug}`}
-      className="group flex flex-col overflow-hidden rounded-[var(--radius-panel)] bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+      className={`group flex overflow-hidden rounded-[var(--radius-panel)] bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${c("flex-row sm:flex-col", "flex-col")}`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className={`relative shrink-0 overflow-hidden ${c("w-28 min-h-28 self-stretch sm:aspect-[4/3] sm:w-auto sm:min-h-0 sm:self-auto", "aspect-[4/3] w-auto min-h-0 self-auto")}`}>
         <Image
           src={trip.images[0]}
           alt={trip.title}
           fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          sizes={compact ? "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 112px" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        <div className="absolute left-4 top-4 flex flex-col items-start gap-1.5">
+        <div className={`absolute left-4 top-4 flex-col items-start gap-1.5 ${c("hidden sm:flex", "flex")}`}>
           <KindBadge kind={trip.kind} className="shadow-sm" />
           {trip.seasonal && <SeasonalBadge className="shadow-sm" />}
         </div>
-        <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink">
+        <span className={`absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink ${c("hidden sm:inline", "inline")}`}>
           {trip.difficulty}
         </span>
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-medium uppercase tracking-widest text-muted">{trip.destination}</p>
-        <h3 className="mt-2 font-display text-xl font-extrabold uppercase leading-tight">{trip.title}</h3>
-        <p className="mt-2 line-clamp-2 text-sm text-muted">{trip.summary}</p>
+      <div className={`flex min-w-0 flex-1 flex-col ${c("p-3.5 sm:p-6", "p-6")}`}>
+        {compact && (
+          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider sm:hidden">
+            <span className={`h-2 w-2 shrink-0 rounded-full ${kindStyle[trip.kind].dot}`} aria-hidden />
+            {kindLabel[trip.kind].one}
+            {trip.seasonal && <span className="text-limited">· Seasonal</span>}
+            <span className="truncate font-medium text-muted">· {trip.destination}</span>
+          </p>
+        )}
+        <p className={`text-xs font-medium uppercase tracking-widest text-muted ${c("hidden sm:block", "block")}`}>{trip.destination}</p>
+        <h3 className={`font-display font-extrabold uppercase leading-tight ${c("mt-1 text-[15px] sm:mt-2 sm:text-xl", "mt-2 text-xl")}`}>{trip.title}</h3>
+        <p className={`line-clamp-2 text-sm text-muted ${c("hidden sm:mt-2 sm:block", "mt-2 block")}`}>{trip.summary}</p>
         {trip.tags && (
-          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tags">
+          <ul className={`flex-wrap gap-1.5 ${c("hidden sm:mt-3 sm:flex", "mt-3 flex")}`} aria-label="Tags">
             {trip.tags.map((t) => (
               <li key={t} className="rounded-full bg-moss/10 px-2.5 py-0.5 text-[11px] font-semibold text-moss-dark">
                 {t}
@@ -109,25 +122,68 @@ export function TripCard({ trip }: { trip: TripCardData }) {
             ))}
           </ul>
         )}
-        <div className="mt-4 flex items-center gap-4 text-xs text-muted">
+        <div className={`flex flex-wrap items-center text-xs text-muted ${c("mt-1.5 gap-x-3 gap-y-1 sm:mt-4 sm:gap-4", "mt-4 gap-4")}`}>
           <span className="inline-flex items-center gap-1">
             <Clock className="h-3.5 w-3.5" /> {trip.duration}
           </span>
-          <span className="inline-flex items-center gap-1">
+          <span className={`items-center gap-1 ${c("hidden sm:inline-flex", "inline-flex")}`}>
             <Mountain className="h-3.5 w-3.5" /> {trip.groupSize}
           </span>
         </div>
-        <div className="mt-auto flex items-end justify-between pt-6">
+        <div className={`mt-auto flex items-end justify-between ${c("pt-2 sm:pt-6", "pt-6")}`}>
           <div>
-            {trip.priceFrom !== null && <p className="text-xs text-muted">From</p>}
-            <p className="font-semibold">{formatPrice(trip)}</p>
+            {trip.priceFrom !== null && <p className={`text-xs text-muted ${c("hidden sm:block", "block")}`}>From</p>}
+            <p className={`font-semibold ${c("text-sm sm:text-base", "text-base")}`}>
+              {compact && trip.priceFrom !== null && <span className="font-normal text-muted sm:hidden">From </span>}
+              {formatPrice(trip)}
+            </p>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors group-hover:bg-moss">
+          <span
+            className={`items-center gap-1 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors group-hover:bg-moss ${c("hidden sm:inline-flex", "inline-flex")}`}
+          >
             View trip <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
+          {compact && <ArrowUpRight className="h-4 w-4 shrink-0 text-muted sm:hidden" aria-hidden />}
         </div>
       </div>
     </Link>
+  );
+}
+
+/** "Plan your own trip" card that sits in the trip grid and matches the trip cards. */
+export function TailorMadeCard({ compact = false }: { compact?: boolean }) {
+  return (
+    <div
+      className={`flex flex-col justify-between gap-4 rounded-[var(--radius-panel)] bg-moss-dark text-white ${compact ? "p-5 sm:p-6" : "p-6"}`}
+    >
+      <div>
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sun text-ink">
+          <SlidersHorizontal className="h-5 w-5" aria-hidden />
+        </span>
+        <p className="mt-4 text-xs font-medium uppercase tracking-widest text-white/70">Tailor-made</p>
+        <h3 className="mt-2 font-display text-xl font-extrabold uppercase leading-tight">Plan your own trip</h3>
+        <p className="mt-2 text-sm text-white/85">
+          Every hike and tour can be arranged to your needs: your dates, pace and length, several trips combined, or
+          a private group.
+        </p>
+      </div>
+      <div className="flex flex-col gap-2 sm:flex-row lg:flex-col xl:flex-row">
+        <a
+          href={whatsappLink("Hi! I'd like to plan a hike or tour that's arranged around what we need.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-sun px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-white"
+        >
+          <MessageCircle className="h-4 w-4" aria-hidden /> Plan on WhatsApp
+        </a>
+        <Link
+          href="/contact"
+          className="flex-1 rounded-full border border-white/60 px-4 py-2.5 text-center text-xs font-semibold transition-colors hover:bg-white hover:text-ink"
+        >
+          Send an enquiry
+        </Link>
+      </div>
+    </div>
   );
 }
 
