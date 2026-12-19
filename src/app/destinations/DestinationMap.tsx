@@ -6,18 +6,14 @@ import { useState } from "react";
 import { ArrowUpRight, CalendarDays, Car } from "lucide-react";
 import { places, regions, type Region } from "@/data/destinations";
 import { SriLankaMap, regionColor } from "./SriLankaMap";
-import { kindLabel, type Kind } from "@/data/catalog";
-import { KindBadge, KindLegend } from "@/components/KindBadge";
+import type { CategoryLite } from "@/data/explore";
+import { CategoryBadge } from "@/components/CategoryIcon";
 
-export type PlaceTrip = { slug: string; title: string; duration: string; difficulty: string; kind: Kind };
+export type PlaceTrip = { slug: string; title: string; duration: string; difficulty: string; cat?: CategoryLite };
 
-/** "2 hikes · 1 tour" */
+/** "3 experiences" */
 function countLabel(list: PlaceTrip[]) {
-  const parts = (["hike", "tour"] as Kind[])
-    .map((k) => [k, list.filter((t) => t.kind === k).length] as const)
-    .filter(([, n]) => n > 0)
-    .map(([k, n]) => `${n} ${(n === 1 ? kindLabel[k].one : kindLabel[k].many).toLowerCase()}`);
-  return parts.join(" · ") || "No trips yet";
+  return list.length ? `${list.length} ${list.length === 1 ? "experience" : "experiences"}` : "No trips yet";
 }
 
 const base = places.find((p) => p.base)!;
@@ -115,7 +111,6 @@ export function DestinationMap({ placeTrips }: { placeTrips: Record<string, Plac
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-xs font-semibold uppercase tracking-widest text-muted">{countLabel(list)} here</h3>
-            <KindLegend className="text-muted" />
           </div>
           <ul className="mt-3 space-y-2">
             {list.map((t) => (
@@ -125,7 +120,7 @@ export function DestinationMap({ placeTrips }: { placeTrips: Record<string, Plac
                   className="group flex items-center justify-between gap-4 rounded-2xl border border-line px-4 py-3 transition-colors hover:border-moss hover:bg-white"
                 >
                   <span className="min-w-0">
-                    <KindBadge kind={t.kind} variant="soft" />
+                    {t.cat && <CategoryBadge category={t.cat} variant="soft" />}
                     <span className="mt-1.5 block font-display text-sm font-bold uppercase">{t.title}</span>
                     <span className="text-xs text-muted">{t.duration} · {t.difficulty}</span>
                   </span>

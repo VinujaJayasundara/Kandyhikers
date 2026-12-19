@@ -108,18 +108,6 @@ export const categories: Record<Category, { label: string; blurb: string; image:
   },
 };
 
-/* ───────── Hikes vs tours ─────────
-   Every trip is either a Hike (the hiking category) or a Tour (everything else).
-   Colours are fixed site-wide: green = hike, blue = tour (see --color-hike / --color-tour). */
-export type Kind = "hike" | "tour";
-export const kindOf = (c: Category): Kind => (c === "hiking" ? "hike" : "tour");
-export const kindLabel: Record<Kind, { one: string; many: string }> = {
-  hike: { one: "Hike", many: "Hikes" },
-  tour: { one: "Tour", many: "Tours" },
-};
-/** Categories that count as tours, i.e. the "type of experience" filter for tours. */
-export const tourTypes = (Object.keys(categories) as Category[]).filter((c) => kindOf(c) === "tour");
-
 /* ───────── Duration groups for filtering ───────── */
 export type DurationGroup = "half" | "full" | "multi";
 export const durationLabel: Record<DurationGroup, string> = {
@@ -137,9 +125,4 @@ export function durationGroups(duration: string): DurationGroup[] {
   if (/per stage/.test(d)) out.add("full"); // each stage is a day walk
   if (!out.size) out.add("full");
   return [...out];
-}
-
-export function formatPrice(trip: { priceFrom: number | null }) {
-  if (trip.priceFrom === null) return "Price on request";
-  return `LKR ${trip.priceFrom.toLocaleString("en-US")}`;
 }

@@ -22,7 +22,8 @@ export default function AdminReviewsPage() {
     <section className="mx-auto max-w-4xl px-3 pb-20 pt-28 sm:px-6">
       <h1 className="font-display text-3xl font-extrabold uppercase sm:text-4xl">Review moderation</h1>
       <p className="mt-2 text-sm text-muted">
-        Also: <Link href="/admin/seasons" className="font-semibold text-moss underline">season dates</Link> for seasonal trips.
+        Also: <Link href="/admin/seasons" className="font-semibold text-moss underline">season dates</Link> for seasonal trips, and{" "}
+        <Link href="/admin/catalog" className="font-semibold text-moss underline">categories &amp; places</Link>.
       </p>
       {/* Reads the login cookie, so it renders per request. */}
       <Suspense fallback={<p className="mt-6 text-sm text-muted">Loading…</p>}>

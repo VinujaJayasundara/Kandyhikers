@@ -23,7 +23,8 @@ export default function AdminSeasonsPage() {
       <p className="mt-2 text-sm text-muted">
         Set this year&apos;s dates for seasonal trips. Guests can book dates inside the season until it ends; the rest
         of the year the trip shows “Next season: dates announced yearly”.{" "}
-        <Link href="/admin/reviews" className="font-semibold text-moss underline">Review moderation</Link>
+        <Link href="/admin/reviews" className="font-semibold text-moss underline">Review moderation</Link> ·{" "}
+        <Link href="/admin/catalog" className="font-semibold text-moss underline">Categories &amp; places</Link>
       </p>
       {/* Reads the login cookie, so it renders per request. */}
       <Suspense fallback={<p className="mt-6 text-sm text-muted">Loading…</p>}>

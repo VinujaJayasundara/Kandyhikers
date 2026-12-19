@@ -5,6 +5,8 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { WarpReveal } from "@/components/WarpReveal";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { PlannerBar } from "@/components/planner/PlannerBar";
+import { getCategoriesLite } from "@/lib/explore";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -21,13 +23,15 @@ export const viewport: Viewport = {
   themeColor: "#f4f3ee",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const categories = await getCategoriesLite(); // cached; refreshed when the admin edits categories
   return (
     <html lang="en" className={`${archivo.variable} ${inter.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
-        <Header />
+        <Header categories={categories} />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer categories={categories} />
+        <PlannerBar categories={categories} />
         <WhatsAppButton />
         <WarpReveal />
         <ScrollReveal />

@@ -2,7 +2,11 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
-import { MessageCircle, Mail } from "lucide-react";
+import Link from "next/link";
+import { MessageCircle, Mail, X } from "lucide-react";
+import type { CategoryLite } from "@/data/explore";
+import { CategoryBadge } from "@/components/CategoryIcon";
+import { planner, usePlanner } from "@/components/planner/store";
 import { site, whatsappLink } from "@/data/site";
 import { formatSeason, seasonStatus, todayInSriLanka, type Season } from "@/data/seasons";
 
@@ -22,8 +26,11 @@ const noop = () => () => {};
  * visitor's email app. Swap `send` for a POST to an API route / Formspree later.
  * `trips` is just slug + title, passed from the server page.
  */
-export function EnquiryForm({ trips }: { trips: EnquiryTrip[] }) {
+export function EnquiryForm({ trips, categories = [] }: { trips: EnquiryTrip[]; categories?: CategoryLite[] }) {
   const params = useSearchParams();
+  // Places added with "Add to my trip" anywhere on the site.
+  const plan = usePlanner();
+  const catOf = (id: string) => categories.find((c) => c.id === id);
   const tripParam = params.get("trip");
   const initialTrip = trips.some((t) => t.slug === tripParam) ? tripParam! : "";
   // Choices ticked on the trip page (e.g. national parks), passed as ?picks=Yala, Wilpattu
@@ -57,7 +64,12 @@ export function EnquiryForm({ trips }: { trips: EnquiryTrip[] }) {
     const trip = selected;
     return [
       `Hi, I'm ${form.name}.`,
-      trip ? `I'm interested in: ${trip.title}.` : "I'd like help planning a trip.",
+      plan.length
+        ? `I'd like a custom quote for a trip with these places:\n${plan
+            .map((p) => `• ${p.name}${catOf(p.category) ? ` (${catOf(p.category)!.name})` : ""}`)
+            .join("\n")}`
+        : !trip && "I'd like a custom quote for a tailor-made trip.",
+      trip && `${plan.length ? "Also interested in" : "I'd like a custom quote for"}: ${trip.title}.`,
       registerInterest && "Please let me know when dates for the next season are announced.",
       seasonOpen && `Season: ${formatSeason(seasonOpen)}`,
       pickLabel && `${pickLabel}: ${picks}`,
@@ -83,7 +95,7 @@ export function EnquiryForm({ trips }: { trips: EnquiryTrip[] }) {
     if (via === "whatsapp") {
       window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
     } else {
-      const subject = encodeURIComponent(`Trip enquiry from ${form.name}`);
+      const subject = encodeURIComponent(`Custom quote request from ${form.name}`);
       window.location.href = `mailto:${site.email}?subject=${subject}&body=${encodeURIComponent(text)}`;
     }
   };
@@ -101,10 +113,43 @@ export function EnquiryForm({ trips }: { trips: EnquiryTrip[] }) {
         <label htmlFor="c-email" className={label}>Email (optional)</label>
         <input id="c-email" type="email" autoComplete="email" className={field} value={form.email} onChange={set("email")} />
       </div>
+      {plan.length > 0 && (
+        <div className="rounded-2xl bg-moss/10 p-4 sm:col-span-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="text-sm font-semibold">
+              My trip · {plan.length} {plan.length === 1 ? "place" : "places"}
+            </p>
+            <Link href="/experiences" className="text-xs font-semibold text-moss-dark underline-offset-2 hover:underline">
+              Add more places
+            </Link>
+          </div>
+          <ul className="mt-3 space-y-2">
+            {plan.map((p) => {
+              const c = catOf(p.category);
+              return (
+                <li key={p.id} className="flex items-center justify-between gap-3 rounded-xl bg-card px-3 py-2">
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold">{p.name}</span>
+                    {c && <CategoryBadge category={c} variant="soft" className="mt-1 !px-2 !py-0.5 !text-[10px]" />}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => planner.remove(p.id)}
+                    aria-label={`Remove ${p.name}`}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink"
+                  >
+                    <X className="h-4 w-4" aria-hidden />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
       <div className="sm:col-span-2">
-        <label htmlFor="c-trip" className={label}>Experience</label>
+        <label htmlFor="c-trip" className={label}>{plan.length ? "Add a set tour (optional)" : "Experience"}</label>
         <select id="c-trip" className={field} value={form.trip} onChange={set("trip")}>
-          <option value="">Not sure yet, help me choose</option>
+          <option value="">{plan.length ? "No, just my places" : "Not sure yet, help me choose"}</option>
           {trips.map((t) => (
             <option key={t.slug} value={t.slug}>{t.title}</option>
           ))}
@@ -178,17 +223,17 @@ export function EnquiryForm({ trips }: { trips: EnquiryTrip[] }) {
           onClick={send("whatsapp")}
           className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-moss py-3.5 text-sm font-semibold text-white transition-colors hover:bg-moss-dark"
         >
-          <MessageCircle className="h-4 w-4" /> {registerInterest ? "Register interest on WhatsApp" : "Send on WhatsApp"}
+          <MessageCircle className="h-4 w-4" /> {registerInterest ? "Register interest on WhatsApp" : "Get a quote on WhatsApp"}
         </button>
         <button
           type="button"
           onClick={send("email")}
           className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-ink py-3.5 text-sm font-semibold transition-colors hover:bg-ink hover:text-white"
         >
-          <Mail className="h-4 w-4" /> Send by email
+          <Mail className="h-4 w-4" /> Get a quote by email
         </button>
       </div>
-      <p className="text-xs text-muted sm:col-span-2">No payment needed to enquire. We usually reply within a few hours.</p>
+      <p className="text-xs text-muted sm:col-span-2">Every trip is custom, so prices depend on your itinerary, group size and duration. No payment needed to ask. We usually reply within a few hours.</p>
     </form>
   );
 }

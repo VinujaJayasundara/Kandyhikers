@@ -2,19 +2,19 @@
 // Contact details match the WordPress site (hiking.local).
 export const site = {
   name: "Kandy Hikers",
-  tagline: "Guided hikes & adventure tours from Kandy",
+  tagline: "Tailor-made tours in Sri Lanka with an experienced guide",
   description:
-    "Explore Kandy, Sri Lanka — a hub of scenic mountains, tea plantations and ancient heritage — with certified local guides.",
+    "Plan your tours in Sri Lanka with an experienced local guide, Subhau Jayasundara: temples, misty mountains, hidden villages and golden beaches, planned around you.",
   address: "109 Ampitiya Road, Kandy, Sri Lanka",
   phone: "+94 71 429 3251",
   email: "ivorjaysundara@gmail.com",
   whatsapp: "94714293251", // digits only, country code first
-  leadGuide: "Major Ivor Jayasundara",
+  leadGuide: "Subhau Jayasundara",
   // Airport pickup + flexible start points, shown on the home hero, "Why us", tour pages and contact.
   pickup: {
-    title: "Airport pickup",
-    short: "Start from the airport, Kandy, or anywhere",
-    line: "Start from the airport, Kandy, or anywhere in Sri Lanka. We pick you up from your location.",
+    title: "Free pickup",
+    short: "Free pickup from the airport, Kandy, or anywhere",
+    line: "Free pickup from the airport, Kandy, or anywhere in Sri Lanka.",
     points: ["Bandaranaike International Airport (CMB)", "Kandy city & hotels", "Your hotel anywhere in Sri Lanka"],
   },
   socials: {

@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock, MessageCircle, Mountain, Plane, SlidersHorizontal } from "lucide-react";
-import { formatPrice, kindLabel } from "@/data/catalog";
+import type { CategoryLite } from "@/data/explore";
 import { site, whatsappLink } from "@/data/site";
 import type { TripCardData } from "@/data/trips";
-import { KindBadge, kindStyle } from "./KindBadge";
+import { CategoryBadge } from "./CategoryIcon";
+import { colorOf } from "@/data/explore";
 import { SeasonalBadge } from "./SeasonalBadge";
 
 export function Tag({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
@@ -45,7 +46,17 @@ export function ButtonLink({
 }
 
 /** Image card with title overlaid, as used on Home. */
-export function TripPhotoCard({ trip, className = "", sizes }: { trip: TripCardData; className?: string; sizes: string }) {
+export function TripPhotoCard({
+  trip,
+  categories = [],
+  className = "",
+  sizes,
+}: {
+  trip: TripCardData;
+  categories?: CategoryLite[];
+  className?: string;
+  sizes: string;
+}) {
   return (
     <Link
       href={`/experiences/${trip.slug}`}
@@ -62,7 +73,9 @@ export function TripPhotoCard({ trip, className = "", sizes }: { trip: TripCardD
       <div className="relative flex h-full flex-col justify-between p-6">
         <h3 className="display max-w-md text-2xl sm:text-3xl">{trip.title}</h3>
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <KindBadge kind={trip.kind} />
+          {categories.map((c) => (
+            <CategoryBadge key={c.id} category={c} />
+          ))}
           {trip.seasonal && <SeasonalBadge />}
           <span className="rounded-full bg-white/15 px-3 py-1 backdrop-blur">{trip.destination}</span>
           <span className="rounded-full bg-white/15 px-3 py-1 backdrop-blur">{trip.duration}</span>
@@ -77,7 +90,16 @@ export function TripPhotoCard({ trip, className = "", sizes }: { trip: TripCardD
  * Standard listing card. `compact` turns it into a short row (photo left, details right) on phones,
  * so long lists need far less scrolling; from `sm` up it is the normal card.
  */
-export function TripCard({ trip, compact = false }: { trip: TripCardData; compact?: boolean }) {
+export function TripCard({
+  trip,
+  categories = [],
+  compact = false,
+}: {
+  trip: TripCardData;
+  categories?: CategoryLite[];
+  compact?: boolean;
+}) {
+  const main = categories[0];
   // c(compact, normal): class lists written out in full so Tailwind can see them.
   const c = (compactClasses: string, normalClasses: string) => (compact ? compactClasses : normalClasses);
   return (
@@ -94,7 +116,9 @@ export function TripCard({ trip, compact = false }: { trip: TripCardData; compac
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className={`absolute left-4 top-4 flex-col items-start gap-1.5 ${c("hidden sm:flex", "flex")}`}>
-          <KindBadge kind={trip.kind} className="shadow-sm" />
+          {categories.slice(0, 2).map((cat) => (
+            <CategoryBadge key={cat.id} category={cat} className="shadow-sm" />
+          ))}
           {trip.seasonal && <SeasonalBadge className="shadow-sm" />}
         </div>
         <span className={`absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink ${c("hidden sm:inline", "inline")}`}>
@@ -104,8 +128,12 @@ export function TripCard({ trip, compact = false }: { trip: TripCardData; compac
       <div className={`flex min-w-0 flex-1 flex-col ${c("p-3.5 sm:p-6", "p-6")}`}>
         {compact && (
           <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider sm:hidden">
-            <span className={`h-2 w-2 shrink-0 rounded-full ${kindStyle[trip.kind].dot}`} aria-hidden />
-            {kindLabel[trip.kind].one}
+            {main && (
+              <>
+                <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: colorOf(main) }} aria-hidden />
+                <span style={{ color: colorOf(main) }}>{main.name}</span>
+              </>
+            )}
             {trip.seasonal && <span className="text-limited">· Seasonal</span>}
             <span className="truncate font-medium text-muted">· {trip.destination}</span>
           </p>
@@ -132,11 +160,7 @@ export function TripCard({ trip, compact = false }: { trip: TripCardData; compac
         </div>
         <div className={`mt-auto flex items-end justify-between ${c("pt-2 sm:pt-6", "pt-6")}`}>
           <div>
-            {trip.priceFrom !== null && <p className={`text-xs text-muted ${c("hidden sm:block", "block")}`}>From</p>}
-            <p className={`font-semibold ${c("text-sm sm:text-base", "text-base")}`}>
-              {compact && trip.priceFrom !== null && <span className="font-normal text-muted sm:hidden">From </span>}
-              {formatPrice(trip)}
-            </p>
+            <p className={`font-semibold ${c("text-sm sm:text-base", "text-base")}`}>Price on request</p>
           </div>
           <span
             className={`items-center gap-1 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors group-hover:bg-moss ${c("hidden sm:inline-flex", "inline-flex")}`}
@@ -161,15 +185,15 @@ export function TailorMadeCard({ compact = false }: { compact?: boolean }) {
           <SlidersHorizontal className="h-5 w-5" aria-hidden />
         </span>
         <p className="mt-4 text-xs font-medium uppercase tracking-widest text-white/70">Tailor-made</p>
-        <h3 className="mt-2 font-display text-xl font-extrabold uppercase leading-tight">Plan your own trip</h3>
+        <h3 className="mt-2 font-display text-xl font-extrabold uppercase leading-tight">Tailor-made itineraries</h3>
         <p className="mt-2 text-sm text-white/85">
-          Every hike and tour can be arranged to your needs: your dates, pace and length, several trips combined, or
-          a private group.
+          Choose your places, pace and activities, and we&apos;ll plan the rest. Prices depend on your itinerary,
+          group size and duration.
         </p>
       </div>
       <div className="flex flex-col gap-2 sm:flex-row lg:flex-col xl:flex-row">
         <a
-          href={whatsappLink("Hi! I'd like to plan a hike or tour that's arranged around what we need.")}
+          href={whatsappLink("Hi! I'd like a custom quote for a tailor-made Sri Lanka trip.")}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-1 items-center justify-center gap-2 rounded-full bg-sun px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-white"
@@ -180,7 +204,7 @@ export function TailorMadeCard({ compact = false }: { compact?: boolean }) {
           href="/contact"
           className="flex-1 rounded-full border border-white/60 px-4 py-2.5 text-center text-xs font-semibold transition-colors hover:bg-white hover:text-ink"
         >
-          Send an enquiry
+          Get a custom quote
         </Link>
       </div>
     </div>
@@ -214,8 +238,7 @@ export function PageHero({
   );
 }
 
-/** "Airport pickup" highlight: start from the airport, Kandy or anywhere in Sri Lanka. */
-/** Tells visitors every hike and tour can be changed to suit them. */
+/** Tailor-made itineraries: every trip is custom, so prices are on request. */
 export function TailorMadeBanner({ className = "" }: { className?: string }) {
   return (
     <div
@@ -226,33 +249,34 @@ export function TailorMadeBanner({ className = "" }: { className?: string }) {
           <SlidersHorizontal className="h-5 w-5" aria-hidden />
         </span>
         <div>
-          <p className="font-display text-lg font-extrabold uppercase">Every hike &amp; tour, arranged your way</p>
+          <p className="font-display text-lg font-extrabold uppercase">Tailor-made itineraries</p>
           <p className="mt-1 max-w-2xl text-sm text-white/85">
-            Pick your dates, pace and length, combine trips, or go private. Tell us what you need and we&apos;ll plan the
-            route around you.
+            Choose your places, pace and activities, and we&apos;ll plan the rest. Prices depend on your itinerary,
+            group size and duration.
           </p>
         </div>
       </div>
       <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+        <Link
+          href="/contact?plan=1"
+          className="rounded-full bg-sun px-5 py-3 text-center text-sm font-semibold text-ink transition-colors hover:bg-white"
+        >
+          Get a custom quote
+        </Link>
         <a
-          href={whatsappLink("Hi! I'd like to plan a hike or tour that's arranged around what we need.")}
+          href={whatsappLink("Hi! I'd like a custom quote for a tailor-made Sri Lanka trip.")}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 rounded-full bg-sun px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white"
+          className="flex items-center justify-center gap-2 rounded-full border border-white/60 px-5 py-3 text-sm font-semibold transition-colors hover:bg-white hover:text-ink"
         >
-          <MessageCircle className="h-4 w-4" aria-hidden /> Plan my trip
+          <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp
         </a>
-        <Link
-          href="/contact"
-          className="rounded-full border border-white/60 px-5 py-3 text-center text-sm font-semibold transition-colors hover:bg-white hover:text-ink"
-        >
-          Send an enquiry
-        </Link>
       </div>
     </div>
   );
 }
 
+/** "Free pickup" highlight: start from the airport, Kandy or anywhere in Sri Lanka. */
 export function PickupBanner({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-start gap-4 rounded-[var(--radius-panel)] bg-sand/60 p-5 sm:items-center sm:p-6 ${className}`}>

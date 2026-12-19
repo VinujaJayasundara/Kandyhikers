@@ -46,3 +46,7 @@ next-env.d.ts
 
 # review photos/videos uploaded while running locally
 /data/uploads/
+
+# admin edits saved while running locally (the live site uses Redis)
+/data/explore.json
+/data/seasons.json

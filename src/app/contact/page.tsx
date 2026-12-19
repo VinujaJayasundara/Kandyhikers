@@ -6,6 +6,7 @@ import { site, whatsappLink } from "@/data/site";
 import { PageHero } from "@/components/ui";
 import { EnquiryForm, type EnquiryTrip } from "./EnquiryForm";
 import { getSeasons } from "@/lib/seasons";
+import { getCategoriesLite } from "@/lib/explore";
 import { MapEmbed } from "./MapEmbed";
 
 export const metadata: Metadata = {
@@ -32,18 +33,18 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHero image={IMG.kandy} eyebrow="Contact" title="Plan my trip">
+      <PageHero image={IMG.kandy} eyebrow="Contact" title="Plan my tour">
         <p className="mt-4 max-w-xl text-white/85">
-          Tell us what you&apos;d like to do and a local guide will get back to you with dates, a route and a price.
+          Tell us what you&apos;d like to do and a local guide will get back to you with dates, a route and a custom quote.
         </p>
       </PageHero>
 
       <section className="mx-auto grid max-w-[1400px] gap-3 px-3 py-3 lg:grid-cols-[1.4fr_1fr]">
         <div className="rounded-[var(--radius-panel)] bg-card p-6 sm:p-10">
-          <h2 className="display text-3xl text-moss-dark">Send an enquiry</h2>
+          <h2 className="display text-3xl text-moss-dark">Get a custom quote</h2>
           <div className="mt-8">
             <Suspense fallback={<div className="h-[480px]" />}>
-              <EnquiryForm trips={tripOptions} />
+              <EnquiryForm trips={tripOptions} categories={await getCategoriesLite()} />
             </Suspense>
           </div>
         </div>

@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Clock, MapPin, Mountain, Users, X, MessageCircle, ChevronLeft, Plane, HeartHandshake, SlidersHorizontal } from "lucide-react";
-import { categories, formatPrice, getTrip, toCard, trips } from "@/data/trips";
-import { kindOf } from "@/data/catalog";
+import { getTrip, toCard, trips } from "@/data/trips";
 import { site, whatsappLink } from "@/data/site";
 import { Gallery } from "@/components/Gallery";
-import { PickupBanner, Tag, TripCard } from "@/components/ui";
-import { KindBadge } from "@/components/KindBadge";
+import { PickupBanner, TripCard } from "@/components/ui";
+import { CategoryBadge } from "@/components/CategoryIcon";
+import { AddToTrip } from "@/components/planner/AddToTrip";
+import { getCatalog, tripCategoryMap } from "@/lib/explore";
 import { TripReviews } from "@/components/testimonials/TripReviews";
 import { SeasonalBadge } from "@/components/SeasonalBadge";
 import { SeasonBox } from "@/components/SeasonBox";
@@ -31,7 +32,19 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
   if (!trip) notFound();
 
   const season = trip.seasonal ? await getSeason(trip.slug) : null;
-  const related = trips.filter((t) => t.category === trip.category && t.slug !== trip.slug).slice(0, 3).map(toCard);
+  const catalog = await getCatalog();
+  const tripCats = tripCategoryMap(catalog);
+  const cats = tripCats[trip.slug] ?? [];
+  const place = catalog.places.find((p) => p.trip === trip.slug);
+  // Related: other trips sharing a category, falling back to the same internal type.
+  const catIds = new Set(cats.map((c) => c.id));
+  const related = trips
+    .filter((t) => t.slug !== trip.slug)
+    .map((t) => ({ t, score: (tripCats[t.slug] ?? []).filter((c) => catIds.has(c.id)).length * 2 + Number(t.category === trip.category) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((x) => toCard(x.t));
   const facts = [
     { icon: Clock, label: "Duration", value: trip.duration },
     { icon: Mountain, label: "Difficulty", value: trip.difficulty },
@@ -48,8 +61,11 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
       <header className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <KindBadge kind={kindOf(trip.category)} />
-            <Tag>{categories[trip.category].label}</Tag>
+            {cats.map((c) => (
+              <Link key={c.id} href={`/experiences/type/${c.id}`} className="transition-opacity hover:opacity-85">
+                <CategoryBadge category={c} />
+              </Link>
+            ))}
             {trip.seasonal && <SeasonalBadge />}
           </div>
           <h1 className="display mt-4 max-w-4xl text-4xl text-moss-dark sm:text-6xl">{trip.title}</h1>
@@ -165,27 +181,33 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
               <SeasonBox trip={{ slug: trip.slug, title: trip.title }} seasonal={trip.seasonal} season={season} />
             ) : (
               <>
-              {trip.priceFrom !== null && <p className="text-xs text-muted">From</p>}
-              <p className="display text-3xl">{formatPrice(trip)}</p>
-              {trip.priceNote && <p className="text-sm text-muted">{trip.priceNote}</p>}
+              <p className="display text-3xl">Price on request</p>
+              <p className="mt-1 text-sm text-muted">
+                Every trip is custom, so the price depends on your itinerary, group size and duration.
+              </p>
               {trip.groupDiscount && (
                 <p className="mt-4 rounded-xl bg-sand/50 px-4 py-3 text-sm">{trip.groupDiscount}</p>
               )}
-              <a
-                href={whatsappLink(`Hi! I'm interested in the ${trip.title}. Could you share availability?`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 flex items-center justify-center gap-2 rounded-full bg-moss py-3.5 text-sm font-semibold text-white transition-colors hover:bg-moss-dark"
-              >
-                <MessageCircle className="h-4 w-4" /> Enquire on WhatsApp
-              </a>
               <Link
                 href={`/contact?trip=${trip.slug}`}
-                className="mt-2 block rounded-full border border-ink py-3.5 text-center text-sm font-semibold transition-colors hover:bg-ink hover:text-white"
+                className="mt-6 block rounded-full bg-moss py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-moss-dark"
               >
-                Send an enquiry
+                Get a custom quote
               </Link>
+              <a
+                href={whatsappLink(`Hi! I'd like a custom quote for the ${trip.title}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 flex items-center justify-center gap-2 rounded-full border border-ink py-3.5 text-sm font-semibold transition-colors hover:bg-ink hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4" /> Ask on WhatsApp
+              </a>
               </>
+            )}
+            {place && (
+              <div className="mt-2 flex justify-center">
+                <AddToTrip place={{ id: place.id, name: place.name, category: place.category }} className="w-full" />
+              </div>
             )}
             <p className="mt-4 text-center text-xs text-muted">No payment needed to enquire.</p>
             <div className="mt-5 border-t border-line pt-5">
@@ -217,7 +239,7 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
           <h2 className="display text-3xl text-moss-dark">You might also like</h2>
           <div data-reveal-children className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((t) => (
-              <TripCard key={t.slug} trip={t} />
+              <TripCard key={t.slug} trip={t} categories={tripCats[t.slug]} />
             ))}
           </div>
         </section>

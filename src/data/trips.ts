@@ -1,11 +1,10 @@
 // All tours and hikes live here as one list of `Trip`s.
-// Facts taken from the original site: prices for Sigiriya, Ella, Safari and Diving,
-// and duration/difficulty for Alagalla.
+// Every trip is tailor-made, so prices are always on request.
 // Everything marked `draft: true` holds estimated copy — confirm before launch.
 
-import { IMG, kindOf, type Category, type Difficulty, type Kind } from "./catalog";
+import { IMG, type Category, type Difficulty } from "./catalog";
 import { places, type Region } from "./destinations";
-export { IMG, categories, formatPrice, type Category, type Difficulty } from "./catalog";
+export { IMG, categories, type Category, type Difficulty } from "./catalog";
 
 
 export interface Trip {
@@ -18,8 +17,6 @@ export interface Trip {
   duration: string;
   difficulty: Difficulty;
   groupSize: string;
-  priceFrom: number | null; // LKR per person; null = price on request
-  priceNote?: string;
   groupDiscount?: string;
   highlights: string[];
   itinerary: { title: string; detail: string }[];
@@ -73,8 +70,6 @@ export const trips: Trip[] = [
     duration: "Full day",
     difficulty: "Moderate",
     groupSize: "2–12 guests",
-    priceFrom: 7500,
-    priceNote: "per person",
     groupDiscount: "Group discount for 4 or more guests",
     highlights: ["Lion's Paw terrace", "Sigiriya frescoes", "Summit palace ruins", "Water gardens"],
     itinerary: [
@@ -100,8 +95,6 @@ export const trips: Trip[] = [
     duration: "Half day",
     difficulty: "Moderate",
     groupSize: "2–10 guests",
-    priceFrom: 5500,
-    priceNote: "per person",
     groupDiscount: "Group discount for 3 or more participants",
     highlights: ["Ella Gap viewpoint", "Tea estate trail", "Nine Arch Bridge"],
     itinerary: [
@@ -127,8 +120,6 @@ export const trips: Trip[] = [
     duration: "Half day to multi-day",
     difficulty: "Easy",
     groupSize: "Up to 6 per jeep",
-    priceFrom: 9500,
-    priceNote: "per person",
     groupDiscount: "Group and family packages available",
     highlights: ["Leopard tracking", "Elephant herds", "Birdwatching"],
     itinerary: [
@@ -206,8 +197,6 @@ export const trips: Trip[] = [
     duration: "Half day",
     difficulty: "Easy",
     groupSize: "1–4 per instructor",
-    priceFrom: 18000,
-    priceNote: "per person (beginner dive)",
     highlights: ["Coral reef", "Tropical fish", "Certified instructor"],
     itinerary: [
       { title: "Briefing", detail: "Safety briefing and equipment fitting." },
@@ -230,7 +219,6 @@ export const trips: Trip[] = [
     duration: "Half day",
     difficulty: "Easy",
     groupSize: "2–12 guests",
-    priceFrom: null,
     highlights: ["Sri Dalada Maligawa", "Kandy Lake", "Peradeniya Gardens", "Kandyan dance"],
     itinerary: [
       { title: "Temple of the Tooth", detail: "Guided visit at puja time." },
@@ -254,7 +242,6 @@ export const trips: Trip[] = [
     duration: "2–4 days",
     difficulty: "Easy",
     groupSize: "Any",
-    priceFrom: null,
     highlights: ["Palm-lined bays", "Snorkelling", "Seasonal whale watching"],
     itinerary: [
       { title: "Transfer", detail: "Private transfer from Kandy to the coast." },
@@ -344,7 +331,6 @@ export const trips: Trip[] = [
     duration: "Half day",
     difficulty: "Easy",
     groupSize: "2–12 guests",
-    priceFrom: null,
     highlights: ["Fort ramparts", "Lighthouse", "Colonial architecture", "Sunset on the walls"],
     itinerary: [
       { title: "Ramparts", detail: "Walk the fort walls." },
@@ -370,7 +356,6 @@ export const trips: Trip[] = [
     duration: "4–6 hrs",
     difficulty: "Moderate",
     groupSize: "2–12 guests",
-    priceFrom: null,
     highlights: ["Ridge-top views over Kandy", "Pine forest", "Tea estates"],
     itinerary: [
       { title: "Trailhead", detail: "Start near the Hanthana tea estate." },
@@ -395,7 +380,6 @@ export const trips: Trip[] = [
     duration: "Full day",
     difficulty: "Challenging",
     groupSize: "2–10 guests",
-    priceFrom: null,
     highlights: ["Cloud forest", "Waterfalls", "Village lunch"],
     itinerary: [
       { title: "Drive", detail: "Early drive from Kandy to the reserve." },
@@ -420,7 +404,6 @@ export const trips: Trip[] = [
     duration: "1 day per stage",
     difficulty: "Moderate",
     groupSize: "2–10 guests",
-    priceFrom: null,
     highlights: ["Tea estates", "Colonial bungalows", "Hill-country villages"],
     itinerary: [
       { title: "Stage start", detail: "Transfer to the chosen stage." },
@@ -444,7 +427,6 @@ export const trips: Trip[] = [
     duration: "5–6 hrs",
     difficulty: "Challenging",
     groupSize: "2–8 guests",
-    priceFrom: null,
     highlights: ["Quiet trails", "Rocky summit", "Knuckles views"],
     itinerary: [
       { title: "Trailhead", detail: "Drive to the village trailhead." },
@@ -468,7 +450,6 @@ export const trips: Trip[] = [
     duration: "3.5–4.5 hrs",
     difficulty: "Moderate to Challenging",
     groupSize: "2–10 guests",
-    priceFrom: null,
     highlights: ["Rock scrambles", "Railway views", "Forest trail"],
     itinerary: [
       { title: "Trailhead", detail: "Start from the village below Alagalla." },
@@ -493,7 +474,6 @@ export const trips: Trip[] = [
     duration: "Full day",
     difficulty: "Challenging",
     groupSize: "2–8 guests",
-    priceFrom: null,
     highlights: ["Steep zig-zag climbs", "Tea-country views", "Forest sections"],
     itinerary: [
       { title: "Early start", detail: "Pick-up and drive to the trailhead." },
@@ -508,21 +488,20 @@ export const trips: Trip[] = [
   },
   {
     slug: "ravana-cave-ella",
-    title: "Ravana Cave in Ella",
+    title: "Ravana Cave & Nil Diya Pokuna (Ella)",
     category: "hiking",
     destination: "Ella",
-    summary: "A legendary cave linked to King Ravana, with hill-country views.",
+    summary: "A legendary cave linked to King Ravana, also known as Nil Diya Pokuna for its clear blue pool, with hill-country views.",
     overview:
-      "A short but steep climb to the Ravana Cave above Ella, a site linked to the legend of King Ravana. It's full of mystery and history, and the views back over the hill country are worth every step.",
+      "A short but steep climb to the Ravana Cave above Ella, also known as Nil Diya Pokuna ('blue water pool') for the clear pool inside, lit blue by light from the entrance. The cave is linked to the legend of King Ravana. It's full of mystery and history, and the views back over the hill country are worth every step.",
     duration: "Half day",
     difficulty: "Moderate",
     groupSize: "2–10 guests",
-    priceFrom: null,
-    highlights: ["Ravana legend and history", "Cave visit", "Hill-country views"],
+    highlights: ["Ravana legend and history", "Nil Diya Pokuna, the clear blue cave pool", "Cave visit", "Hill-country views"],
     itinerary: [
       { title: "Meet in Ella", detail: "Meet your guide in Ella town." },
       { title: "Climb to the cave", detail: "Steep stone steps up to the cave entrance." },
-      { title: "Explore & return", detail: "Explore the cave, hear the legend, then walk back down." },
+      { title: "Explore & return", detail: "Explore the cave and its blue pool, hear the legend, then walk back down." },
     ],
     included: ["Certified guide", "Bottled water"],
     excluded: ["Entrance ticket", "Transport", "Tips"],
@@ -541,7 +520,6 @@ export const trips: Trip[] = [
     duration: "Multi-day",
     difficulty: "Challenging",
     groupSize: "2–8 guests",
-    priceFrom: null,
     highlights: ["About 90 km on foot", "Kumana & Yala jungle route", "Nights in the jungle", "Arrival for the Esala festival"],
     itinerary: [
       { title: "Okanda", detail: "Meet the pilgrims at Okanda, where the jungle route through Kumana opens." },
@@ -572,7 +550,6 @@ export const trips: Trip[] = [
     duration: "Full day",
     difficulty: "Easy",
     groupSize: "2–8 guests",
-    priceFrom: null,
     highlights: ["Visit led by the community", "Life with the forest", "Fee shared with the village", "Small groups only"],
     itinerary: [
       { title: "Drive to Maha Oya", detail: "Morning drive from Kandy through the Mahiyanganaya hills." },
@@ -598,7 +575,6 @@ export const trips: Trip[] = [
     duration: "Half day",
     difficulty: "Moderate",
     groupSize: "2–8 guests",
-    priceFrom: null,
     highlights: ["Walk with Vedda guides", "Forest knowledge & medicinal plants", "Hunting heritage & customs", "Fee shared with the community"],
     itinerary: [
       { title: "Meet your guides", detail: "Meet the Vedda guides at the edge of the forest near Maha Oya." },
@@ -625,7 +601,6 @@ export const trips: Trip[] = [
     duration: "1–2 days",
     difficulty: "Easy",
     groupSize: "2–12 guests",
-    priceFrom: null,
     highlights: ["Tea factory visit", "Gregory Lake", "Colonial post office", "Moon Plains viewpoint"],
     itinerary: [
       { title: "Drive up from Kandy", detail: "About 2.5 hours through tea country, with waterfall stops on the way." },
@@ -716,8 +691,8 @@ export const regionsOf = (destination: string): Region[] => {
 /** Just the fields a trip card needs; use toCard() before passing trips to client components. */
 export type TripCardData = Pick<
   Trip,
-  "slug" | "title" | "category" | "destination" | "summary" | "duration" | "difficulty" | "groupSize" | "priceFrom" | "featured" | "images"
-> & { kind: Kind; regions: Region[]; seasonal: boolean; tags?: string[] };
+  "slug" | "title" | "category" | "destination" | "summary" | "duration" | "difficulty" | "groupSize" | "featured" | "images"
+> & { regions: Region[]; seasonal: boolean; tags?: string[] };
 export const toCard = (t: Trip): TripCardData => ({
   slug: t.slug,
   title: t.title,
@@ -727,10 +702,8 @@ export const toCard = (t: Trip): TripCardData => ({
   duration: t.duration,
   difficulty: t.difficulty,
   groupSize: t.groupSize,
-  priceFrom: t.priceFrom,
   featured: t.featured,
   images: t.images.slice(0, 1),
-  kind: kindOf(t.category),
   regions: regionsOf(t.destination),
   seasonal: Boolean(t.seasonal),
   tags: t.hidden?.tags,

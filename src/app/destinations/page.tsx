@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { IMG, tripsFor } from "@/data/trips";
-import { kindOf } from "@/data/catalog";
 import { site } from "@/data/site";
-import { KindLegend, kindStyle } from "@/components/KindBadge";
+import { CategoryIcon } from "@/components/CategoryIcon";
+import { colorOf, type CategoryLite } from "@/data/explore";
+import { getCatalog, tripCategoryMap } from "@/lib/explore";
 import { places, regions, seasons, type Region } from "@/data/destinations";
 import { ButtonLink, PageHero, Tag } from "@/components/ui";
 import { DestinationMap } from "./DestinationMap";
@@ -20,18 +21,19 @@ const monthNames = ["January", "February", "March", "April", "May", "June", "Jul
 const seasonStyle = ["bg-season-off ring-1 ring-inset ring-field/40", "bg-season-good", "bg-season-best"];
 const seasonLabel = ["Wetter / off-season", "Good", "Best"];
 
-// Hikes first, then tours, so the two colours group together.
-const sortedTripsFor = (p: (typeof places)[number]) =>
-  tripsFor(p).sort((a, b) => Number(kindOf(a.category) === "tour") - Number(kindOf(b.category) === "tour"));
+export default async function DestinationsPage() {
+  const tripCats = tripCategoryMap(await getCatalog());
+  const catOf = (slug: string): CategoryLite | undefined => tripCats[slug]?.[0];
+  // Group trips by their main category so the colours sit together.
+  const sortedTripsFor = (p: (typeof places)[number]) =>
+    tripsFor(p).sort((a, b) => (catOf(a.slug)?.id ?? "~").localeCompare(catOf(b.slug)?.id ?? "~"));
+  const placeTrips = Object.fromEntries(
+    places.map((p) => [
+      p.slug,
+      sortedTripsFor(p).map((t) => ({ slug: t.slug, title: t.title, duration: t.duration, difficulty: t.difficulty, cat: catOf(t.slug) })),
+    ]),
+  );
 
-const placeTrips = Object.fromEntries(
-  places.map((p) => [
-    p.slug,
-    sortedTripsFor(p).map((t) => ({ slug: t.slug, title: t.title, duration: t.duration, difficulty: t.difficulty, kind: kindOf(t.category) })),
-  ]),
-);
-
-export default function DestinationsPage() {
   return (
     <>
       <PageHero image={IMG.pekoeTrail} eyebrow="Destinations" title="Where we'll take you">
@@ -58,7 +60,6 @@ export default function DestinationsPage() {
               </div>
               <div className="max-w-sm">
                 <p className="text-sm text-muted">{regions[r].blurb}</p>
-                <KindLegend className="mt-3 text-muted sm:justify-end" />
               </div>
             </div>
             <div data-reveal-children className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -79,17 +80,23 @@ export default function DestinationsPage() {
                         {p.fromKandy} · Best {p.bestTime}
                       </p>
                       <ul className="mt-auto flex flex-wrap gap-2 pt-5">
-                        {list.map((t) => (
-                          <li key={t.slug}>
-                            <Link
-                              href={`/experiences/${t.slug}`}
-                              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${kindStyle[kindOf(t.category)].soft} ${kindStyle[kindOf(t.category)].hover}`}
-                            >
-                              <span className="font-bold uppercase tracking-wider opacity-80">{kindOf(t.category) === "hike" ? "Hike" : "Tour"}</span>
-                              {t.title}
-                            </Link>
-                          </li>
-                        ))}
+                        {list.map((t) => {
+                          const cat = catOf(t.slug);
+                          const hex = colorOf(cat);
+                          return (
+                            <li key={t.slug}>
+                              <Link
+                                href={`/experiences/${t.slug}`}
+                                title={cat?.name}
+                                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-opacity hover:opacity-80"
+                                style={{ backgroundColor: `color-mix(in oklab, ${hex} 12%, white)`, color: hex }}
+                              >
+                                {cat && <CategoryIcon icon={cat.icon} className="h-3.5 w-3.5 shrink-0" />}
+                                {t.title}
+                              </Link>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   </article>

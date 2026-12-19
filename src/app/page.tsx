@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck, Users, Leaf, Compass, Plane } from "lucide-react";
-import { IMG, categories, getTrip, hiddenTrips, toCard, trips, type Category } from "@/data/trips";
-import { places } from "@/data/destinations";
-import { site } from "@/data/site";
-import { ButtonLink, Tag, TailorMadeBanner, TripCard, TripPhotoCard } from "@/components/ui";
-import { CategoryExplorer } from "@/components/CategoryExplorer";
+import { ArrowUpRight, ShieldCheck, Users, Leaf, Compass, Plane, MapPinned, HeartHandshake, SlidersHorizontal, MessageCircle } from "lucide-react";
+import { IMG, getTrip, hiddenTrips, toCard } from "@/data/trips";
+import { site, whatsappLink } from "@/data/site";
+import { ButtonLink, Tag, TripCard, TripPhotoCard } from "@/components/ui";
+import { CategoryTiles } from "@/components/CategoryTiles";
+import { getCatalog, tripCategoryMap } from "@/lib/explore";
 import { Accordion } from "@/components/Accordion";
 import { RecentReviews } from "@/components/testimonials/RecentReviews";
 import { BounceCards } from "@/components/BounceCards";
@@ -17,14 +17,14 @@ const bounceGuests = [20, 4, 5, 12, 9].map((n) => guestPhotos.find((p) => p.src.
 const steps = [
   {
     n: "01",
-    title: "Pick your adventure",
-    body: "Browse hikes, cultural tours, safaris and coastal escapes, or tell us what you're after and we'll suggest a route.",
+    title: "Choose your places",
+    body: "Browse temples, mountains, villages, waterfalls, safaris and beaches, and add what you like to your trip. Or just tell us what you're after and we'll suggest a route.",
     bg: "bg-clay",
   },
   {
     n: "02",
     title: "Plan it with a local guide",
-    body: "We confirm dates, group size, pick-up and fitness level over WhatsApp or email, with no payment until it's right.",
+    body: "We shape the itinerary around your pace, dates and group, then send a custom quote over WhatsApp or email. No payment until it's right.",
     bg: "bg-sand",
   },
   {
@@ -59,18 +59,22 @@ const packing = [
 ];
 
 const why = [
-  { icon: Plane, title: "Airport pickup", body: "Start from the airport, Kandy or anywhere in Sri Lanka." },
+  { icon: Plane, title: "Free pickup", body: "From the airport, Kandy or anywhere in Sri Lanka." },
   { icon: ShieldCheck, title: "Certified guides", body: "Licensed, first-aid trained locals." },
   { icon: Users, title: "Small groups", body: "Private or up to 12 guests." },
   { icon: Leaf, title: "Responsible travel", body: "Leave-no-trace, local suppliers." },
-  { icon: Compass, title: "Tailor-made", body: "Every hike and tour arranged to your needs." },
+  { icon: Compass, title: "Tailor-made", body: "Every journey planned around you." },
 ];
 
-const explorerGroups = Object.fromEntries(
-  (Object.keys(categories) as Category[]).map((c) => [c, trips.filter((t) => t.category === c).slice(0, 4).map(toCard)]),
-) as Record<Category, ReturnType<typeof toCard>[]>;
+const reasons = [
+  { icon: MapPinned, title: "Local knowledge", body: "Born and raised in Sri Lanka, we know the quiet trails, the best light and the places most visitors never find." },
+  { icon: ShieldCheck, title: "Safe & flexible travel", body: "First-aid trained, licensed guiding, and plans that change with the weather, your energy and your interests." },
+  { icon: HeartHandshake, title: "Authentic experiences", body: "Village meals, temple rituals and time with local communities, arranged respectfully and never staged." },
+];
 
-export default function Home() {
+export default async function Home() {
+  const catalog = await getCatalog();
+  const tripCats = tripCategoryMap(catalog);
   const big = toCard(getTrip("knuckles-mountain-range")!);
   const a = toCard(getTrip("hanthana-mountain-range")!);
   const b = toCard(getTrip("ella-rock-scenic-hike")!);
@@ -93,21 +97,31 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/60" />
 
           <div className="relative px-5 pb-6 sm:px-10">
-            <p className="max-w-md text-sm text-white/85 sm:text-base">
-              Guided hiking &amp; adventure tours across Sri Lanka, led by certified local experts from Kandy.
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80 sm:text-sm">
+              Personally guided by {site.leadGuide}
             </p>
-            <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold backdrop-blur sm:text-sm">
+            <h1 className="display mt-3 max-w-5xl text-[2.6rem] leading-[0.92] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+              Plan Your Tours in Sri Lanka with an Experienced Guide
+            </h1>
+            <p className="mt-5 max-w-xl text-sm text-white/90 sm:text-base">
+              From ancient temples to misty mountains, hidden villages to golden beaches, we plan journeys around you.
+            </p>
+            <p className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full bg-sun px-3.5 py-1.5 text-xs font-semibold text-ink sm:text-sm">
               <Plane className="h-4 w-4 shrink-0" aria-hidden />
-              <span>{site.pickup.title} · {site.pickup.short} in Sri Lanka</span>
+              <span>{site.pickup.line}</span>
             </p>
-            <h1 className="display mt-4 text-[17vw] leading-[0.82] sm:text-[15vw] xl:text-[13.5rem]">Sri Lanka</h1>
 
             <div className="mt-6 flex flex-col gap-6 border-t border-white/25 pt-5 text-xs sm:flex-row sm:items-end sm:justify-between">
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-full bg-moss px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-moss-dark"
+                >
+                  Plan My Tour <ArrowUpRight className="h-4 w-4" />
+                </Link>
                 <ButtonLink href="/experiences" variant="light">
-                  Explore experiences
+                  Explore Experiences
                 </ButtonLink>
-                <span className="text-white/70">Based in Kandy · {site.phone}</span>
               </div>
               <dl className="grid grid-cols-3 gap-6 text-white/70 sm:min-w-[380px]">
                 <div>
@@ -128,53 +142,75 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───── Intro bento ───── */}
+      {/* ───── Introduction ───── */}
       <section className="mx-auto max-w-[1400px] px-3 py-3">
-        <div data-reveal-children className="grid gap-3 md:grid-cols-4 md:grid-rows-[auto_auto]">
-          <div className="flex flex-col justify-between rounded-[var(--radius-panel)] bg-moss p-8 text-white md:col-span-2">
-            <Tag dark>About us</Tag>
+        <div data-reveal-children className="grid gap-3 lg:grid-cols-[1.3fr_1fr]">
+          <div className="flex flex-col justify-between rounded-[var(--radius-panel)] bg-moss p-7 text-white sm:p-10">
+            <Tag dark>Welcome</Tag>
             <div className="mt-10">
-              <h2 className="display text-3xl sm:text-4xl">Your local partner for trails, temples &amp; wild places</h2>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/90">
-                We&apos;re a team of certified Sri Lankan guides led by {site.leadGuide}. From misty ridge walks above
-                Kandy to sunrise on Sigiriya, we plan small-group adventures that are safe, unhurried and good for the
-                communities we pass through.
+              <h2 className="display text-3xl sm:text-4xl">Ayubowan, welcome to Kandy Hikers</h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/90">
+                We&apos;re a local guiding team from Kandy, in the heart of Sri Lanka. Every trip is
+                personally planned and guided by {site.leadGuide}, a local guide with more than 30 years of hiking and
+                leadership experience across the island, from Knuckles ridges and Adam&apos;s Peak to the ancient
+                cities and wild east coast.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[var(--radius-panel)] bg-card p-6">
-            <p className="display text-6xl">{trips.length}</p>
-            <div>
-              <p className="text-sm text-muted">Guided experiences</p>
-              <Link href="/experiences" className="mt-4 inline-flex items-center gap-1 rounded-full bg-paper px-4 py-2 text-xs font-semibold hover:bg-line">
-                Browse all <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+          <div className="relative min-h-[260px] overflow-hidden rounded-[var(--radius-panel)]">
+            <Image src={IMG.campfire} alt="Kandy Hikers guide with guests on a hill-country trip" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
           </div>
 
-          <div className="flex flex-col justify-between rounded-[var(--radius-panel)] bg-card p-6">
-            <p className="display text-6xl">{places.length}</p>
-            <div>
-              <p className="text-sm text-muted">Destinations island-wide</p>
-              <Link href="/destinations" className="mt-4 inline-flex items-center gap-1 rounded-full bg-paper px-4 py-2 text-xs font-semibold hover:bg-line">
-                See map <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+          <div className="rounded-[var(--radius-panel)] bg-card p-6 sm:p-8 lg:col-span-2">
+            <h2 className="display text-2xl text-moss-dark sm:text-3xl">Why travel with us</h2>
+            <ul className="mt-6 grid gap-6 sm:grid-cols-3">
+              {reasons.map(({ icon: Icon, title, body }) => (
+                <li key={title}>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-moss/10 text-moss">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <p className="mt-3 font-display text-base font-bold uppercase">{title}</p>
+                  <p className="mt-1 text-sm text-muted">{body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="relative min-h-[260px] overflow-hidden rounded-[var(--radius-panel)] md:col-span-3">
-            <Image src={IMG.campfire} alt="Kandy Hikers guide with guests on a hill-country trip" fill sizes="(min-width:768px) 75vw, 100vw" className="object-cover" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line md:grid-cols-1">
-            {why.slice(0, 2).map(({ icon: Icon, title, body }) => (
-              <div key={title} className="bg-card p-6">
-                <Icon className="h-6 w-6 text-moss" />
-                <p className="mt-3 font-display text-sm font-bold uppercase">{title}</p>
-                <p className="mt-1 text-xs text-muted">{body}</p>
+          <div id="tailor-made" className="flex scroll-mt-24 flex-col gap-6 rounded-[var(--radius-panel)] bg-moss-dark p-6 text-white sm:p-8 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sun text-ink">
+                <SlidersHorizontal className="h-5 w-5" aria-hidden />
+              </span>
+              <div>
+                <h2 className="font-display text-xl font-extrabold uppercase">Tailor-made itineraries</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85">
+                  We build your itinerary the way you want it. Choose your places, pace and activities, and we&apos;ll
+                  plan the rest. Because every trip is custom, prices vary depending on your itinerary, group size and
+                  duration.
+                </p>
               </div>
-            ))}
+            </div>
+            <div className="flex shrink-0 flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-stretch xl:flex-row xl:items-center">
+              <p className="text-center">
+                <span className="block text-[11px] uppercase tracking-widest text-white/70">Pricing</span>
+                <span className="font-display text-lg font-extrabold uppercase">Price on request</span>
+              </p>
+              <Link
+                href="/contact"
+                className="rounded-full bg-sun px-5 py-3 text-center text-sm font-semibold text-ink transition-colors hover:bg-white"
+              >
+                Get a custom quote
+              </Link>
+              <a
+                href={whatsappLink("Hi! I'd like a custom quote for a tailor-made Sri Lanka trip.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-full border border-white/60 px-5 py-3 text-sm font-semibold transition-colors hover:bg-white hover:text-ink"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -193,24 +229,30 @@ export default function Home() {
           </ButtonLink>
         </div>
         <div data-reveal-children className="mt-10 grid gap-3 md:grid-cols-2">
-          <TripPhotoCard trip={a} className="h-[380px]" sizes="(min-width:768px) 50vw, 100vw" />
-          <TripPhotoCard trip={b} className="h-[380px]" sizes="(min-width:768px) 50vw, 100vw" />
-          <TripPhotoCard trip={big} className="h-[460px] md:col-span-2" sizes="100vw" />
+          <TripPhotoCard trip={a} categories={tripCats[a.slug]} className="h-[380px]" sizes="(min-width:768px) 50vw, 100vw" />
+          <TripPhotoCard trip={b} categories={tripCats[b.slug]} className="h-[380px]" sizes="(min-width:768px) 50vw, 100vw" />
+          <TripPhotoCard trip={big} categories={tripCats[big.slug]} className="h-[460px] md:col-span-2" sizes="100vw" />
         </div>
-        <TailorMadeBanner className="mt-3" />
       </section>
 
       {/* ───── Explore by type (mint band + map contours) ───── */}
       <div className="band band-mint contours ridges">
         <section className="mx-auto max-w-[1400px] px-3 py-12 sm:px-6 sm:py-16">
           <div className="text-center">
-            <Tag>Explore by type</Tag>
+            <Tag>Explore by category</Tag>
             <h2 className="display mx-auto mt-4 max-w-4xl text-4xl text-moss-dark sm:text-6xl">
-              One island, every kind of adventure
+              One island, every kind of journey
             </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm text-muted">
+              Pick a category, add the places you like to your trip, and mix as many as you want. We&apos;ll plan the
+              route.
+            </p>
           </div>
           <div data-reveal className="mt-10">
-            <CategoryExplorer groups={explorerGroups} />
+            <CategoryTiles catalog={catalog} />
+          </div>
+          <div className="mt-8 text-center">
+            <ButtonLink href="/experiences">Browse everything &amp; build a custom trip</ButtonLink>
           </div>
         </section>
       </div>
@@ -225,7 +267,7 @@ export default function Home() {
         </p>
         <div data-reveal-children className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {hiddenTrips().map((t) => (
-            <TripCard key={t.slug} trip={toCard(t)} />
+            <TripCard key={t.slug} trip={toCard(t)} categories={tripCats[t.slug]} />
           ))}
         </div>
       </section>

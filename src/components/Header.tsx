@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { categories, type Category } from "@/data/catalog";
+import { colorOf, type CategoryLite } from "@/data/explore";
+import { CategoryIcon } from "./CategoryIcon";
 
 const nav = [
   { href: "/experiences", label: "Experiences", mega: true },
@@ -15,7 +16,7 @@ const nav = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function Header() {
+export function Header({ categories }: { categories: CategoryLite[] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -39,7 +40,9 @@ export function Header() {
   }, [open]);
 
   // Pages that open with a dark photo hero get a transparent header at the top.
-  const darkHero = ["/", "/experiences", "/destinations", "/guide", "/journal", "/about", "/contact"].includes(pathname);
+  const darkHero =
+    ["/", "/experiences", "/destinations", "/guide", "/journal", "/about", "/contact"].includes(pathname) ||
+    pathname.startsWith("/experiences/type/");
   const solid = scrolled || open || !darkHero;
 
   return (
@@ -76,18 +79,31 @@ export function Header() {
                   {item.label}
                   <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                 </Link>
-                <div className="invisible absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <div className="grid grid-cols-2 gap-2 rounded-2xl bg-card p-3 text-ink shadow-xl">
-                    {(Object.keys(categories) as Category[]).map((c) => (
-                      <Link
-                        key={c}
-                        href={`/experiences?type=${c}`}
-                        className="rounded-xl p-3 transition-colors hover:bg-paper"
-                      >
-                        <span className="font-display text-sm font-bold uppercase">{categories[c].label}</span>
-                        <span className="mt-1 block text-xs leading-relaxed text-muted">{categories[c].blurb}</span>
-                      </Link>
-                    ))}
+                <div className="invisible absolute left-1/2 top-full w-[680px] -translate-x-1/2 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="rounded-2xl bg-card p-3 text-ink shadow-xl">
+                    <div className="grid grid-cols-3 gap-1">
+                      {categories.map((c) => (
+                        <Link
+                          key={c.id}
+                          href={`/experiences/type/${c.id}`}
+                          className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors hover:bg-paper"
+                        >
+                          <span
+                            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white"
+                            style={{ backgroundColor: colorOf(c) }}
+                          >
+                            <CategoryIcon icon={c.icon} className="h-3.5 w-3.5" />
+                          </span>
+                          {c.name}
+                        </Link>
+                      ))}
+                    </div>
+                    <Link
+                      href="/experiences"
+                      className="mt-2 block rounded-xl bg-paper px-3 py-2.5 text-center text-xs font-semibold text-moss hover:bg-line"
+                    >
+                      Browse everything &amp; build a custom trip
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -100,7 +116,7 @@ export function Header() {
             href="/contact"
             className="hidden rounded-full bg-moss px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-moss-dark sm:inline-block"
           >
-            Plan My Trip
+            Plan My Tour
           </Link>
           <button
             type="button"
@@ -128,9 +144,19 @@ export function Header() {
             ))}
           </nav>
           <div className="mt-6 grid grid-cols-2 gap-2">
-            {(Object.keys(categories) as Category[]).map((c) => (
-              <Link key={c} href={`/experiences?type=${c}`} className="rounded-xl bg-card p-3 text-sm font-semibold">
-                {categories[c].label}
+            {categories.map((c) => (
+              <Link
+                key={c.id}
+                href={`/experiences/type/${c.id}`}
+                className="flex items-center gap-2 rounded-xl bg-card p-3 text-sm font-semibold"
+              >
+                <span
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white"
+                  style={{ backgroundColor: colorOf(c) }}
+                >
+                  <CategoryIcon icon={c.icon} className="h-3 w-3" />
+                </span>
+                <span className="min-w-0">{c.name}</span>
               </Link>
             ))}
           </div>
@@ -138,7 +164,7 @@ export function Header() {
             href="/contact"
             className="mt-6 block rounded-full bg-moss py-4 text-center font-semibold text-white"
           >
-            Plan My Trip
+            Plan My Tour
           </Link>
         </div>
       )}
