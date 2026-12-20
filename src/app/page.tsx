@@ -144,7 +144,7 @@ export default async function Home() {
       {/* ───── Introduction ───── */}
       <section className="mx-auto max-w-[1400px] px-3 py-3">
         <div data-reveal-children className="grid gap-3 lg:grid-cols-[1.3fr_1fr]">
-          <div className="flex flex-col justify-between rounded-[var(--radius-panel)] bg-moss p-7 text-white sm:p-10">
+          <div data-frost className="flex flex-col justify-between rounded-[var(--radius-panel)] bg-moss p-7 text-white sm:p-10">
             <Tag dark>Welcome</Tag>
             <div className="mt-10">
               <h2 className="display text-3xl sm:text-4xl">Ayubowan, welcome to Sri Lanka</h2>
@@ -165,7 +165,7 @@ export default async function Home() {
             <Image src={IMG.guestsTea} alt="Our guide with guests in front of a tea estate in the hill country" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
           </div>
 
-          <div className="rounded-[var(--radius-panel)] bg-card p-6 sm:p-8 lg:col-span-2">
+          <div data-frost className="rounded-[var(--radius-panel)] bg-card p-6 sm:p-8 lg:col-span-2">
             <h2 className="display text-2xl text-moss-dark sm:text-3xl">Why travel with us</h2>
             <ul className="mt-6 grid gap-6 sm:grid-cols-3">
               {reasons.map(({ icon: Icon, title, body }) => (
@@ -180,7 +180,7 @@ export default async function Home() {
             </ul>
           </div>
 
-          <div id="tailor-made" className="flex scroll-mt-24 flex-col gap-6 rounded-[var(--radius-panel)] bg-moss-dark p-6 text-white sm:p-8 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
+          <div id="tailor-made" data-frost className="flex scroll-mt-24 flex-col gap-6 rounded-[var(--radius-panel)] bg-moss-dark p-6 text-white sm:p-8 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-4">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sun text-ink">
                 <SlidersHorizontal className="h-5 w-5" aria-hidden />

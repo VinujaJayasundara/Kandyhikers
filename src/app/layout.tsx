@@ -5,6 +5,8 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { WarpReveal } from "@/components/WarpReveal";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { Snowfall } from "@/components/Snowfall";
+import { TrailCursor } from "@/components/TrailCursor";
 import { PlannerBar } from "@/components/planner/PlannerBar";
 import { getCategoriesLite } from "@/lib/explore";
 import { site } from "@/data/site";
@@ -35,6 +37,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppButton />
         <WarpReveal />
         <ScrollReveal />
+        <TrailCursor />
+        <Snowfall /> {/* December only; turns itself off in January */}
       </body>
     </html>
   );

@@ -16,6 +16,7 @@ export function CategoryTiles({ catalog }: { catalog: Catalog }) {
           <li key={c.id}>
             <Link
               href={`/experiences/type/${c.id}`}
+              data-frost
               className="contours group relative flex h-full min-h-36 flex-col justify-between overflow-hidden rounded-[var(--radius-panel)] p-4 text-white transition-transform duration-300 hover:-translate-y-1 sm:min-h-44 sm:p-6"
               style={{ background: `linear-gradient(135deg, ${hex}, color-mix(in oklab, ${hex} 70%, black))` }}
             >
@@ -55,6 +56,7 @@ export function TopicCards({ catalog, images }: { catalog: Catalog; images: Reco
           <li key={c.id}>
             <Link
               href={`/experiences/type/${c.id}`}
+              data-frost
               className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-panel)] bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               <div className="relative aspect-[16/9] overflow-hidden" style={{ backgroundColor: hex }}>
