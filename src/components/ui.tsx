@@ -187,8 +187,7 @@ export function TailorMadeCard({ compact = false }: { compact?: boolean }) {
         <p className="mt-4 text-xs font-medium uppercase tracking-widest text-white/70">Tailor-made</p>
         <h3 className="mt-2 font-display text-xl font-extrabold uppercase leading-tight">Tailor-made itineraries</h3>
         <p className="mt-2 text-sm text-white/85">
-          Choose your places, pace and activities, and we&apos;ll plan the rest. Prices depend on your itinerary,
-          group size and duration.
+          Choose your interests and activities, set your pace, and we&apos;ll plan the rest. Prices depend on your itinerary, group size and duration.
         </p>
       </div>
       <div className="flex flex-col gap-2 sm:flex-row lg:flex-col xl:flex-row">
@@ -251,8 +250,7 @@ export function TailorMadeBanner({ className = "" }: { className?: string }) {
         <div>
           <p className="font-display text-lg font-extrabold uppercase">Tailor-made itineraries</p>
           <p className="mt-1 max-w-2xl text-sm text-white/85">
-            Choose your places, pace and activities, and we&apos;ll plan the rest. Prices depend on your itinerary,
-            group size and duration.
+            Choose your interests and activities, set your pace, and we&apos;ll plan the rest. Prices depend on your itinerary, group size and duration.
           </p>
         </div>
       </div>

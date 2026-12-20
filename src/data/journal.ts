@@ -93,7 +93,7 @@ export const posts: Post[] = [
     date: "2026-09-30",
     author: TEAM,
     image: IMG.mistyHiker,
-    relatedTrips: ["ella-rock-scenic-hike", "pekoe-trail"],
+    relatedTrips: ["little-adams-peak-ella", "pekoe-trail"],
     draft: true,
     body: [
       { type: "p", text: "People often ask when the 'dry season' is. The honest answer is that it depends where you're going. Sri Lanka has two main monsoons, and they bring rain to different parts of the island at different times of year." },

@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Ella Rock was replaced by Little Adam's Peak; keep old links working.
+  async redirects() {
+    return [{ source: "/experiences/ella-rock-scenic-hike", destination: "/experiences/little-adams-peak-ella", permanent: true }];
+  },
   images: {
     // AVIF is ~30–50% smaller than WebP; browsers without it get WebP.
     formats: ["image/avif", "image/webp"],

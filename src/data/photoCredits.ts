@@ -328,5 +328,26 @@ export const photoCredits: Record<string, PhotoCredit> = {
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:The_Knuckles_Mountain_Range.jpg"
+  },
+  "/images/commons/little-adams-peak.jpg": {
+    "title": "Little adams peak, Ella Sri Lanka",
+    "author": "Gayan Perera",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Little_adams_peak,_Ella_Sri_Lanka.jpg"
+  },
+  "/images/commons/little-adams-peak-2.jpg": {
+    "title": "View from little Adams peak",
+    "author": "Piyamal",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_from_little_Adams_peak.jpg"
+  },
+  "/images/commons/little-adams-peak-3.jpg": {
+    "title": "Little adams park sri lanka",
+    "author": "Hs Lamahewage",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Little_adams_park_sri_lanka.jpg"
   }
 };

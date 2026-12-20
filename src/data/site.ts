@@ -17,6 +17,11 @@ export const site = {
     line: "Free pickup from the airport, Kandy, or anywhere in Sri Lanka.",
     points: ["Bandaranaike International Airport (CMB)", "Kandy city & hotels", "Your hotel anywhere in Sri Lanka"],
   },
+  // Group sizes we guide, shown on every place and tour page.
+  groupSizes: [
+    { area: "Kandy area", size: "1–12 people" },
+    { area: "Outside Kandy", size: "1–3 people" },
+  ],
   socials: {
     facebook: "https://facebook.com/",
     instagram: "https://instagram.com/",

@@ -8,8 +8,10 @@ import type { Catalog, Category, Place } from "./explore";
 import { photoCredits } from "./photoCredits";
 
 const categories: Category[] = [
-  { id: "cultural", name: "Culture & Temples", tagline: "The Cultural Triangle and more: ancient cities, cave temples and sacred relics.", color: "red", icon: "landmark" },
+  { id: "cultural", name: "UNESCO Cultural & Temple", tagline: "The Cultural Triangle and more: ancient cities, cave temples and sacred relics.", color: "red", icon: "landmark" },
   { id: "eco", name: "Nature & Rainforests", tagline: "Rainforests, cloud forests and wild mountain ranges, explored gently.", color: "teal", icon: "leaf" },
+  { id: "safaris", name: "Wildlife Safaris", tagline: "Leopards, elephants and birdlife. Pick one park or several.", color: "ochre", icon: "binoculars" },
+  { id: "beaches", name: "Beaches", tagline: "Surf bays, quiet coves and reefs on the south and east coasts.", color: "orange", icon: "palm" },
   { id: "community", name: "Village Life", tagline: "Stay, cook and walk with village families, on their terms.", color: "rose", icon: "users" },
   {
     id: "sports",
@@ -19,14 +21,12 @@ const categories: Category[] = [
     icon: "waves",
   },
   { id: "hikes", name: "Hiking", tagline: "Ridges, summits and tea-country trails, led by local guides.", color: "leaf", icon: "mountain" },
-  { id: "gems", name: "Gems & Mining", tagline: "See how Sri Lanka's sapphires are mined, cut and polished.", color: "violet", icon: "gem" },
-  { id: "spices", name: "Spice Gardens", tagline: "Spice gardens and cinnamon estates: smell, taste and learn.", color: "amber", icon: "sprout" },
-  { id: "handicrafts", name: "Arts & Crafts", tagline: "Masks, brass, lace and batik, made by families who've done it for generations.", color: "fuchsia", icon: "palette" },
   { id: "waterfalls", name: "Waterfalls", tagline: "The island's tallest and most beautiful falls, from Ella to Horton Plains.", color: "sky", icon: "droplets" },
   { id: "caves", name: "Caves", tagline: "Legendary caves and hidden pools, reached on foot.", color: "stone", icon: "flashlight" },
-  { id: "safaris", name: "Wildlife Safaris", tagline: "Leopards, elephants and birdlife. Pick one park or several.", color: "ochre", icon: "binoculars" },
-  { id: "beaches", name: "Beaches", tagline: "Surf bays, quiet coves and reefs on the south and east coasts.", color: "orange", icon: "palm" },
+  { id: "handicrafts", name: "Arts & Crafts", tagline: "Masks, brass, lace and batik, made by families who've done it for generations.", color: "fuchsia", icon: "palette" },
   { id: "untouched", name: "Hidden Sri Lanka", tagline: "Rare cultural and jungle experiences most travellers never see.", color: "olive", icon: "compass" },
+  { id: "gems", name: "Gems & Mining", tagline: "See how Sri Lanka's sapphires are mined, cut and polished.", color: "violet", icon: "gem" },
+  { id: "spices", name: "Spice Gardens", tagline: "Spice gardens and cinnamon estates: smell, taste and learn.", color: "amber", icon: "sprout" },
 ];
 
 /** Places that open an existing trip page (image, duration and seasonal badge come from the trip). */
@@ -65,7 +65,7 @@ const places: Place[] = [
   tripPlace("sigiriya-rock-fortress", "cultural", { region: "triangle" }),
   { id: "dambulla-cave-temple", name: "Dambulla Cave Temple", category: "cultural", region: "triangle", duration: "Half day", blurb: "Five painted cave shrines under a huge granite rock, filled with Buddha statues and murals over 2,000 years old." },
   tripPlace("sacred-kandy-tour", "cultural", { name: "Temple of the Sacred Tooth Relic, Kandy", region: "hills" }),
-  { id: "polonnaruwa", name: "Polonnaruwa Ancient City", category: "cultural", region: "triangle", duration: "Full day", blurb: "The medieval royal capital: palaces, stupas and the great carved Buddhas of Gal Vihara, best explored by bicycle." },
+  { id: "polonnaruwa", name: "Polonnaruwa Ancient City", category: "cultural", region: "triangle", duration: "Full day", blurb: "The medieval royal capital: palaces, stupas and the great carved Buddhas of Gal Vihara." },
   { id: "anuradhapura", name: "Anuradhapura Sacred City", category: "cultural", region: "triangle", duration: "Full day", blurb: "Sri Lanka's first capital, with giant white stupas and the sacred Bodhi tree, one of the oldest planted trees in the world." },
   tripPlace("galle-fort-heritage-tour", "cultural", { region: "south" }),
   tripPlace("padayathra", "cultural", { region: "east" }),
@@ -108,6 +108,7 @@ const places: Place[] = [
 
   // Waterfalls
   { id: "ravana-falls", name: "Ravana Falls (Ella)", category: "waterfalls", region: "hills", duration: "Half day", blurb: "A wide, tiered waterfall beside the Ella road, linked to the Ramayana legend.", image: "/images/guests/guests-08.jpg" },
+  { id: "ramboda-falls", name: "Ramboda Falls", category: "waterfalls", region: "hills", duration: "1–2 hours", blurb: "A tall, powerful waterfall beside the Kandy to Nuwara Eliya road, with a short path to the viewpoint at its base.", image: "/images/ramboda-falls.jpg" },
   { id: "diyaluma-falls", name: "Diyaluma Falls", category: "waterfalls", region: "hills", duration: "Half day", blurb: "One of the island's highest falls, with natural rock pools to swim in at the top." },
   { id: "bambarakanda-falls", name: "Bambarakanda Falls", category: "waterfalls", region: "hills", duration: "Half day", blurb: "Sri Lanka's tallest waterfall, dropping 263 m through pine forest." },
   { id: "st-clairs-devon", name: "St. Clair's and Devon Falls", category: "waterfalls", region: "hills", duration: "Half day", blurb: "Two famous falls in the tea country around Talawakelle, best seen on the drive to Nuwara Eliya." },
@@ -115,7 +116,7 @@ const places: Place[] = [
   { id: "dunhinda-falls", name: "Dunhinda Falls (Badulla)", category: "waterfalls", region: "hills", duration: "Half day", blurb: "A misty, veil-like waterfall reached by a short forest walk near Badulla." },
 
   // Caves
-  { id: "nuwaragala-cave", name: "Nuwaragala Cave", category: "caves", region: "east", duration: "Full day", blurb: "A huge rock and cave complex in the eastern jungle, with ancient inscriptions and wide views." },
+  { id: "nuwaragala-cave", name: "Nuwaragala Cave", category: "caves", region: "east", duration: "Full day", blurb: "A huge rock and cave complex in the eastern jungle, with ancient inscriptions and wide views.", image: "/images/nuwaragala-cave.jpg" },
   { id: "knuckles-caves", name: "Caves of the Knuckles Mountain Range", category: "caves", region: "hills", duration: "Full day", blurb: "Rock shelters and caves along the Knuckles trails, some once used by monks and villagers." },
   tripPlace("ravana-cave-ella", "caves", { id: "ravana-cave", region: "hills" }), // also called Nil Diya Pokuna
 

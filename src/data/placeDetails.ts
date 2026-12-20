@@ -26,7 +26,7 @@ export const placeDetails: Record<string, PlaceDetails> = {
   },
   polonnaruwa: {
     overview:
-      "Polonnaruwa was the royal capital of Sri Lanka from the 11th to the 13th century, and its ruins are some of the best preserved on the island. Palaces, temples and stupas are spread out over a large park beside the Parakrama Samudra reservoir, so it is easiest to explore by bicycle or with short drives between sites.",
+      "Polonnaruwa was the royal capital of Sri Lanka from the 11th to the 13th century, and its ruins are some of the best preserved on the island. Palaces, temples and stupas are spread out over a large park beside the Parakrama Samudra reservoir, with short drives between the main sites.",
     highlights: [
       "Gal Vihara: four great Buddha figures carved from one granite rock",
       "The round Vatadage relic house in the Sacred Quadrangle",
@@ -342,6 +342,19 @@ export const placeDetails: Record<string, PlaceDetails> = {
     bestTime: "Fullest during and after the rains. In the dry months the flow is smaller.",
     fromKandy: "About 4–4.5 hours by road (a few minutes from Ella)",
     tips: ["The rocks are slippery: swimming at the base isn't safe after rain", "Watch your belongings around the monkeys"],
+  },
+  "ramboda-falls": {
+    overview:
+      "Ramboda Falls is one of Sri Lanka's tallest waterfalls, at about 109 m, on the road from Kandy up to Nuwara Eliya near Pussellawa. A short path and steps lead down from the roadside to a viewpoint close to the base, where you feel the spray. It's an easy and popular stop on the drive into tea country.",
+    highlights: [
+      "One of the tallest waterfalls on the island",
+      "A short walk to a viewpoint near the base",
+      "Tea-country views on the drive up from Kandy",
+      "Easy to combine with Nuwara Eliya or a tea factory visit",
+    ],
+    bestTime: "All year. The falls are fullest after rain.",
+    fromKandy: "About 1.5–2 hours by road, on the way to Nuwara Eliya",
+    tips: ["The rocks near the water are slippery, so stay behind the barriers", "Wear shoes with good grip for the steps"],
   },
   "diyaluma-falls": {
     overview:

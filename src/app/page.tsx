@@ -103,9 +103,8 @@ export default async function Home() {
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white sm:mt-5 sm:text-base">
               From ancient temples to misty mountains, hidden villages to golden beaches, we plan journeys around you.
             </p>
-            <p className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full bg-sun px-3 py-1.5 text-[11px] font-semibold leading-snug text-ink sm:px-3.5 sm:text-sm">
-              <Plane className="h-4 w-4 shrink-0" aria-hidden />
-              <span>{site.pickup.line}</span>
+            <p className="mt-4 inline-flex max-w-full items-center rounded-full bg-sun px-3.5 py-1.5 font-display text-xs font-extrabold uppercase tracking-[0.14em] text-ink sm:px-4 sm:text-sm">
+              {site.name}
             </p>
 
             <div className="mt-5 flex flex-col gap-6 text-xs sm:mt-6 sm:flex-row sm:items-end sm:justify-between sm:border-t sm:border-white/25 sm:pt-5">
@@ -149,8 +148,12 @@ export default async function Home() {
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/90">
                 We&apos;re a local guiding team from Kandy, in the heart of Sri Lanka. Every trip is
                 personally planned and guided by {site.leadGuide}, a local guide with more than 30 years of hiking and
-                leadership experience across the island, from Knuckles ridges and Adam&apos;s Peak to the ancient
-                cities and wild east coast.
+                leadership experience across the island.
+              </p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/90">
+                Explore the island your way, from Kandy&apos;s UNESCO World Heritage city to the UNESCO Cultural
+                Triangle, from national parks to golden beaches, from Peak Wilderness and UNESCO sites to authentic
+                village experiences, and from scenic hikes to white-water rafting.
               </p>
             </div>
           </div>
@@ -182,8 +185,7 @@ export default async function Home() {
               <div>
                 <h2 className="font-display text-xl font-extrabold uppercase">Tailor-made itineraries</h2>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85">
-                  We build your itinerary the way you want it. Choose your places, pace and activities, and we&apos;ll
-                  plan the rest. Because every trip is custom, prices vary depending on your itinerary, group size and
+                  We build your itinerary the way you want it. Choose your interests and activities, set your pace, and we&apos;ll plan the rest. Because every trip is custom, prices vary depending on your itinerary, group size and
                   duration.
                 </p>
               </div>

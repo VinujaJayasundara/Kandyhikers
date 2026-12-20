@@ -13,6 +13,8 @@ import { TripReviews } from "@/components/testimonials/TripReviews";
 import { SeasonalBadge } from "@/components/SeasonalBadge";
 import { SeasonBox } from "@/components/SeasonBox";
 import { TripStops } from "@/components/TripStops";
+import { GroupSizeNote } from "@/components/GroupSizeNote";
+import { Carousel } from "@/components/Carousel";
 import { getSeason } from "@/lib/seasons";
 
 export function generateStaticParams() {
@@ -43,12 +45,12 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
     .map((t) => ({ t, score: (tripCats[t.slug] ?? []).filter((c) => catIds.has(c.id)).length * 2 + Number(t.category === trip.category) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
+    .slice(0, 8)
     .map((x) => toCard(x.t));
   const facts = [
     { icon: Clock, label: "Duration", value: trip.duration },
     { icon: Mountain, label: "Difficulty", value: trip.difficulty },
-    { icon: Users, label: "Group size", value: trip.groupSize },
+    { icon: Users, label: "Group size", value: site.groupSizes.map((g) => `${g.size.replace(" people", "")} ${g.area === "Kandy area" ? "in Kandy" : "outside"}`).join(" · ") },
     { icon: MapPin, label: "Destination", value: trip.destination },
   ];
 
@@ -204,6 +206,7 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
               </a>
               </>
             )}
+            <GroupSizeNote className="mt-4" />
             {place && (
               <div className="mt-2 flex justify-center">
                 <AddToTrip place={{ id: place.id, name: place.name, category: place.category }} className="w-full" />
@@ -237,10 +240,12 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
       {related.length > 0 && (
         <section className="mt-20">
           <h2 className="display text-3xl text-moss-dark">You might also like</h2>
-          <div data-reveal-children className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((t) => (
-              <TripCard key={t.slug} trip={t} categories={tripCats[t.slug]} />
-            ))}
+          <div className="mt-6">
+            <Carousel label="You might also like">
+              {related.map((t) => (
+                <TripCard key={t.slug} trip={t} categories={tripCats[t.slug]} />
+              ))}
+            </Carousel>
           </div>
         </section>
       )}
