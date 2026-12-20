@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock, MessageCircle, Mountain, SlidersHorizontal } from "lucide-react";
+import { ArrowUpRight, Clock, MessageCircle, SlidersHorizontal, Users } from "lucide-react";
 import type { CategoryLite } from "@/data/explore";
 import { whatsappLink } from "@/data/site";
 import type { TripCardData } from "@/data/trips";
@@ -105,7 +105,7 @@ export function TripCard({
   return (
     <Link
       href={`/experiences/${trip.slug}`}
-      className={`group flex overflow-hidden rounded-[var(--radius-panel)] bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${c("flex-row sm:flex-col", "flex-col")}`}
+      className={`group flex h-full overflow-hidden rounded-[var(--radius-panel)] bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${c("flex-row sm:flex-col", "flex-col")}`}
     >
       <div className={`relative shrink-0 overflow-hidden ${c("w-28 min-h-28 self-stretch sm:aspect-[4/3] sm:w-auto sm:min-h-0 sm:self-auto", "aspect-[4/3] w-auto min-h-0 self-auto")}`}>
         <Image
@@ -139,26 +139,28 @@ export function TripCard({
           </p>
         )}
         <p className={`text-xs font-medium uppercase tracking-widest text-muted ${c("hidden sm:block", "block")}`}>{trip.destination}</p>
-        <h3 className={`font-display font-extrabold uppercase leading-tight ${c("mt-1 text-[15px] sm:mt-2 sm:text-xl", "mt-2 text-xl")}`}>{trip.title}</h3>
-        <p className={`line-clamp-2 text-sm text-muted ${c("hidden sm:mt-2 sm:block", "mt-2 block")}`}>{trip.summary}</p>
+        {/* Title and summary always take two lines, so cards in a row line up. */}
+        <h3 className={`line-clamp-2 font-display font-extrabold uppercase leading-tight ${c("mt-1 text-[15px] sm:mt-2 sm:min-h-[2lh] sm:text-xl", "mt-2 min-h-[2lh] text-xl")}`}>{trip.title}</h3>
+        <p className={`line-clamp-2 min-h-[2lh] text-sm text-muted ${c("hidden sm:mt-2 sm:block", "mt-2 block")}`}>{trip.summary}</p>
         {trip.tags && (
-          <ul className={`flex-wrap gap-1.5 ${c("hidden sm:mt-3 sm:flex", "mt-3 flex")}`} aria-label="Tags">
-            {trip.tags.map((t) => (
+          <ul className={`h-6 flex-wrap gap-1.5 overflow-hidden ${c("hidden sm:mt-3 sm:flex", "mt-3 flex")}`} aria-label="Tags">
+            {trip.tags.slice(0, 3).map((t) => (
               <li key={t} className="rounded-full bg-moss/10 px-2.5 py-0.5 text-[11px] font-semibold text-moss-dark">
                 {t}
               </li>
             ))}
           </ul>
         )}
-        <div className={`flex flex-wrap items-center text-xs text-muted ${c("mt-1.5 gap-x-3 gap-y-1 sm:mt-4 sm:gap-4", "mt-4 gap-4")}`}>
+        {/* Facts, price and button sit together at the bottom of every card. */}
+        <div className={`mt-auto flex flex-wrap items-center text-xs text-muted ${c("pt-1.5 gap-x-3 gap-y-1 sm:pt-4 sm:gap-4", "pt-4 gap-4")}`}>
           <span className="inline-flex items-center gap-1">
             <Clock className="h-3.5 w-3.5" /> {trip.duration}
           </span>
           <span className={`items-center gap-1 ${c("hidden sm:inline-flex", "inline-flex")}`}>
-            <Mountain className="h-3.5 w-3.5" /> {trip.groupSize}
+            <Users className="h-3.5 w-3.5" /> {trip.groupSize}
           </span>
         </div>
-        <div className={`mt-auto flex items-end justify-between ${c("pt-2 sm:pt-6", "pt-6")}`}>
+        <div className={`flex items-end justify-between ${c("pt-2 sm:pt-5", "pt-5")}`}>
           <div>
             <p className={`font-semibold ${c("text-sm sm:text-base", "text-base")}`}>Price on request</p>
           </div>
