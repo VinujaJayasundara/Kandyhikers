@@ -231,7 +231,7 @@ export default async function Home() {
               route.
             </p>
           </div>
-          <div data-reveal className="mt-10">
+          <div className="mt-10">
             <CategoryTiles catalog={catalog} />
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-2">

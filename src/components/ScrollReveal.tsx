@@ -11,6 +11,7 @@
  *   data-reveal              slide up + fade
  *   data-reveal="pop"        slide up + fade + grow from 90%
  *   data-reveal="zoom"       a bigger pop: grows from 60% with a slight bounce (feature photos)
+ *   data-reveal="slow"       a slow fade in, settling from a slight zoom (photos inside cards)
  *   data-reveal-children     apply to every direct child (cards in a grid). Children that
  *                            come into view together are staggered by 0.1s.
  *                            Takes the same values: data-reveal-children="pop"
@@ -29,17 +30,20 @@ const STAGGER = 100; // ms between cards that enter together
 const MAX_STAGGER = 5;
 const EASE = "cubic-bezier(0.215, 0.61, 0.355, 1)"; // power3.out
 
-type Kind = "" | "pop" | "zoom";
+type Kind = "" | "pop" | "zoom" | "slow";
 
 const ZOOM_DURATION = 1100; // ms
 const ZOOM_EASE = "cubic-bezier(0.34, 1.4, 0.64, 1)"; // overshoots a little, then settles
 
 const handled = new WeakSet<Element>();
 
-const fromFrame = (kind: Kind): Keyframe => ({
-  opacity: 0,
-  transform: `translateY(${DISTANCE}px)${kind === "pop" ? " scale(0.9)" : kind === "zoom" ? " scale(0.6)" : ""}`,
-});
+const SLOW_DURATION = 1800; // ms
+const SLOW_EASE = "cubic-bezier(0.25, 0.1, 0.25, 1)";
+
+const fromFrame = (kind: Kind): Keyframe =>
+  kind === "slow"
+    ? { opacity: 0, transform: "scale(1.03)" }
+    : { opacity: 0, transform: `translateY(${DISTANCE}px)${kind === "pop" ? " scale(0.9)" : kind === "zoom" ? " scale(0.6)" : ""}` };
 
 function targets(): [HTMLElement, Kind][] {
   const out: [HTMLElement, Kind][] = [];
@@ -75,9 +79,9 @@ export function ScrollReveal() {
           const n = perParent.get(el.parentElement) ?? 0;
           perParent.set(el.parentElement, n + 1);
           el.animate([fromFrame(kind), { opacity: 1, transform: "none" }], {
-            duration: kind === "zoom" ? ZOOM_DURATION : DURATION,
+            duration: kind === "zoom" ? ZOOM_DURATION : kind === "slow" ? SLOW_DURATION : DURATION,
             delay: Math.min(n, MAX_STAGGER) * STAGGER,
-            easing: kind === "zoom" ? ZOOM_EASE : EASE,
+            easing: kind === "zoom" ? ZOOM_EASE : kind === "slow" ? SLOW_EASE : EASE,
             fill: "backwards",
           });
           hold.cancel();

@@ -7,7 +7,8 @@ import { CategoryIcon } from "./CategoryIcon";
 /** Grid of coloured category tiles, each opening its category page. */
 export function CategoryTiles({ catalog }: { catalog: Catalog }) {
   return (
-    <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+    // Each tile fades in slowly, one after another, as the grid scrolls into view.
+    <ul data-reveal-children="slow" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
       {catalog.categories.map((c) => {
         const hex = colorOf(c);
         const count = catalog.places.filter((p) => p.category === c.id).length;
@@ -61,6 +62,7 @@ export function TopicCards({ catalog, images }: { catalog: Catalog; images: Reco
                   <Image
                     src={img}
                     alt=""
+                    data-reveal="slow"
                     fill
                     sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"

@@ -27,7 +27,7 @@ const categories: Category[] = [
   { id: "handicrafts", name: "Arts & Crafts", tagline: "Masks, brass, lace and batik, made by families who've done it for generations.", color: "fuchsia", icon: "palette" },
   { id: "untouched", name: "Hidden Sri Lanka", tagline: "Rare cultural and jungle experiences most travellers never see.", color: "olive", icon: "compass" },
   { id: "shows", name: "Cultural Shows", tagline: "The Kandyan cultural show, fire walking and the great Esala Perahera procession.", color: "orange", icon: "camera" },
-  { id: "gems", name: "Gems & Mining", tagline: "See how Sri Lanka's sapphires are mined, cut and polished.", color: "violet", icon: "gem", image: "/images/gems-chart.jpg" },
+  { id: "gems", name: "Gems & Mining", tagline: "See how Sri Lanka's sapphires are mined, cut and polished.", color: "violet", icon: "gem", image: "/images/gems-colours.jpg" },
   { id: "spices", name: "Spice Gardens", tagline: "Spice gardens and cinnamon estates: smell, taste and learn.", color: "amber", icon: "sprout", image: "/images/spices.jpg" },
 ];
 
@@ -103,7 +103,7 @@ const places: Place[] = [
   ...trips.filter((t) => t.category === "hiking").map((t) => tripPlace(t.slug, "hikes")),
 
   // Gems
-  { id: "kandy-gems", name: "Gem museums & gem shops in Kandy", category: "gems", region: "hills", duration: "2–3 hours", blurb: "See sapphires, rubies, cat's eyes and moonstones at a gem museum in Kandy, watch stones being cut, and browse licensed gem shops.", image: "/images/gems-chart.jpg" },
+  { id: "kandy-gems", name: "Gem museums & gem shops in Kandy", category: "gems", region: "hills", duration: "2–3 hours", blurb: "See sapphires, rubies, cat's eyes and moonstones at a gem museum in Kandy, watch stones being cut, and browse licensed gem shops.", image: "/images/gems-colours.jpg" },
   { id: "gem-cutting", name: "Traditional gem mining & cutting", category: "gems", region: "south", duration: "Half day", blurb: "Watch miners wash gravel by hand, then see gems cut and polished on traditional lathes." },
 
   // Spices
