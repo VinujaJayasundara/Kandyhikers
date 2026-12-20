@@ -476,7 +476,8 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Bottled water"],
     excluded: ["Accommodation", "Transport"],
     bring: STD_BRING,
-    images: [IMG.pekoeRidge, IMG.pekoeTeaPath, IMG.pekoeGroup, IMG.pekoeTeaHills, IMG.pekoeBridge, IMG.pekoeForest, IMG.pekoeTrail, IMG.tea, IMG.hikerValley],
+    coverFocus: "50% 45%",
+    images: [IMG.pekoeWalker, IMG.pekoeRidge, IMG.pekoeSelfie, IMG.pekoeStudents, IMG.pekoeTeaPath, IMG.pekoeGroup, IMG.pekoeTeaHills, IMG.pekoeBridge, IMG.pekoeForest, IMG.pekoeTrail, IMG.tea, IMG.hikerValley],
     draft: true,
   },
   {
