@@ -103,13 +103,9 @@ export default async function Home() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-sm sm:tracking-[0.2em]">
               Personally guided by {site.leadGuide}
             </p>
-            <h1 className="display mt-3 max-w-5xl text-[2.1rem] leading-[0.95] [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+            <h1 className="display mt-3 max-w-4xl text-[1.8rem] leading-[1.02] [word-spacing:0.18em] [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
               Plan Your Tours in Sri Lanka with an Experienced Guide
             </h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-white sm:mt-5 sm:text-base">
-              From the UNESCO Cultural Triangle to misty cloud forests and rainforests, hidden villages to golden beaches,
-              we plan journeys around you.
-            </p>
 
             <div className="mt-5 flex flex-col gap-6 text-xs sm:mt-6 sm:flex-row sm:items-end sm:justify-between sm:border-t sm:border-white/25 sm:pt-5">
               <div className="flex flex-wrap items-center gap-2.5">
