@@ -41,8 +41,8 @@ export default function TermsPage() {
           content: (
             <>
               <p>
-                Prices are shown in Sri Lankan rupees (LKR) per person unless stated otherwise. Group discounts and
-                what&apos;s included are listed on each experience page and confirmed when you book.
+                Prices are shown in Sri Lankan rupees (LKR) per person unless stated otherwise. What&apos;s included is
+                listed on each experience page and confirmed when you book.
               </p>
               <p>
                 The balance is due {policy.balanceDue}. We accept {policy.paymentMethods}.

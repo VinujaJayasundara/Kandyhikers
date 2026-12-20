@@ -8,7 +8,7 @@ import type { Catalog, Category, Place } from "./explore";
 import { photoCredits } from "./photoCredits";
 
 const categories: Category[] = [
-  { id: "cultural", name: "UNESCO Cultural", tagline: "The Cultural Triangle and more: ancient cities, cave temples and sacred relics.", color: "red", icon: "landmark" },
+  { id: "cultural", name: "UNESCO Cultural Sites", tagline: "The Cultural Triangle and more: ancient cities, cave temples and sacred relics.", color: "red", icon: "landmark" },
   { id: "eco", name: "Nature & Rainforests", tagline: "Rainforests, cloud forests and wild mountain ranges, explored gently.", color: "teal", icon: "leaf" },
   { id: "safaris", name: "Wildlife Safaris", tagline: "Leopards, elephants and birdlife. Pick one park or several.", color: "ochre", icon: "binoculars" },
   { id: "beaches", name: "Beaches", tagline: "Surf bays, quiet coves and reefs on the south and east coasts.", color: "orange", icon: "palm" },
@@ -46,6 +46,7 @@ const fromStops = (tripSlug: string, category: string, region: (id: string) => P
     blurb: s.blurb,
     duration: tripSlug === "national-parks-safari" ? "Half or full day" : "1 day or more",
     image: s.image,
+    gallery: s.gallery,
     trip: tripSlug,
   }));
 

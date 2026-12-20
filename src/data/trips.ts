@@ -17,7 +17,6 @@ export interface Trip {
   duration: string;
   difficulty: Difficulty;
   groupSize: string;
-  groupDiscount?: string;
   highlights: string[];
   itinerary: { title: string; detail: string }[];
   included: string[];
@@ -42,6 +41,8 @@ export interface TripStop {
   meta?: string;
   /** Leave out until there is a real photo of this place; a placeholder tile is shown instead. */
   image?: string;
+  /** More photos, shown on the place's own page. */
+  gallery?: string[];
 }
 
 export interface TripStops {
@@ -70,7 +71,6 @@ export const trips: Trip[] = [
     duration: "Full day",
     difficulty: "Moderate",
     groupSize: "2–12 guests",
-    groupDiscount: "Group discount for 4 or more guests",
     highlights: ["Lion's Paw terrace", "Sigiriya frescoes", "Summit palace ruins", "Water gardens"],
     itinerary: [
       { title: "Early pick-up", detail: "Hotel pick-up in Kandy and drive to Sigiriya." },
@@ -95,7 +95,6 @@ export const trips: Trip[] = [
     duration: "Half day",
     difficulty: "Easy",
     groupSize: "2–10 guests",
-    groupDiscount: "Group discount for 3 or more participants",
     highlights: ["Ella Gap viewpoint", "Tea estate trail", "Summit Buddha statue", "Nine Arch Bridge"],
     itinerary: [
       { title: "Start in Ella", detail: "Early start from your hotel in Ella town." },
@@ -120,7 +119,6 @@ export const trips: Trip[] = [
     duration: "Half day to multi-day",
     difficulty: "Easy",
     groupSize: "Up to 6 per jeep",
-    groupDiscount: "Group and family packages available",
     highlights: ["Leopard tracking", "Elephant herds", "Birdwatching"],
     itinerary: [
       { title: "Pick-up", detail: "Early pick-up and drive to the park gate." },
@@ -253,7 +251,7 @@ export const trips: Trip[] = [
     included: ["Transfers", "Trip planning"],
     excluded: ["Accommodation", "Activities"],
     bring: ["Swimwear", "Reef-safe sunscreen"],
-    images: [IMG.beachPalms, IMG.beachWhite],
+    images: ["/images/beach-unawatuna-2.jpg", "/images/beach-mirissa.jpg", "/images/beach-arugam-bay.jpg", "/images/beach-tangalle.jpg", "/images/beach-pasikudah.jpg", "/images/beach-hikkaduwa.jpg", "/images/beach-bentota.jpg"],
     draft: true,
     stops: {
       title: "Beaches we can take you to",
@@ -268,18 +266,22 @@ export const trips: Trip[] = [
         },
         {
           id: "arugam-bay",
+          image: "/images/beach-arugam-bay.jpg",
           name: "Arugam Bay",
           blurb: "A world-famous surf point with a laid-back village, close to Kumana National Park and the Pada Yatra route.",
           meta: "East coast · May – Sep",
         },
         {
           id: "unawatuna",
+          image: "/images/beach-unawatuna-2.jpg",
+          gallery: ["/images/beach-unawatuna.jpg"],
           name: "Unawatuna",
           blurb: "A sheltered, curved bay a few minutes from Galle Fort, with calm water for swimming and snorkelling.",
           meta: "South coast · Nov – Apr",
         },
         {
           id: "mirissa",
+          image: "/images/beach-mirissa.jpg",
           name: "Mirissa",
           blurb: "Palm-backed beach and the island's best-known spot for blue whale and dolphin watching trips. Don't miss Coconut Tree Hill.",
           meta: "South coast · Nov – Apr",
@@ -292,24 +294,29 @@ export const trips: Trip[] = [
         },
         {
           id: "hikkaduwa",
+          image: "/images/beach-hikkaduwa.jpg",
           name: "Hikkaduwa",
           blurb: "A lively beach town with a shallow reef where sea turtles often feed close to shore.",
           meta: "South-west coast · Nov – Apr",
         },
         {
           id: "bentota",
+          image: "/images/beach-bentota.jpg",
           name: "Bentota",
           blurb: "Golden sand where the Bentota river meets the sea, with river safaris, water sports and relaxed resorts.",
           meta: "West coast · Nov – Apr",
         },
         {
           id: "pasikudah",
+          image: "/images/beach-pasikudah.jpg",
           name: "Pasikudah",
           blurb: "A huge, shallow lagoon-like bay where you can wade far out in calm, clear water. Great for families.",
           meta: "East coast · May – Sep",
         },
         {
           id: "tangalle",
+          image: "/images/beach-tangalle.jpg",
+          gallery: ["/images/beach-tangalle-2.jpg"],
           name: "Tangalle",
           blurb: "Quiet, wide beaches and coves on the deep south coast, near the Rekawa turtle nesting beach.",
           meta: "South coast · Nov – Apr",

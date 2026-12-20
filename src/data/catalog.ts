@@ -92,7 +92,7 @@ export const categories: Record<Category, { label: string; blurb: string; image:
     image: IMG.trail,
   },
   cultural: {
-    label: "UNESCO Cultural",
+    label: "UNESCO Cultural Sites",
     blurb: "Ancient rock fortresses, sacred temples and colonial forts with guides who grew up beside them.",
     image: IMG.sigiriya,
   },

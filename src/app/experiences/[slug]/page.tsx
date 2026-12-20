@@ -186,9 +186,6 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
               <p className="mt-1 text-sm text-muted">
                 Every trip is custom, so the price depends on your itinerary, group size and duration.
               </p>
-              {trip.groupDiscount && (
-                <p className="mt-4 rounded-xl bg-sand/50 px-4 py-3 text-sm">{trip.groupDiscount}</p>
-              )}
               <Link
                 href={`/contact?trip=${trip.slug}`}
                 className="mt-6 block rounded-full bg-moss py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-moss-dark"
