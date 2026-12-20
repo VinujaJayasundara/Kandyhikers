@@ -9,7 +9,6 @@ import { photoCredits } from "./photoCredits";
 
 const categories: Category[] = [
   { id: "cultural", name: "UNESCO Cultural Sites", tagline: "The Cultural Triangle and more: ancient cities, cave temples and sacred relics.", color: "red", icon: "landmark" },
-  { id: "shows", name: "Cultural Shows", tagline: "Kandyan dance, fire walking and the great Esala Perahera procession.", color: "orange", icon: "camera" },
   { id: "eco", name: "Nature & Rainforests", tagline: "Rainforests, cloud forests and wild mountain ranges, explored gently.", color: "teal", icon: "leaf" },
   { id: "safaris", name: "Wildlife Safaris", tagline: "Leopards, elephants and birdlife. Pick one park or several.", color: "ochre", icon: "binoculars" },
   { id: "beaches", name: "Beaches", tagline: "Surf bays, quiet coves and reefs on the south and east coasts.", color: "orange", icon: "palm" },
@@ -26,6 +25,7 @@ const categories: Category[] = [
   { id: "caves", name: "Caves", tagline: "Legendary caves and hidden pools, reached on foot.", color: "stone", icon: "flashlight" },
   { id: "handicrafts", name: "Arts & Crafts", tagline: "Masks, brass, lace and batik, made by families who've done it for generations.", color: "fuchsia", icon: "palette" },
   { id: "untouched", name: "Hidden Sri Lanka", tagline: "Rare cultural and jungle experiences most travellers never see.", color: "olive", icon: "compass" },
+  { id: "shows", name: "Cultural Shows", tagline: "Kandyan dance, fire walking and the great Esala Perahera procession.", color: "orange", icon: "camera" },
   { id: "gems", name: "Gems & Mining", tagline: "See how Sri Lanka's sapphires are mined, cut and polished.", color: "violet", icon: "gem" },
   { id: "spices", name: "Spice Gardens", tagline: "Spice gardens and cinnamon estates: smell, taste and learn.", color: "amber", icon: "sprout", image: "/images/spices.jpg" },
 ];
@@ -124,8 +124,10 @@ const places: Place[] = [
   { id: "dunhinda-falls", name: "Dunhinda Falls (Badulla)", category: "waterfalls", region: "hills", duration: "Half day", blurb: "A misty, veil-like waterfall reached by a short forest walk near Badulla." },
 
   // Caves
+  { id: "maha-oya-hot-springs", name: "Maha Oya hot water springs", category: "untouched", region: "east", duration: "1–2 hours", blurb: "Seven natural hot springs in small wells near Maha Oya, each a different temperature, used by locals for bathing." },
+  { id: "rajagala", name: "Rajagala ruins, Ampara", category: "untouched", region: "east", duration: "Half day", blurb: "An ancient forest monastery on a rocky hill near Ampara, with stone pillars, stupas, drip-ledge caves and old inscriptions.", gallery: ["/images/commons/rajagala-2.jpg"] },
   { id: "nuwaragala-cave", name: "Nuwaragala Cave", category: "caves", region: "east", duration: "Full day", blurb: "A huge rock and cave complex in the eastern jungle, with ancient inscriptions and wide views.", image: "/images/nuwaragala-cave.jpg" },
-  { id: "knuckles-caves", name: "Caves of the Knuckles Mountain Range", category: "caves", region: "hills", duration: "Full day", blurb: "Rock shelters and caves along the Knuckles trails, some once used by monks and villagers." },
+  { id: "knuckles-caves", name: "Caves of the Knuckles Mountain Range", category: "caves", region: "hills", duration: "Full day", blurb: "The cave behind Duwili Ella waterfall, the old Nitro Cave and other rock shelters along the Knuckles trails." },
   tripPlace("ravana-cave-ella", "caves", { id: "ravana-cave", region: "hills" }), // also called Nil Diya Pokuna
 
   // Safaris and beaches (from the trip pages)

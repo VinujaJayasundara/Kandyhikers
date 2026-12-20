@@ -391,5 +391,26 @@ export const photoCredits: Record<string, PhotoCredit> = {
     "licence": "CC BY 2.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Dunumadalawa_Forest_(25283234383).jpg"
+  },
+  "/images/commons/maha-oya-hot-springs.jpg": {
+    "title": "Maha oya Hot water springs",
+    "author": "L Manju",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Maha_oya_Hot_water_springs.jpg"
+  },
+  "/images/commons/rajagala.jpg": {
+    "title": "Rajagala Archaeological Site 1",
+    "author": "L Manju",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rajagala_Archaeological_Site_1.jpg"
+  },
+  "/images/commons/rajagala-2.jpg": {
+    "title": "Rajagala Archaeological Site 2",
+    "author": "L Manju",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rajagala_Archaeological_Site_2.jpg"
   }
 };

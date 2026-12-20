@@ -395,6 +395,31 @@ export const placeDetails: Record<string, PlaceDetails> = {
     fromKandy: "About 15–20 minutes by road",
     tips: ["Wear leech socks in the wet season", "Go with a guide for the longer trails"],
   },
+  "maha-oya-hot-springs": {
+    overview:
+      "Near the town of Maha Oya, on the road towards the east coast, seven natural hot springs rise into small stone-lined wells. Each well has a slightly different temperature, and local people come to bathe in the warm water, which is believed to ease aches and pains. It is a short, unusual stop on the way to Ampara or the Vedda village at Pollebedda.",
+    highlights: [
+      "Seven hot springs, each a different temperature",
+      "A local bathing place, not a tourist site",
+      "Easy to combine with Pollebedda or Nuwaragala",
+    ],
+    bestTime: "All year. Mornings and late afternoons are cooler.",
+    fromKandy: "About 3 hours by road, via Mahiyanganaya",
+    tips: ["Bring a towel and a change of clothes", "Dress modestly, as it is used by local families"],
+  },
+  "rajagala": {
+    overview:
+      "Rajagala, also called Rajagala Tenna, is the ruin of a large ancient Buddhist monastery on a rocky, forested hill near Ampara. Archaeologists have found stupas, stone pillars of image houses, drip-ledge caves where monks lived and Brahmi inscriptions, some more than 2,000 years old. A walk up the hill passes through the ruins to views over the eastern plains and lakes.",
+    highlights: [
+      "Ruins of an ancient forest monastery",
+      "Stone pillars, stupas and monks' caves",
+      "Old Brahmi rock inscriptions",
+      "Views over the eastern plains from the top",
+    ],
+    bestTime: "All year; the east is driest from May to September. Walk early, before the heat.",
+    fromKandy: "About 4 hours by road, via Mahiyanganaya and Maha Oya",
+    tips: ["Wear good shoes for the rocky path", "Bring plenty of water and a hat"],
+  },
   "kandyan-dance": {
     overview:
       "Kandyan dance is Sri Lanka's best-known traditional dance, once performed for the kings of Kandy. In an evening show in the city you see drummers, dancers in silver headdresses and beaded costumes, acrobatic leaps, masked dances and, to finish, fire walking and fire eating.",
@@ -516,8 +541,10 @@ export const placeDetails: Record<string, PlaceDetails> = {
   },
   "knuckles-caves": {
     overview:
-      "Along the trails of the Knuckles Mountain Range are rock shelters and caves that villagers, monks and travellers have used for centuries. On a guided day hike, we visit some of these caves along with forest, streams and ridge-top views.",
+      "Along the trails of the Knuckles Mountain Range are rock shelters and caves that villagers, monks and travellers have used for centuries. Two stand out: the cave hidden behind Duwili Ella waterfall, which you reach by walking behind the falling water, and Nitro Cave, a large bat cave where nitre (saltpetre) was once collected to make gunpowder. On a guided day hike, we visit these caves along with forest, streams and ridge-top views.",
     highlights: [
+      "Duwili Ella waterfall and the cave behind it",
+      "Nitro Cave, home to a big bat colony",
       "Rock shelters along the Knuckles trails",
       "Cloud forest, streams and waterfalls",
       "Village paths and local stories",
