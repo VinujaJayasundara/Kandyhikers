@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/experiences/type/[id]">): Promise<Metadata> {
   const { id } = await params;
   const c = (await getCatalog()).categories.find((x) => x.id === id);
-  return c ? { title: c.name, description: c.tagline } : {};
+  return c ? { title: c.name, description: c.tagline, alternates: { canonical: `/experiences/type/${c.id}` } } : {};
 }
 
 export default async function CategoryPage({ params }: PageProps<"/experiences/type/[id]">) {

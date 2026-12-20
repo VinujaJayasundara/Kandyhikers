@@ -5,6 +5,7 @@ import { site, whatsappLink } from "@/data/site";
 import { PolicyLayout } from "@/components/PolicyLayout";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cancellation-policy" },
   title: "Cancellation Policy",
   description: `What happens if you need to cancel or change a trip with ${site.name}, or if we have to cancel.`,
 };

@@ -12,6 +12,7 @@ import { DestinationMap, type Thing } from "./DestinationMap";
 import { StickyMap } from "./StickyMap";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/destinations" },
   title: "Destinations",
   description:
     "Where we guide in Sri Lanka: Kandy and the hill country, the Knuckles, Ella, the Cultural Triangle, the south and east coasts, and wild places most travellers never see.",

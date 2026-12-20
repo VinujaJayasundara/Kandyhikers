@@ -5,6 +5,7 @@ import { site } from "@/data/site";
 import { PolicyLayout } from "@/components/PolicyLayout";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Booking Terms",
   description: `Terms and conditions for booking a guided experience with ${site.name}.`,
 };

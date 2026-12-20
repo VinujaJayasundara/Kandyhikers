@@ -3,6 +3,7 @@ import Image from "next/image";
 import { photoCredits } from "@/data/photoCredits";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/photo-credits" },
   title: "Photo credits",
   description: "Credits and licences for photos used on this site from Wikimedia Commons.",
 };

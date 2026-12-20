@@ -12,6 +12,7 @@ import { PlaceCard, PlacePlaceholder } from "@/components/PlaceCard";
 import { AddToTrip } from "@/components/planner/AddToTrip";
 import { PhotoCreditLine } from "@/components/PhotoCreditLine";
 import { GroupSizeNote, largeGroupTrips } from "@/components/GroupSizeNote";
+import { JsonLd, placeLd } from "@/components/JsonLd";
 
 // Places added later in /admin/catalog render on first visit, so this route may block.
 export const instant = false;
@@ -26,7 +27,12 @@ export async function generateMetadata({ params }: PageProps<"/experiences/place
   const place = (await getCatalog()).places.find((p) => p.id === id);
   if (!place) return {};
   const card = toPlaceCard(place);
-  return { title: place.name, description: place.blurb, openGraph: card.image ? { images: [card.image] } : undefined };
+  return {
+    title: place.name,
+    description: place.blurb,
+    alternates: { canonical: `/experiences/place/${place.id}` },
+    openGraph: card.image ? { images: [card.image] } : undefined,
+  };
 }
 
 export default async function PlacePage({ params }: PageProps<"/experiences/place/[id]">) {
@@ -51,6 +57,7 @@ export default async function PlacePage({ params }: PageProps<"/experiences/plac
 
   return (
     <article className="mx-auto max-w-[1400px] px-3 pb-20 pt-24 sm:px-6">
+      <JsonLd data={placeLd({ id: place.id, name: place.name, description: details.overview || place.blurb, image: card.image })} />
       <Link href={`/experiences/type/${category.id}`} className="inline-flex items-center gap-1 py-2 text-sm text-muted hover:text-ink">
         <ChevronLeft className="h-4 w-4" /> {category.name}
       </Link>

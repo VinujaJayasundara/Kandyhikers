@@ -16,6 +16,7 @@ import { TripStops } from "@/components/TripStops";
 import { GroupSizeNote, largeGroupTrips } from "@/components/GroupSizeNote";
 import { Carousel } from "@/components/Carousel";
 import { getSeason } from "@/lib/seasons";
+import { JsonLd, tripLd } from "@/components/JsonLd";
 
 export function generateStaticParams() {
   return trips.map((t) => ({ slug: t.slug }));
@@ -25,7 +26,12 @@ export async function generateMetadata({ params }: PageProps<"/experiences/[slug
   const { slug } = await params;
   const trip = getTrip(slug);
   if (!trip) return {};
-  return { title: trip.title, description: trip.summary, openGraph: { images: [trip.images[0]] } };
+  return {
+    title: trip.title,
+    description: trip.summary,
+    alternates: { canonical: `/experiences/${trip.slug}` },
+    openGraph: { images: [trip.images[0]] },
+  };
 }
 
 export default async function TripPage({ params }: PageProps<"/experiences/[slug]">) {
@@ -56,6 +62,7 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
 
   return (
     <article className="mx-auto max-w-[1400px] px-3 pb-20 pt-24 sm:px-6">
+      <JsonLd data={tripLd(trip)} />
       <Link href="/experiences" className="inline-flex items-center gap-1 py-2 text-sm text-muted hover:text-ink">
         <ChevronLeft className="h-4 w-4" /> All experiences
       </Link>

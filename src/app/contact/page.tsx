@@ -10,6 +10,7 @@ import { getCategoriesLite } from "@/lib/explore";
 import { MapEmbed } from "./MapEmbed";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description: "Plan your Sri Lanka hike or tour with a certified local guide in Kandy.",
 };

@@ -8,6 +8,7 @@ import { ButtonLink, PageHero, Tag } from "@/components/ui";
 import { PackingChecklist } from "./PackingChecklist";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guide" },
   title: "Travel Guide & FAQ",
   description: "Practical advice for hiking and travelling in Sri Lanka: getting to Kandy, fitness levels, packing, temple etiquette, safety and booking.",
 };

@@ -7,6 +7,7 @@ import { formatDate, getPost, posts, readingMinutes, sortedPosts, type Block } f
 import { getTrip, toCard } from "@/data/trips";
 import { ButtonLink, Tag, TripCard } from "@/components/ui";
 import { PostCard } from "@/components/PostCard";
+import { JsonLd, articleLd } from "@/components/JsonLd";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/journal/${post.slug}` },
     openGraph: { type: "article", publishedTime: post.date, images: [post.image] },
   };
 }
@@ -66,6 +68,7 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
 
   return (
     <article className="pb-20 pt-24">
+      <JsonLd data={articleLd(post)} />
       <header className="mx-auto max-w-3xl px-4 sm:px-6">
         <Link href="/journal" className="inline-flex items-center gap-1 py-2 text-sm text-muted hover:text-ink">
           <ChevronLeft className="h-4 w-4" /> Journal

@@ -5,6 +5,7 @@ import { ButtonLink, PageHero } from "@/components/ui";
 import { PostCard } from "@/components/PostCard";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/journal" },
   title: "Journal",
   description: "Trail guides, travel tips and stories from Sri Lanka's hills, temples and wild places.",
 };

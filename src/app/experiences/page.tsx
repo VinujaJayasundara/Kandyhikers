@@ -11,6 +11,7 @@ import { ExperiencesBrowser } from "./ExperiencesBrowser";
 import { RecentReviews } from "@/components/testimonials/RecentReviews";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/experiences" },
   title: "Experiences",
   description:
     "Cultural, eco, community, adventure, safari, beach and hidden experiences across Sri Lanka. Mix any places into one custom trip.",

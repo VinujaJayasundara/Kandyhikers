@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ShieldCheck, Users, Leaf, Compass, MapPinned, HeartHandshake, SlidersHorizontal, MessageCircle } from "lucide-react";
@@ -13,6 +14,9 @@ import { guestPhotos } from "@/data/guests";
 import { FootstepTrail } from "@/components/FootstepTrail";
 import { SocialIcons } from "@/components/SocialIcons";
 import { ZoomImage } from "@/components/ZoomImage";
+
+// The home page keeps the default title from the layout; this marks it as the main address.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Five guest photos for the bouncing stack (guests-NN.jpg).
 const bounceGuests = [20, 4, 5, 12, 9].map((n) => guestPhotos.find((p) => p.src.endsWith(`-${String(n).padStart(2, "0")}.jpg`))!);

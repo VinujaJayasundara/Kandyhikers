@@ -9,6 +9,7 @@ import { GuestWall } from "@/components/GuestWall";
 import { guestPhotos } from "@/data/guests";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description: `Meet the certified local guides behind ${site.name}, based in Kandy, Sri Lanka.`,
 };

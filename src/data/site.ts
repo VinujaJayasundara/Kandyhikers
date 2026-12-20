@@ -1,7 +1,14 @@
 // Single source of truth for brand + contact details.
 // Contact details match the WordPress site (hiking.local).
+// The public address of the site, used for the sitemap, links shared on social media and
+// Google's structured data. On Vercel this follows the production domain automatically, so it
+// switches to kandyhikers.com as soon as that domain is connected in Vercel.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = productionHost ? `https://${productionHost}` : "https://kandyhikers.vercel.app";
+
 export const site = {
   name: "Kandy Hikers",
+  url: siteUrl,
   tagline: "Tailor-made tours in Sri Lanka with an experienced guide",
   description:
     "Plan your tours in Sri Lanka with an experienced local guide, Subhau Jayasundara: temples, misty mountains, hidden villages and golden beaches, planned around you.",

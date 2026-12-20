@@ -3,6 +3,7 @@ import { site } from "@/data/site";
 import { PolicyLayout } from "@/components/PolicyLayout";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
   description: `How ${site.name} collects and uses your personal information.`,
 };
