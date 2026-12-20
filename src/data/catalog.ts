@@ -12,6 +12,7 @@ export const IMG = {
   // Real Sri Lanka photos from the business (moved over from the WordPress site),
   // served from /public/images. sigiriya + pidurangala are free Pexels photos.
   pidurangala: own("pidurangala-view"),
+  heroSigiriya: own("hero-sigiriya-view"),
   sigiriya: own("sigiriya-rock"),
   sigiriyaFrescoes: own("sigiriya-frescoes"),
   sigiriyaLionPaw: own("sigiriya-lion-paw"),
@@ -48,7 +49,8 @@ export const IMG = {
   pekoeForest: own("pekoe-forest"),
   forest: own("forest-waterfall"),
   campfire: own("guests-with-guide"),
-  guestsTea: own("guests-tea-estate"),
+  guestsTea: own("guests-tea-estate-2"),
+  grasslandTrail: own("hikers-grassland-trail"),
   hikerValley: own("hikers-plains-road"),
   tent: own("rock-shelter-view"),
   mistyHiker: own("misty-peak"),

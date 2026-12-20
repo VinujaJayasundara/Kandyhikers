@@ -10,6 +10,7 @@
  * Mark elements in any (server) component with data attributes, so no wrappers are needed:
  *   data-reveal              slide up + fade
  *   data-reveal="pop"        slide up + fade + grow from 90%
+ *   data-reveal="zoom"       a bigger pop: grows from 60% with a slight bounce (feature photos)
  *   data-reveal-children     apply to every direct child (cards in a grid). Children that
  *                            come into view together are staggered by 0.1s.
  *                            Takes the same values: data-reveal-children="pop"
@@ -28,13 +29,16 @@ const STAGGER = 100; // ms between cards that enter together
 const MAX_STAGGER = 5;
 const EASE = "cubic-bezier(0.215, 0.61, 0.355, 1)"; // power3.out
 
-type Kind = "" | "pop";
+type Kind = "" | "pop" | "zoom";
+
+const ZOOM_DURATION = 1100; // ms
+const ZOOM_EASE = "cubic-bezier(0.34, 1.4, 0.64, 1)"; // overshoots a little, then settles
 
 const handled = new WeakSet<Element>();
 
 const fromFrame = (kind: Kind): Keyframe => ({
   opacity: 0,
-  transform: `translateY(${DISTANCE}px)${kind === "pop" ? " scale(0.9)" : ""}`,
+  transform: `translateY(${DISTANCE}px)${kind === "pop" ? " scale(0.9)" : kind === "zoom" ? " scale(0.6)" : ""}`,
 });
 
 function targets(): [HTMLElement, Kind][] {
@@ -71,9 +75,9 @@ export function ScrollReveal() {
           const n = perParent.get(el.parentElement) ?? 0;
           perParent.set(el.parentElement, n + 1);
           el.animate([fromFrame(kind), { opacity: 1, transform: "none" }], {
-            duration: DURATION,
+            duration: kind === "zoom" ? ZOOM_DURATION : DURATION,
             delay: Math.min(n, MAX_STAGGER) * STAGGER,
-            easing: EASE,
+            easing: kind === "zoom" ? ZOOM_EASE : EASE,
             fill: "backwards",
           });
           hold.cancel();

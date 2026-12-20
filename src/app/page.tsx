@@ -83,8 +83,8 @@ export default async function Home() {
       <section className="px-3 pt-3">
         <div className="relative mx-auto flex min-h-[640px] max-w-[1400px] flex-col justify-end overflow-hidden rounded-[var(--radius-panel)] bg-ink text-white md:h-[calc(100svh-1.5rem)] md:max-h-[860px]">
           <Image
-            src={IMG.pidurangala}
-            alt="Misty rock summit rising above the Sri Lankan forest"
+            src={IMG.heroSigiriya}
+            alt="Sigiriya rock rising above the forest, seen from Pidurangala"
             fill
             fetchPriority="high"
             loading="eager"
@@ -92,7 +92,7 @@ export default async function Home() {
             sizes="100vw"
             // The rock is in the middle of the photo, where the headline sits. Zoom in from the bottom
             // (bottom-left on wider screens) so it moves up into the open sky, above and right of the text.
-            className="origin-bottom scale-[1.6] object-cover md:origin-bottom-left md:scale-150"
+            className="origin-bottom scale-[1.4] object-cover md:origin-bottom-left md:scale-[1.35]"
           />
           {/* Phones: darker from the middle down so the text stays readable over the bright sky. */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/45 to-black/80 md:from-black/45 md:via-transparent md:to-black/60" />
@@ -269,7 +269,7 @@ export default async function Home() {
                 <p className="mt-4 sm:mt-6 max-w-md text-sm leading-relaxed opacity-90">{s.body}</p>
                 {s.n === "03" && (
                   <div className="relative mt-8 h-56 overflow-hidden rounded-2xl">
-                    <Image src={IMG.pekoeRidge} alt="Hiker on a ridge path on the Pekoe Trail, with cliffs and blue sky ahead" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+                    <Image src={IMG.grasslandTrail} alt="Two hikers walking a narrow path through hill-country grassland" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_42%]" />
                   </div>
                 )}
               </li>
@@ -322,20 +322,20 @@ export default async function Home() {
         </div>
 
         {/* Collage of guests with {site.leadGuide} */}
-        <figure data-reveal className="mx-auto mt-12 max-w-3xl">
+        <figure data-reveal="zoom" className="mx-auto mt-12 max-w-3xl">
           <div className="overflow-hidden rounded-[var(--radius-panel)] bg-white p-2 shadow-xl ring-1 ring-line sm:p-3">
             {/* Click to see the collage full screen. */}
             <ZoomImage
-              src="/images/guests/guests-collage.jpg"
+              src="/images/guests/guests-collage-2.jpg"
               alt={`Collage of Kandy Hikers guests from around the world with ${site.leadGuide}, at tea estates, waterfalls and lakes in Sri Lanka`}
-              width={1400}
-              height={1400}
+              width={1254}
+              height={1254}
             >
               <Image
-                src="/images/guests/guests-collage.jpg"
+                src="/images/guests/guests-collage-2.jpg"
                 alt={`Collage of Kandy Hikers guests from around the world with ${site.leadGuide}, at tea estates, waterfalls and lakes in Sri Lanka`}
-                width={1400}
-                height={1400}
+                width={1254}
+                height={1254}
                 sizes="(min-width: 768px) 768px, 100vw"
                 className="h-auto w-full rounded-[calc(var(--radius-panel)-0.5rem)]"
               />
