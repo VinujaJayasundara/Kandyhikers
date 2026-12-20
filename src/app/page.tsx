@@ -10,6 +10,7 @@ import { Accordion } from "@/components/Accordion";
 import { RecentReviews } from "@/components/testimonials/RecentReviews";
 import { BounceCards } from "@/components/BounceCards";
 import { guestPhotos } from "@/data/guests";
+import { FootstepTrail } from "@/components/FootstepTrail";
 
 // Five guest photos for the bouncing stack (guests-NN.jpg).
 const bounceGuests = [20, 4, 5, 12, 9].map((n) => guestPhotos.find((p) => p.src.endsWith(`-${String(n).padStart(2, "0")}.jpg`))!);
@@ -92,6 +93,8 @@ export default async function Home() {
           />
           {/* Phones: darker from the middle down so the text stays readable over the bright sky. */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/45 to-black/80 md:from-black/45 md:via-transparent md:to-black/60" />
+          {/* Yellow footprints follow the mouse over the photo (desktop only), like the trail in the logo. */}
+          <FootstepTrail className="text-sun" />
 
           <div className="relative px-5 pb-6 pt-28 sm:px-10 md:pt-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-sm sm:tracking-[0.2em]">
@@ -239,7 +242,7 @@ export default async function Home() {
       </div>
 
       {/* ───── How it works — stacked cards ───── */}
-      <section className="mx-auto max-w-[1400px] px-3 py-14 sm:px-6 sm:py-20">
+      <section className="mx-auto max-w-[1400px] px-3 pb-0 pt-14 sm:px-6 sm:pt-20">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Tag>How it works</Tag>
@@ -251,26 +254,28 @@ export default async function Home() {
               <ButtonLink href="/contact">Start planning</ButtonLink>
             </div>
           </div>
-          <ol className="relative">
+          {/* Cards stick as you scroll; each leaves its number and title showing above the next (--stack-step). */}
+          <ol className="relative [--stack-step:3.6rem] [--stack-top:5.5rem] sm:[--stack-step:4.6rem] sm:[--stack-top:7rem]">
             {steps.map((s, i) => (
               <li
                 key={s.n}
-                data-reveal="pop"
-                className={`sticky mb-4 rounded-[var(--radius-panel)] p-8 shadow-sm ${s.bg}`}
-                style={{ top: `${7 + i * 1.5}rem` }}
+                className={`sticky mb-4 rounded-[var(--radius-panel)] p-5 shadow-[0_-6px_24px_rgb(0_0_0/0.10)] sm:p-8 ${s.bg}`}
+                style={{ top: `calc(var(--stack-top) + ${i} * var(--stack-step))` }}
               >
-                <div className="flex items-start justify-between gap-6">
-                  <h3 className="display text-3xl sm:text-4xl">{s.title}</h3>
-                  <span className="display text-3xl opacity-60">{s.n}</span>
+                <div className="flex items-baseline gap-3 sm:justify-between sm:gap-6">
+                  <span className="display shrink-0 text-2xl opacity-60 sm:order-last sm:text-3xl">{s.n}</span>
+                  <h3 className="display text-2xl leading-tight sm:text-4xl">{s.title}</h3>
                 </div>
-                <p className="mt-6 max-w-md text-sm leading-relaxed opacity-90">{s.body}</p>
-                {i === steps.length - 1 && (
+                <p className="mt-4 sm:mt-6 max-w-md text-sm leading-relaxed opacity-90">{s.body}</p>
+                {s.n === "03" && (
                   <div className="relative mt-8 h-56 overflow-hidden rounded-2xl">
                     <Image src={IMG.trail} alt="Rocky trail through forest on the Devil's Staircase" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
                   </div>
                 )}
               </li>
             ))}
+            {/* Scroll room inside the list (sticky cards ignore padding): the finished stack stays pinned a while. */}
+            <li aria-hidden className="h-[55vh] lg:h-[40vh]" />
           </ol>
         </div>
       </section>

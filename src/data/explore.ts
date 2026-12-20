@@ -61,6 +61,8 @@ export interface Category {
   icon: IconKey;
   /** Optional sub-groups shown as headings on the category page (e.g. Water / Air for sports). */
   groups?: CategoryGroup[];
+  /** Photo for the topic card. Missing = the first place in the topic that has a photo. */
+  image?: string;
 }
 
 /** The detail page of a place without its own trip page (/experiences/place/<id>). */

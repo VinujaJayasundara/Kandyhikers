@@ -486,7 +486,7 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Bottled water"],
     excluded: ["Transport", "Meals", "Tips"],
     bring: STD_BRING,
-    images: [IMG.trail, IMG.devilsRoad, IMG.devilsValley, IMG.devilsWaterfall, IMG.devilsGuide, IMG.devilsVillage, IMG.peaksClouds],
+    images: [IMG.devilsValley, IMG.trail, IMG.devilsRoad, IMG.devilsWaterfall, IMG.devilsGuide, IMG.devilsVillage, IMG.peaksClouds],
     draft: true,
   },
   {

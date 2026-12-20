@@ -29,8 +29,8 @@ export default async function ExperiencesPage() {
     .filter((r) => cards.some((c) => c.region === r))
     .map((r) => ({ value: r, label: regions[r].label }));
   const catById = new Map(cats.map((c) => [c.id, c]));
-  // Topic photo: the first place in it that has one.
-  const topicImages = Object.fromEntries(cats.map((c) => [c.id, cards.find((p) => p.category === c.id && p.image)?.image]));
+  // Topic photo: its own, else the first place in it that has one.
+  const topicImages = Object.fromEntries(categories.map((c) => [c.id, c.image ?? cards.find((p) => p.category === c.id && p.image)?.image]));
 
   return (
     <>
