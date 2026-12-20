@@ -216,9 +216,9 @@ body {
 }
 
 /* Winter frost: in December the Snowfall component adds .winter to <html>, and cards marked
-   data-frost get icy corners, a soft inner glow and a little snow along their top edge.
-   Drawn on ::after (tiles already use ::before for the contour lines) and never blocks clicks.
-   Layers: a thin white band and two rows of small lumps along the top, then two frosty corners. */
+   data-frost get a patch of frost in their top-right corner only: an icy glaze that fades out,
+   with fine frost crystals (public/patterns/frost-corner.svg). The rest of the card is untouched.
+   Drawn on ::after (tiles already use ::before for the contour lines) and never blocks clicks. */
 .winter [data-frost] {
   position: relative;
   overflow: hidden;
@@ -230,14 +230,8 @@ body {
   z-index: 1;
   pointer-events: none;
   border-radius: inherit;
-  box-shadow: inset 0 0 22px rgb(225 238 250 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.7);
   background:
-    linear-gradient(#fff, #fff) top / 100% 4px no-repeat,
-    radial-gradient(circle at 50% 0, #fff 7px, transparent 7.5px) top left / 13px 9px repeat-x,
-    radial-gradient(circle at 50% 0, #fff 9px, transparent 9.5px) top 0 left 20px / 47px 11px repeat-x,
-    radial-gradient(ellipse at 0 0, rgb(235 244 252 / 0.55), transparent 45%),
-    radial-gradient(ellipse at 100% 100%, rgb(235 244 252 / 0.4), transparent 40%);
+    url("/patterns/frost-corner.svg") top right / 130px 130px no-repeat,
+    radial-gradient(circle at 100% 0, rgb(236 247 255 / 0.55), rgb(205 233 252 / 0.3) 60px, rgb(190 225 250 / 0.1) 100px, transparent 135px);
 }
-@media (forced-colors: active) {
-  .winter [data-frost]::after { display: none; }
-}
+
