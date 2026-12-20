@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 /** One large image + thumbnails; click opens a full-screen viewer. Same pattern for every trip. */
-export function Gallery({ images, title }: { images: string[]; title: string }) {
+export function Gallery({ images, title, coverFocus }: { images: string[]; title: string; coverFocus?: string }) {
   const [index, setIndex] = useState<number | null>(null);
   const go = (d: number) => setIndex((i) => (i === null ? i : (i + d + images.length) % images.length));
 
@@ -43,6 +43,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
               loading={i === 0 ? "eager" : "lazy"}
               sizes={i === 0 ? "(min-width:640px) 66vw, 100vw" : "33vw"}
               className="object-cover transition-transform duration-700 hover:scale-105"
+              style={i === 0 && coverFocus ? { objectPosition: coverFocus } : undefined}
             />
             {/* Phones only show the first photo, so say how many there are. */}
             {i === 0 && images.length > 1 && (

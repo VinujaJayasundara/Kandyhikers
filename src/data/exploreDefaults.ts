@@ -25,8 +25,8 @@ const categories: Category[] = [
   { id: "caves", name: "Caves", tagline: "Legendary caves and hidden pools, reached on foot.", color: "stone", icon: "flashlight" },
   { id: "handicrafts", name: "Arts & Crafts", tagline: "Masks, brass, lace and batik, made by families who've done it for generations.", color: "fuchsia", icon: "palette" },
   { id: "untouched", name: "Hidden Sri Lanka", tagline: "Rare cultural and jungle experiences most travellers never see.", color: "olive", icon: "compass" },
-  { id: "shows", name: "Cultural Shows", tagline: "Kandyan dance, fire walking and the great Esala Perahera procession.", color: "orange", icon: "camera" },
-  { id: "gems", name: "Gems & Mining", tagline: "See how Sri Lanka's sapphires are mined, cut and polished.", color: "violet", icon: "gem" },
+  { id: "shows", name: "Cultural Shows", tagline: "The Kandyan cultural show, fire walking and the great Esala Perahera procession.", color: "orange", icon: "camera" },
+  { id: "gems", name: "Gems & Mining", tagline: "See how Sri Lanka's sapphires are mined, cut and polished.", color: "violet", icon: "gem", image: "/images/gems-cover.jpg" },
   { id: "spices", name: "Spice Gardens", tagline: "Spice gardens and cinnamon estates: smell, taste and learn.", color: "amber", icon: "sprout", image: "/images/spices.jpg" },
 ];
 
@@ -74,7 +74,7 @@ const places: Place[] = [
 
   // Eco
   { id: "peradeniya", name: "Royal Botanic Gardens, Peradeniya", category: "eco", region: "hills", duration: "Half day", blurb: "Sri Lanka's oldest and largest botanic garden, just outside Kandy: orchids, giant bamboo, palm avenues and huge old trees.", gallery: ["/images/commons/peradeniya-2.jpg"] },
-  { id: "kandyan-dance", name: "Kandyan dance show", category: "shows", region: "hills", duration: "1 hour, evenings", blurb: "Drummers, acrobatic dancers in silver headdresses and a fire-walking finale, in an evening show in Kandy." },
+  { id: "kandyan-dance", name: "Kandyan cultural show", category: "shows", region: "hills", duration: "1 hour, evenings", blurb: "Drummers, acrobatic dancers in silver headdresses and a fire-walking finale, in an evening show in Kandy." },
   { id: "esala-perahera", name: "Kandy Esala Perahera", category: "shows", region: "hills", duration: "Evenings, July or August", blurb: "Ten nights of procession through Kandy with decorated elephants, dancers, drummers and fire performers.", image: "/images/commons/kandy-perahera.jpg" },
   { id: "udawattakele", name: "Udawatta Kele Forest Reserve", category: "eco", region: "hills", duration: "2–3 hours", blurb: "The old royal forest right above the Temple of the Tooth: shady trails, giant lianas, monkeys and lots of birds.", gallery: ["/images/commons/udawattakele-2.jpg"] },
   { id: "dunumadalawa", name: "Dunumadalawa Forest Reserve", category: "eco", region: "hills", duration: "Half day", blurb: "A quiet forest reserve on the hills above Kandy, around the old Wakarawatta reservoir, with walking trails and a nature centre.", gallery: ["/images/commons/dunumadalawa-2.jpg"] },

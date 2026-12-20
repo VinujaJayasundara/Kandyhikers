@@ -84,7 +84,7 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
       </header>
 
       <div className="mt-8">
-        <Gallery images={trip.images} title={trip.title} />
+        <Gallery images={trip.images} title={trip.title} coverFocus={trip.coverFocus} />
       </div>
 
       <ul className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line md:grid-cols-4">

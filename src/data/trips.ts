@@ -23,6 +23,8 @@ export interface Trip {
   excluded: string[];
   bring: string[];
   images: string[];
+  /** Which part of the first photo to keep in view when it is cropped (CSS object-position), e.g. "50% 15%" to keep the top. */
+  coverFocus?: string;
   featured?: boolean;
   draft?: boolean;
   /** Places on the route (sights, beaches), or choices the guest picks (national parks). */
@@ -67,20 +69,23 @@ export const trips: Trip[] = [
     destination: "Sigiriya",
     summary: "Climb the 5th-century Lion Rock past frescoes and the mirror wall to a summit palace.",
     overview:
-      "A guided day at Sri Lanka's most famous UNESCO site. We start early to beat the heat and the crowds, climb through the water gardens and the Lion's Paw terrace, and finish on the summit with views across the central plains.",
+      "A guided day at Sri Lanka's most famous UNESCO site, the 5th-century rock fortress of King Kashyapa. We start early to beat the heat and the crowds and walk you through every part of it: the water gardens at the foot of the rock, the boulder gardens and terrace gardens, the painted frescoes, the mirror wall with its ancient poems and the giant Lion's Paw, before the final climb to the summit palace ruins and views across the central plains.",
     duration: "Full day",
     difficulty: "Moderate",
     groupSize: "1–3 people",
-    highlights: ["Lion's Paw terrace", "Sigiriya frescoes", "Summit palace ruins", "Water gardens"],
+    highlights: ["Water, boulder and terrace gardens", "Frescoes and the mirror wall", "Lion's Paw terrace", "Summit palace ruins"],
     itinerary: [
       { title: "Early pick-up", detail: "Hotel pick-up in Kandy and drive to Sigiriya." },
-      { title: "Gardens & frescoes", detail: "Walk the royal water gardens and see the frescoes." },
-      { title: "Summit", detail: "Climb past the Lion's Paw to the summit palace." },
+      { title: "Gardens", detail: "Walk the water gardens, the boulder gardens and the terrace gardens at the foot of the rock." },
+      { title: "Frescoes & mirror wall", detail: "Climb the spiral staircase to the frescoes, then follow the mirror wall." },
+      { title: "Lion's Paw & summit", detail: "Pass between the giant Lion's Paw and climb to the summit palace ruins." },
       { title: "Lunch & return", detail: "Village lunch, then back to Kandy." },
     ],
     included: ["Certified guide", "Transport", "Bottled water"],
     excluded: ["Site entrance ticket", "Lunch", "Tips"],
     bring: STD_BRING,
+    // Keep the rock (top of the photo) in view in the wide cover frame.
+    coverFocus: "50% 15%",
     images: ["/images/sigiriya-guest-gardens.jpg", IMG.sigiriya, IMG.sigiriyaFrescoes, IMG.sigiriyaLionPaw, IMG.sigiriyaWaterGardens, IMG.pidurangala],
     featured: true,
     stops: {
@@ -262,17 +267,17 @@ export const trips: Trip[] = [
     title: "Sacred Kandy Tour",
     category: "cultural",
     destination: "Kandy",
-    summary: "Temple of the Tooth (Sri Dalada Maligawa), the royal lake and a Kandyan dance show.",
+    summary: "Temple of the Tooth (Sri Dalada Maligawa), the royal lake and a Kandyan cultural show.",
     overview:
       "A half-day walk through Sri Lanka's hill capital: the Temple of the Sacred Tooth Relic, the Kandy Lake promenade, the royal botanical gardens at Peradeniya and an evening cultural show.",
     duration: "Half day",
     difficulty: "Easy",
     groupSize: "1–12 people",
-    highlights: ["Sri Dalada Maligawa", "Kandy Lake", "Peradeniya Gardens", "Kandyan dance"],
+    highlights: ["Sri Dalada Maligawa", "Kandy Lake", "Peradeniya Gardens", "Kandyan cultural show"],
     itinerary: [
       { title: "Temple of the Tooth", detail: "Guided visit at puja time." },
       { title: "Lake walk", detail: "Stroll around Kandy Lake." },
-      { title: "Cultural show", detail: "Evening Kandyan dance performance." },
+      { title: "Cultural show", detail: "Evening Kandyan cultural show: dance, drumming and fire walking." },
     ],
     included: ["Certified guide", "Transport within Kandy"],
     excluded: ["Entrance tickets", "Tips"],

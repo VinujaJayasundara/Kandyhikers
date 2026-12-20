@@ -12,6 +12,7 @@ import { BounceCards } from "@/components/BounceCards";
 import { guestPhotos } from "@/data/guests";
 import { FootstepTrail } from "@/components/FootstepTrail";
 import { SocialIcons } from "@/components/SocialIcons";
+import { ZoomImage } from "@/components/ZoomImage";
 
 // Five guest photos for the bouncing stack (guests-NN.jpg).
 const bounceGuests = [20, 4, 5, 12, 9].map((n) => guestPhotos.find((p) => p.src.endsWith(`-${String(n).padStart(2, "0")}.jpg`))!);
@@ -89,10 +90,12 @@ export default async function Home() {
             loading="eager"
             quality={60}
             sizes="100vw"
-            className="object-cover"
+            // The rock is in the middle of the photo, where the headline sits. Zoom in from the bottom
+            // (bottom-left on wider screens) so it moves up into the open sky, above and right of the text.
+            className="origin-bottom scale-[1.6] object-cover md:origin-bottom-left md:scale-150"
           />
           {/* Phones: darker from the middle down so the text stays readable over the bright sky. */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/45 to-black/80 md:from-black/45 md:via-transparent md:to-black/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/45 to-black/80 md:from-black/45 md:via-transparent md:to-black/60" />
           {/* Yellow footprints follow the mouse over the photo (desktop only), like the trail in the logo. */}
           <FootstepTrail className="text-sun" />
 
@@ -325,14 +328,22 @@ export default async function Home() {
         {/* Collage of guests with {site.leadGuide} */}
         <figure data-reveal className="mx-auto mt-12 max-w-3xl">
           <div className="overflow-hidden rounded-[var(--radius-panel)] bg-white p-2 shadow-xl ring-1 ring-line sm:p-3">
-            <Image
+            {/* Click to see the collage full screen. */}
+            <ZoomImage
               src="/images/guests/guests-collage.jpg"
               alt={`Collage of Kandy Hikers guests from around the world with ${site.leadGuide}, at tea estates, waterfalls and lakes in Sri Lanka`}
               width={1400}
               height={1400}
-              sizes="(min-width: 768px) 768px, 100vw"
-              className="h-auto w-full rounded-[calc(var(--radius-panel)-0.5rem)]"
-            />
+            >
+              <Image
+                src="/images/guests/guests-collage.jpg"
+                alt={`Collage of Kandy Hikers guests from around the world with ${site.leadGuide}, at tea estates, waterfalls and lakes in Sri Lanka`}
+                width={1400}
+                height={1400}
+                sizes="(min-width: 768px) 768px, 100vw"
+                className="h-auto w-full rounded-[calc(var(--radius-panel)-0.5rem)]"
+              />
+            </ZoomImage>
           </div>
           <figcaption className="mt-3 text-center text-sm text-muted">
             {site.leadGuide} with guests from around the world, at tea estates, waterfalls and lakes across Sri Lanka.

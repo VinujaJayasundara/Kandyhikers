@@ -422,7 +422,7 @@ export const placeDetails: Record<string, PlaceDetails> = {
   },
   "kandyan-dance": {
     overview:
-      "Kandyan dance is Sri Lanka's best-known traditional dance, once performed for the kings of Kandy. In an evening show in the city you see drummers, dancers in silver headdresses and beaded costumes, acrobatic leaps, masked dances and, to finish, fire walking and fire eating.",
+      "The Kandyan cultural show brings together Sri Lanka's best-known traditional dance, once performed for the kings of Kandy, with drumming and folk performances. In an evening show in the city you see drummers, dancers in silver headdresses and beaded costumes, acrobatic leaps, masked dances and, to finish, fire walking and fire eating.",
     highlights: [
       "Traditional Kandyan drumming",
       "Dancers in the silver ves costume",
