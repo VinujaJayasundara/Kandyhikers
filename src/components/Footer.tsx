@@ -93,9 +93,9 @@ export function Footer({ categories }: { categories: CategoryLite[] }) {
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {site.name}. All rights reserved.</p>
           <div className="-my-2 flex gap-5">
-            <a href={site.socials.facebook} className="inline-block py-2 hover:text-white">Facebook</a>
-            <a href={site.socials.instagram} className="inline-block py-2 hover:text-white">Instagram</a>
-            <a href={site.socials.x} className="inline-block py-2 hover:text-white">X</a>
+            <a href={site.socials.facebook} target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-white">Facebook</a>
+            <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-white">Instagram</a>
+            <a href={site.socials.youtube} target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-white">YouTube</a>
           </div>
         </div>
       </div>

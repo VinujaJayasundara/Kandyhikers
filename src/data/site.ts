@@ -23,9 +23,9 @@ export const site = {
     { area: "Outside Kandy", size: "1–3 people" },
   ],
   socials: {
-    facebook: "https://facebook.com/",
-    instagram: "https://instagram.com/",
-    x: "https://x.com/",
+    facebook: "https://www.facebook.com/kandy.hikers.2025",
+    instagram: "https://www.instagram.com/hikerskandy",
+    youtube: "https://www.youtube.com/@ivorjayasundara7256",
   },
 };
 
