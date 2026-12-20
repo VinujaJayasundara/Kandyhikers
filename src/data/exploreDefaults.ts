@@ -20,6 +20,7 @@ const categories: Category[] = [
     color: "blue",
     icon: "waves",
   },
+  { id: "cycling", name: "Cycling", tagline: "Bike rides through tea estates, past lakes and along quiet village lanes.", color: "indigo", icon: "bike", image: "/images/cycling-lake.jpg" },
   { id: "hikes", name: "Hiking", tagline: "Ridges, summits and tea-country trails, led by local guides.", color: "leaf", icon: "mountain" },
   { id: "waterfalls", name: "Waterfalls", tagline: "The island's tallest and most beautiful falls, from Ella to Horton Plains.", color: "sky", icon: "droplets" },
   { id: "caves", name: "Caves", tagline: "Legendary caves and hidden pools, reached on foot.", color: "stone", icon: "flashlight" },
@@ -94,6 +95,9 @@ const places: Place[] = [
   { id: "boat-safaris", name: "Boat safaris", category: "sports", region: "south", duration: "Half day", blurb: "Mangrove and river safaris (Madu Ganga, Bentota) for crocodiles, monitor lizards and birds." },
   tripPlace("sri-lanka-diving-experience", "sports", { name: "Scuba diving", region: "south" }),
   { id: "snorkeling", name: "Snorkeling", category: "sports", region: "east", duration: "Half day", blurb: "Clear, shallow reefs at Pigeon Island (east) and Hikkaduwa (south), depending on the season." },
+
+  // Cycling
+  { id: "tea-plantation-bike-ride", name: "Bike ride around the tea plantations", category: "cycling", region: "hills", duration: "Half day", blurb: "A guided mountain-bike ride on estate roads through the tea plantations near Kandy, with lake and valley views along the way.", image: "/images/cycling-tea-estate.jpg", gallery: ["/images/cycling-lake.jpg", "/images/cycling-viewpoint.jpg", "/images/cycling-rider-lake.jpg", "/images/cycling-group.jpg"] },
 
   // Hikes: every hike already on the site
   ...trips.filter((t) => t.category === "hiking").map((t) => tripPlace(t.slug, "hikes")),

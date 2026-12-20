@@ -1,4 +1,5 @@
 import {
+  Bike,
   Binoculars,
   Camera,
   Compass,
@@ -36,6 +37,7 @@ const icons: Record<IconKey, LucideIcon> = {
   wind: Wind,
   camera: Camera,
   tent: Tent,
+  bike: Bike,
 };
 
 export function CategoryIcon({ icon, className = "h-4 w-4" }: { icon: IconKey; className?: string }) {

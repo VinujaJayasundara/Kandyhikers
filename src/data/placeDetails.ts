@@ -157,6 +157,25 @@ export const placeDetails: Record<string, PlaceDetails> = {
     tips: ["Easy to combine with Sigiriya or Dambulla", "Tell us about any dietary needs; meals are vegetarian-friendly"],
   },
 
+  /* ───────── Cycling ───────── */
+  "tea-plantation-bike-ride": {
+    overview:
+      "A guided mountain-bike ride through the tea estates in the hills around Kandy. The route follows estate roads and red-earth tracks between the tea bushes, past a quiet lake ringed with pine and forest, and up to viewpoints over the valleys. You ride at your own pace, with plenty of stops for photos, water and a chat with the people working on the estates.",
+    highlights: [
+      "Estate roads and dirt tracks through the tea",
+      "A quiet lake among pine trees",
+      "Viewpoints over the hills and valleys",
+      "Stops at villages along the way",
+    ],
+    bestTime: "All year. Early mornings are cooler and clearer.",
+    fromKandy: "Starts in the hills close to Kandy",
+    tips: [
+      "Some cycling experience helps; there are climbs and loose surfaces",
+      "Bikes and helmets can be arranged; tell us your height when you book",
+      "Bring sunscreen, sunglasses and a water bottle",
+    ],
+  },
+
   /* ───────── Water adventures ───────── */
   "white-water-rafting": {
     overview:

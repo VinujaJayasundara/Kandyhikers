@@ -452,7 +452,8 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Lunch", "Forest permit"],
     excluded: ["Tips"],
     bring: [...STD_BRING, "Leech socks"],
-    images: [IMG.knucklesGuide, IMG.forest, IMG.waterfall],
+    coverFocus: "50% 85%",
+    images: [IMG.knucklesRidge, IMG.knucklesGuide, IMG.forest, IMG.waterfall],
     featured: true,
     draft: true,
   },
@@ -477,7 +478,7 @@ export const trips: Trip[] = [
     excluded: ["Accommodation", "Transport"],
     bring: STD_BRING,
     coverFocus: "50% 45%",
-    images: [IMG.pekoeWalker, IMG.pekoeRidge, IMG.pekoeSelfie, IMG.pekoeStudents, IMG.pekoeTeaPath, IMG.pekoeGroup, IMG.pekoeTeaHills, IMG.pekoeBridge, IMG.pekoeForest, IMG.pekoeTrail, IMG.tea, IMG.hikerValley],
+    images: [IMG.pekoeWalker, IMG.pekoeRidge, IMG.pekoeSelfie, IMG.pekoeTeaPath, IMG.pekoeGroup, IMG.pekoeTeaHills, IMG.pekoeBridge, IMG.pekoeForest, IMG.pekoeTrail, IMG.tea, IMG.hikerValley],
     draft: true,
   },
   {

@@ -45,6 +45,7 @@ export const iconKeys = [
   "wind",
   "camera",
   "tent",
+  "bike",
 ] as const;
 export type IconKey = (typeof iconKeys)[number];
 
