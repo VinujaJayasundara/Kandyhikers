@@ -207,7 +207,7 @@ export const trips: Trip[] = [
     included: ["Full dive equipment", "Instructor", "Boat transfer"],
     excluded: ["Transport to the coast", "Underwater photos"],
     bring: ["Swimwear", "Towel", "Reef-safe sunscreen"],
-    images: [IMG.diver, IMG.coral, IMG.boats],
+    images: ["/images/diving-wreck-propeller.jpg", "/images/diving-wreck-deck.jpg", "/images/diving-wreck-guest.jpg", "/images/diving-coral.jpg", IMG.diver, IMG.coral, "/images/diving-wreck-car.jpg", IMG.boats],
   },
   {
     slug: "sacred-kandy-tour",
@@ -365,7 +365,7 @@ export const trips: Trip[] = [
       "The classic Kandy hike. The trail crosses grassland ridges and pine forest above the city, with views back over Kandy on clear mornings.",
     duration: "4–6 hrs",
     difficulty: "Moderate",
-    groupSize: "2–12 guests",
+    groupSize: "1–12 people",
     highlights: ["Ridge-top views over Kandy", "Pine forest", "Tea estates"],
     itinerary: [
       { title: "Trailhead", detail: "Start near the Hanthana tea estate." },
@@ -459,7 +459,7 @@ export const trips: Trip[] = [
       "Alagalla rises above the Kadugannawa pass between Kandy and Colombo. The trail goes through forest and up exposed rock to views over the railway and the valleys below.",
     duration: "3.5–4.5 hrs",
     difficulty: "Moderate to Challenging",
-    groupSize: "2–10 guests",
+    groupSize: "1–12 people",
     highlights: ["Rock scrambles", "Railway views", "Forest trail"],
     itinerary: [
       { title: "Trailhead", detail: "Start from the village below Alagalla." },

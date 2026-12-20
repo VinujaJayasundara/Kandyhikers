@@ -342,5 +342,54 @@ export const photoCredits: Record<string, PhotoCredit> = {
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Little_adams_park_sri_lanka.jpg"
+  },
+  "/images/commons/kandyan-dance.jpg": {
+    "title": "Kandyan Dance Kandy Sri Lanka 2",
+    "author": "Philip Nalangan",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kandyan_Dance_Kandy_Sri_Lanka_2.jpg"
+  },
+  "/images/commons/peradeniya.jpg": {
+    "title": "Royal Botanic Gardens, Peradeniya",
+    "author": "Dudva",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Botanic_Gardens,_Peradeniya.jpg"
+  },
+  "/images/commons/peradeniya-2.jpg": {
+    "title": "Amherstia nobilis in Peradeniya Royal Botanic Gardens",
+    "author": "Dudva",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Amherstia_nobilis_in_Peradeniya_Royal_Botanic_Gardens.jpg"
+  },
+  "/images/commons/udawattakele.jpg": {
+    "title": "Udawattakele kandy (2)",
+    "author": "Hasindu2008",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Udawattakele_kandy_(2).JPG"
+  },
+  "/images/commons/udawattakele-2.jpg": {
+    "title": "Giant lianas Udawattakele Forest Reserve Kandy",
+    "author": "Buddhika Tharanga",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Giant_lianas_Udawattakele_Forest_Reserve_Kandy.jpg"
+  },
+  "/images/commons/dunumadalawa.jpg": {
+    "title": "Dunumadalawa Forest (25283494843)",
+    "author": "Charith Gunarathna from Kandy, Sri Lanka",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dunumadalawa_Forest_(25283494843).jpg"
+  },
+  "/images/commons/dunumadalawa-2.jpg": {
+    "title": "Dunumadalawa Forest (25283234383)",
+    "author": "Charith Gunarathna from Kandy, Sri Lanka",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dunumadalawa_Forest_(25283234383).jpg"
   }
 };

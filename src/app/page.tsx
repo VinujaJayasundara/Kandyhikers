@@ -270,7 +270,7 @@ export default async function Home() {
                 <p className="mt-4 sm:mt-6 max-w-md text-sm leading-relaxed opacity-90">{s.body}</p>
                 {s.n === "03" && (
                   <div className="relative mt-8 h-56 overflow-hidden rounded-2xl">
-                    <Image src={IMG.trail} alt="Rocky trail through forest on the Devil's Staircase" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+                    <Image src={IMG.pekoeRidge} alt="Hiker on a ridge path on the Pekoe Trail, with cliffs and blue sky ahead" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
                   </div>
                 )}
               </li>

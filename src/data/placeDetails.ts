@@ -356,6 +356,71 @@ export const placeDetails: Record<string, PlaceDetails> = {
     fromKandy: "About 1.5–2 hours by road, on the way to Nuwara Eliya",
     tips: ["The rocks near the water are slippery, so stay behind the barriers", "Wear shoes with good grip for the steps"],
   },
+  "peradeniya": {
+    overview:
+      "The Royal Botanic Gardens at Peradeniya, about 6 km from Kandy, are the oldest and largest botanic gardens in Sri Lanka. Around 60 hectares beside the Mahaweli river hold more than 4,000 kinds of plants: an orchid house, a spice garden, giant bamboo, avenues of royal palms and enormous old trees, with fruit bats hanging in the branches.",
+    highlights: [
+      "The orchid house and spice garden",
+      "Royal palm and cabbage palm avenues",
+      "The giant Javan fig tree on the great lawn",
+      "Giant bamboo by the Mahaweli river",
+    ],
+    bestTime: "All year. Mornings are cooler and quieter.",
+    fromKandy: "About 20 minutes by road",
+    tips: ["Allow two to three hours to walk around", "Bring a hat and water; the gardens are big"],
+  },
+  "udawattakele": {
+    overview:
+      "Udawatta Kele, the 'garden above the royal palace', was once the private forest of the kings of Kandy. Today it is a protected reserve of about 100 hectares right behind the Temple of the Tooth, with shady walking trails, huge lianas, a small pond and Buddhist hermitages, and plenty of monkeys and birds.",
+    highlights: [
+      "Forest trails a few minutes from the city centre",
+      "Giant lianas and old forest trees",
+      "Toque macaques, purple-faced langurs and many birds",
+      "Quiet forest hermitages",
+    ],
+    bestTime: "All year. Early morning is best for birds and cooler walking.",
+    fromKandy: "In Kandy, about 10 minutes from the Temple of the Tooth",
+    tips: ["Keep food out of sight, as the monkeys are bold", "Wear closed shoes; the paths can be muddy after rain"],
+  },
+  "dunumadalawa": {
+    overview:
+      "Dunumadalawa is a forest reserve on the hills just above Kandy, protecting the catchment of the old Wakarawatta reservoir that once supplied the city with water. Walking trails lead through tall, vine-covered forest to viewpoints, with a nature centre at the entrance. It is far quieter than the reserves in town.",
+    highlights: [
+      "Quiet forest trails close to Kandy",
+      "Vine-covered trees and the Wakarawatta reservoir",
+      "Birds, butterflies and small wildlife",
+      "Views over Kandy from the higher paths",
+    ],
+    bestTime: "All year. Mornings are cooler and best for birds.",
+    fromKandy: "About 15–20 minutes by road",
+    tips: ["Wear leech socks in the wet season", "Go with a guide for the longer trails"],
+  },
+  "kandyan-dance": {
+    overview:
+      "Kandyan dance is Sri Lanka's best-known traditional dance, once performed for the kings of Kandy. In an evening show in the city you see drummers, dancers in silver headdresses and beaded costumes, acrobatic leaps, masked dances and, to finish, fire walking and fire eating.",
+    highlights: [
+      "Traditional Kandyan drumming",
+      "Dancers in the silver ves costume",
+      "Masked and folk dances",
+      "Fire-walking finale",
+    ],
+    bestTime: "All year. Shows are usually in the early evening.",
+    fromKandy: "In Kandy, a few minutes from the Temple of the Tooth",
+    tips: ["Arrive a little early for a good seat", "Easy to combine with the evening puja at the Temple of the Tooth"],
+  },
+  "esala-perahera": {
+    overview:
+      "The Esala Perahera is one of the oldest and grandest festivals in Asia, held in Kandy every year in July or August to honour the Sacred Tooth Relic. For ten nights, processions of decorated elephants, Kandyan dancers, drummers, whip crackers and fire performers move through the streets around the Temple of the Tooth, growing larger each night.",
+    highlights: [
+      "Decorated elephants, led by the tusker carrying the relic casket",
+      "Hundreds of Kandyan dancers and drummers",
+      "Fire dancers and whip crackers",
+      "The final, biggest procession on the full-moon night",
+    ],
+    bestTime: "July or August, following the lunar calendar. Ask us for this year's dates.",
+    fromKandy: "In the centre of Kandy",
+    tips: ["Book seats and hotels well ahead, as Kandy fills up", "Expect big crowds and long evenings"],
+  },
   "sera-ella": {
     overview:
       "Sera Ella is a wide, curtain-shaped waterfall in the Matale district, on the edge of the Knuckles mountain range. The river spills over a broad rock ledge into a large pool ringed by forest, which makes it one of the prettiest waterfalls in the area. A short walk from the road leads down to the pool.",

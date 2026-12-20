@@ -9,6 +9,7 @@ import { photoCredits } from "./photoCredits";
 
 const categories: Category[] = [
   { id: "cultural", name: "UNESCO Cultural Sites", tagline: "The Cultural Triangle and more: ancient cities, cave temples and sacred relics.", color: "red", icon: "landmark" },
+  { id: "shows", name: "Cultural Shows", tagline: "Kandyan dance, fire walking and the great Esala Perahera procession.", color: "orange", icon: "camera" },
   { id: "eco", name: "Nature & Rainforests", tagline: "Rainforests, cloud forests and wild mountain ranges, explored gently.", color: "teal", icon: "leaf" },
   { id: "safaris", name: "Wildlife Safaris", tagline: "Leopards, elephants and birdlife. Pick one park or several.", color: "ochre", icon: "binoculars" },
   { id: "beaches", name: "Beaches", tagline: "Surf bays, quiet coves and reefs on the south and east coasts.", color: "orange", icon: "palm" },
@@ -72,6 +73,11 @@ const places: Place[] = [
   tripPlace("padayathra", "cultural", { region: "east" }),
 
   // Eco
+  { id: "peradeniya", name: "Royal Botanic Gardens, Peradeniya", category: "eco", region: "hills", duration: "Half day", blurb: "Sri Lanka's oldest and largest botanic garden, just outside Kandy: orchids, giant bamboo, palm avenues and huge old trees.", gallery: ["/images/commons/peradeniya-2.jpg"] },
+  { id: "kandyan-dance", name: "Kandyan dance show", category: "shows", region: "hills", duration: "1 hour, evenings", blurb: "Drummers, acrobatic dancers in silver headdresses and a fire-walking finale, in an evening show in Kandy." },
+  { id: "esala-perahera", name: "Kandy Esala Perahera", category: "shows", region: "hills", duration: "Evenings, July or August", blurb: "Ten nights of procession through Kandy with decorated elephants, dancers, drummers and fire performers.", image: "/images/commons/kandy-perahera.jpg" },
+  { id: "udawattakele", name: "Udawatta Kele Forest Reserve", category: "eco", region: "hills", duration: "2–3 hours", blurb: "The old royal forest right above the Temple of the Tooth: shady trails, giant lianas, monkeys and lots of birds.", gallery: ["/images/commons/udawattakele-2.jpg"] },
+  { id: "dunumadalawa", name: "Dunumadalawa Forest Reserve", category: "eco", region: "hills", duration: "Half day", blurb: "A quiet forest reserve on the hills above Kandy, around the old Wakarawatta reservoir, with walking trails and a nature centre.", gallery: ["/images/commons/dunumadalawa-2.jpg"] },
   { id: "kandy-nature", name: "Kandy", category: "eco", region: "hills", duration: "Half day", blurb: "Forest reserves, the Royal Botanic Gardens and green hills on the edge of the city, our home base." },
   { id: "peak-wilderness", name: "Peak Wilderness Sanctuary", category: "eco", region: "hills", duration: "1–2 days", blurb: "The protected forest around Adam's Peak, rich in endemic birds, streams and misty montane forest." },
   tripPlace("knuckles-mountain-range", "eco", { id: "knuckles-eco", name: "Knuckles Mountain Range", region: "hills" }),

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Clock, MapPin, Mountain, Users, X, MessageCircle, ChevronLeft, HeartHandshake, SlidersHorizontal } from "lucide-react";
 import { getTrip, toCard, trips } from "@/data/trips";
-import { site, whatsappLink } from "@/data/site";
+import { whatsappLink } from "@/data/site";
 import { Gallery } from "@/components/Gallery";
 import { TripCard } from "@/components/ui";
 import { CategoryBadge } from "@/components/CategoryIcon";
@@ -13,7 +13,7 @@ import { TripReviews } from "@/components/testimonials/TripReviews";
 import { SeasonalBadge } from "@/components/SeasonalBadge";
 import { SeasonBox } from "@/components/SeasonBox";
 import { TripStops } from "@/components/TripStops";
-import { GroupSizeNote } from "@/components/GroupSizeNote";
+import { GroupSizeNote, largeGroupTrips } from "@/components/GroupSizeNote";
 import { Carousel } from "@/components/Carousel";
 import { getSeason } from "@/lib/seasons";
 
@@ -50,7 +50,7 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
   const facts = [
     { icon: Clock, label: "Duration", value: trip.duration },
     { icon: Mountain, label: "Difficulty", value: trip.difficulty },
-    { icon: Users, label: "Group size", value: site.groupSizes.map((g) => `${g.size.replace(" people", "")} ${g.area === "Kandy area" ? "in Kandy" : "outside"}`).join(" · ") },
+    { icon: Users, label: "Group size", value: trip.groupSize },
     { icon: MapPin, label: "Destination", value: trip.destination },
   ];
 
@@ -202,7 +202,7 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
               </a>
               </>
             )}
-            <GroupSizeNote className="mt-4" />
+            {largeGroupTrips.includes(trip.slug) && <GroupSizeNote className="mt-4" />}
             {place && (
               <div className="mt-2 flex justify-center">
                 <AddToTrip place={{ id: place.id, name: place.name, category: place.category }} className="w-full" />

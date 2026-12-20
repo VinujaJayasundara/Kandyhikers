@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Year for the footer copyright on prerendered pages; the browser updates it if it has changed since.
+  env: { NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()) },
   partialPrefetching: true,
   // Ella Rock was replaced by Little Adam's Peak; keep old links working.
   async redirects() {

@@ -11,10 +11,6 @@ export const site = {
   whatsapp: "94714293251", // digits only, country code first
   leadGuide: "Subhau Jayasundara",
   // Group sizes we guide, shown on every place and tour page.
-  groupSizes: [
-    { area: "Kandy area", size: "1–12 people" },
-    { area: "Outside Kandy", size: "1–3 people" },
-  ],
   socials: {
     facebook: "https://www.facebook.com/kandy.hikers.2025",
     instagram: "https://www.instagram.com/hikerskandy",

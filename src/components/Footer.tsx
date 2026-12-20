@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { IMG } from "@/data/catalog";
 import type { CategoryLite } from "@/data/explore";
 import { site } from "@/data/site";
+import { CurrentYear } from "./CurrentYear";
 import { Logo } from "./Logo";
 
 const columns = [
@@ -91,7 +92,9 @@ export function Footer({ categories }: { categories: CategoryLite[] }) {
           ))}
         </div>
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {site.name}. All rights reserved.</p>
+          <p>
+            © <CurrentYear /> {site.name}. All rights reserved.
+          </p>
           <div className="-my-2 flex gap-5">
             <a href={site.socials.facebook} target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-white">Facebook</a>
             <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-white">Instagram</a>

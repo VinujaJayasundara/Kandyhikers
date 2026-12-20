@@ -11,7 +11,7 @@ import { CategoryBadge } from "@/components/CategoryIcon";
 import { PlaceCard, PlacePlaceholder } from "@/components/PlaceCard";
 import { AddToTrip } from "@/components/planner/AddToTrip";
 import { PhotoCreditLine } from "@/components/PhotoCreditLine";
-import { GroupSizeNote } from "@/components/GroupSizeNote";
+import { GroupSizeNote, largeGroupTrips } from "@/components/GroupSizeNote";
 
 // Places added later in /admin/catalog render on first visit, so this route may block.
 export const instant = false;
@@ -163,7 +163,7 @@ export default async function PlacePage({ params }: PageProps<"/experiences/plac
             <p className="mt-1 text-sm text-muted">
               Every trip is custom, so the price depends on your itinerary, group size and duration.
             </p>
-            <GroupSizeNote className="mt-4" />
+            {place.trip && largeGroupTrips.includes(place.trip) && <GroupSizeNote className="mt-4" />}
             <div className="mt-4">
               <AddToTrip place={{ id: place.id, name: place.name, category: place.category }} className="w-full" />
             </div>
