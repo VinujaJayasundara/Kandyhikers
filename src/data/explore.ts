@@ -85,6 +85,8 @@ export interface Place {
   duration?: string;
   /** A photo path under /images (optional; cards show a coloured placeholder without one). */
   image?: string;
+  /** More photos, shown on the place's own page under the overview. */
+  gallery?: string[];
   /** Slug of a detailed trip page this place opens. */
   trip?: string;
   /** Its own detail page. Missing = use placeDetails.ts; null = no detail page (removed by an admin). */

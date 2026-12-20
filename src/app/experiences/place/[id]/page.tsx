@@ -110,6 +110,19 @@ export default async function PlacePage({ params }: PageProps<"/experiences/plac
             </section>
           )}
 
+          {place.gallery && place.gallery.length > 0 && (
+            <section>
+              <h2 className="display text-2xl">Photos</h2>
+              <ul className="mt-5 grid grid-cols-2 gap-3">
+                {place.gallery.map((src) => (
+                  <li key={src} className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-card">
+                    <Image src={src} alt={place.name} fill sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {details.tips && details.tips.length > 0 && (
             <section className="rounded-[var(--radius-panel)] bg-sand/50 p-6">
               <h2 className="flex items-center gap-2 font-display font-bold uppercase">

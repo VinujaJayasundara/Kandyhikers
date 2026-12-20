@@ -130,7 +130,7 @@ export const trips: Trip[] = [
     included: ["Safari jeep", "Naturalist guide", "Bottled water"],
     excluded: ["Park entrance fees", "Meals", "Tips"],
     bring: ["Binoculars", "Neutral-coloured clothing", "Hat", "Sun protection"],
-    images: ["/images/commons/national-parks-safari.jpg", "/images/commons/yala.jpg", "/images/commons/minneriya.jpg", "/images/commons/wilpattu.jpg", "/images/commons/udawalawe.jpg", "/images/commons/wasgamuwa.jpg", "/images/commons/kumana.jpg", "/images/commons/horton-plains-sambar.jpg"],
+    images: ["/images/safari-elephant-herd.jpg", "/images/safari-elephant-calf.jpg", "/images/commons/national-parks-safari.jpg", "/images/commons/yala.jpg", "/images/commons/minneriya.jpg", "/images/commons/wilpattu.jpg", "/images/commons/udawalawe.jpg", "/images/commons/wasgamuwa.jpg", "/images/commons/kumana.jpg", "/images/commons/horton-plains-sambar.jpg"],
     featured: true,
     stops: {
       title: "Choose your national parks",

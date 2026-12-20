@@ -107,7 +107,7 @@ const places: Place[] = [
   { id: "batik-workshops", name: "Batik workshops", category: "handicrafts", region: "hills", duration: "Half day", blurb: "Learn wax-and-dye batik and make your own piece to take home." },
 
   // Waterfalls
-  { id: "ravana-falls", name: "Ravana Falls (Ella)", category: "waterfalls", region: "hills", duration: "Half day", blurb: "A wide, tiered waterfall beside the Ella road, linked to the Ramayana legend.", image: "/images/guests/guests-08.jpg" },
+  { id: "ravana-falls", name: "Ravana Falls (Ella)", category: "waterfalls", region: "hills", duration: "Half day", blurb: "A wide, tiered waterfall beside the Ella road, linked to the Ramayana legend.", image: "/images/ravana-falls.jpg", gallery: ["/images/ravana-falls-guests.jpg"] },
   { id: "ramboda-falls", name: "Ramboda Falls", category: "waterfalls", region: "hills", duration: "1–2 hours", blurb: "A tall, powerful waterfall beside the Kandy to Nuwara Eliya road, with a short path to the viewpoint at its base.", image: "/images/ramboda-falls.jpg" },
   { id: "sera-ella", name: "Sera Ella", category: "waterfalls", region: "hills", duration: "Half day", blurb: "A wide, curtain-like waterfall on the edge of the Knuckles range, falling into a green pool surrounded by forest.", image: "/images/sera-ella.jpg" },
   { id: "diyaluma-falls", name: "Diyaluma Falls", category: "waterfalls", region: "hills", duration: "Half day", blurb: "One of the island's highest falls, with natural rock pools to swim in at the top." },
