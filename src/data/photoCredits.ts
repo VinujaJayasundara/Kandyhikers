@@ -55,14 +55,6 @@ export const photoCredits: Record<string, PhotoCredit> = {
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Madu_Ganga,_Sri_Lanka.jpg"
   },
-  "/images/commons/ratnapura-gems.jpg": {
-    "title": "Hand-sorting washed gem gravel, Pelmadulla, Sri Lanka (2026)",
-    "author": "Ilyes Makria / Joalys",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Hand-sorting_washed_gem_gravel,_Pelmadulla,_Sri_Lanka_(2026).jpg",
-    "note": "Washed gem gravel, Pelmadulla (Ratnapura district)"
-  },
   "/images/commons/gem-cutting.jpg": {
     "title": "Zafirs-treball2",
     "author": "J. Ollé",

@@ -103,7 +103,7 @@ const places: Place[] = [
   ...trips.filter((t) => t.category === "hiking").map((t) => tripPlace(t.slug, "hikes")),
 
   // Gems
-  { id: "ratnapura-gems", name: "Ratnapura gem mines & gem museum", category: "gems", region: "south", duration: "Full day", blurb: "Visit a working gem pit in the 'City of Gems' and a gem museum, with expert explanations of sapphires and more." },
+  { id: "kandy-gems", name: "Gem museums & gem shops in Kandy", category: "gems", region: "hills", duration: "2–3 hours", blurb: "See sapphires, rubies, cat's eyes and moonstones at a gem museum in Kandy, watch stones being cut, and browse licensed gem shops.", image: "/images/gems-chart.jpg" },
   { id: "gem-cutting", name: "Traditional gem mining & cutting", category: "gems", region: "south", duration: "Half day", blurb: "Watch miners wash gravel by hand, then see gems cut and polished on traditional lathes." },
 
   // Spices

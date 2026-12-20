@@ -222,20 +222,20 @@ export const placeDetails: Record<string, PlaceDetails> = {
   },
 
   /* ───────── Gems ───────── */
-  "ratnapura-gems": {
+  "kandy-gems": {
     overview:
-      "Ratnapura means 'City of Gems', and Sri Lanka's sapphires, rubies and cat's eyes have been dug from its river gravels for centuries. Visit a working gem pit to see how miners bring up the gravel and wash it by hand, then learn to tell the stones apart at a gem museum.",
+      "Kandy has several gem museums, most of them attached to gem and jewellery shops. A short film and displays show how Sri Lanka's gems are mined from river gravels, and you can watch craftsmen cut and polish rough stones. Then see the finished gems up close: blue and star sapphires, rubies, cat's eyes, alexandrite and the moonstones Sri Lanka is known for.",
     highlights: [
-      "A working gem pit and traditional washing in baskets",
-      "Blue sapphires, star sapphires, padparadscha and cat's eyes",
-      "A gem museum with rough and cut stones",
-      "Views of the Sabaragamuwa hills",
+      "Displays of rough and cut Sri Lankan gems",
+      "Blue sapphires, star sapphires, rubies, cat's eyes and moonstones",
+      "Gem cutting and polishing demonstrations",
+      "Gem and jewellery shops to browse",
     ],
-    bestTime: "All year. Mining can pause in very heavy rain.",
-    fromKandy: "About 3 hours by road",
+    bestTime: "All year. Easy to fit in on a rainy afternoon.",
+    fromKandy: "In and around Kandy town",
     tips: [
       "There's no need to buy anything",
-      "If you do buy, use a dealer licensed by the National Gem & Jewellery Authority",
+      "If you do buy, use a dealer licensed by the National Gem & Jewellery Authority and ask for a certificate",
       "Avoid street sellers offering 'special' stones",
     ],
   },

@@ -45,7 +45,7 @@ export const places: Place[] = [
     bestTime: "All year · driest Jan – Apr",
     image: IMG.kandy,
     tripDestinations: ["Kandy"],
-    see: ["peradeniya", "udawattakele", "dunumadalawa", "kandy-nature", "kandyan-dance", "esala-perahera", "matale-spice-gardens", "pilimathalawa-brass", "dumbara-mats", "batik-workshops"],
+    see: ["peradeniya", "udawattakele", "dunumadalawa", "kandy-nature", "kandyan-dance", "esala-perahera", "kandy-gems", "matale-spice-gardens", "pilimathalawa-brass", "dumbara-mats", "batik-workshops"],
     base: true,
   },
   {
@@ -257,7 +257,7 @@ export const places: Place[] = [
     bestTime: "Jan – Apr, Aug – Sep",
     image: "/images/commons/sinharaja.jpg",
     tripDestinations: [],
-    see: ["sinharaja", "ratnapura-gems", "gem-cutting"],
+    see: ["sinharaja", "gem-cutting"],
   },
 ];
 

@@ -236,7 +236,6 @@ export default async function Home() {
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-2">
             <ButtonLink href="/experiences">Browse everything &amp; build a custom trip</ButtonLink>
-            <ButtonLink href="/experiences#sample-trips" variant="outline">See sample trips</ButtonLink>
           </div>
         </section>
       </div>

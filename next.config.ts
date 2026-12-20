@@ -7,7 +7,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Ella Rock was replaced by Little Adam's Peak; keep old links working.
   async redirects() {
-    return [{ source: "/experiences/ella-rock-scenic-hike", destination: "/experiences/little-adams-peak-ella", permanent: true }];
+    return [
+      { source: "/experiences/ella-rock-scenic-hike", destination: "/experiences/little-adams-peak-ella", permanent: true },
+      { source: "/experiences/place/ratnapura-gems", destination: "/experiences/type/gems", permanent: true },
+    ];
   },
   images: {
     // AVIF is ~30–50% smaller than WebP; browsers without it get WebP.
