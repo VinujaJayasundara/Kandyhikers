@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, CalendarDays, Car, Check, ChevronLeft, Clock, Info, MapPin, MessageCircle, SlidersHorizontal } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Car, Check, ChevronLeft, Clock, Flashlight, Info, MapPin, MessageCircle, SlidersHorizontal } from "lucide-react";
 import { getTrip } from "@/data/trips";
 import { whatsappLink } from "@/data/site";
 import { colorOf, lite } from "@/data/explore";
@@ -104,6 +104,31 @@ export default async function PlacePage({ params }: PageProps<"/experiences/plac
                       <Check className="h-3.5 w-3.5" aria-hidden />
                     </span>
                     {h}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {details.parts && details.parts.items.length > 0 && (
+            <section>
+              <h2 className="display text-2xl">{details.parts.title}</h2>
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+                {details.parts.items.map((part) => (
+                  <li key={part.name} className="overflow-hidden rounded-2xl bg-card">
+                    <div className="relative aspect-[16/10]" style={part.image ? undefined : { backgroundColor: hex }}>
+                      {part.image ? (
+                        <Image src={part.image} alt={part.name} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+                      ) : (
+                        <span className="flex h-full items-center justify-center text-white/80">
+                          <Flashlight className="h-10 w-10" aria-hidden />
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-display text-lg font-bold uppercase">{part.name}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{part.blurb}</p>
+                    </div>
                   </li>
                 ))}
               </ul>

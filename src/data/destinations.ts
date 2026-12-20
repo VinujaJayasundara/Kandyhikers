@@ -16,6 +16,8 @@ export const regions: Record<Region, { label: string; blurb: string }> = {
 export interface Place {
   slug: string;
   name: string;
+  /** Shorter label for the map, where long names would cover other pins. */
+  mapName?: string;
   region: Region;
   lat: number;
   lon: number;
@@ -25,6 +27,8 @@ export interface Place {
   bestTime: string;
   image: string;
   tripDestinations: string[];
+  /** Places from the experiences catalog to show here (ids from exploreDefaults.ts). Unknown ids are skipped. */
+  see: string[];
   base?: boolean;
 }
 
@@ -41,6 +45,7 @@ export const places: Place[] = [
     bestTime: "All year · driest Jan – Apr",
     image: IMG.kandy,
     tripDestinations: ["Kandy"],
+    see: ["peradeniya", "udawattakele", "dunumadalawa", "kandy-nature", "kandyan-dance", "esala-perahera", "matale-spice-gardens", "pilimathalawa-brass", "dumbara-mats", "batik-workshops"],
     base: true,
   },
   {
@@ -55,6 +60,7 @@ export const places: Place[] = [
     bestTime: "Jan – Apr",
     image: IMG.forest,
     tripDestinations: ["Knuckles"],
+    see: ["knuckles-eco", "knuckles-caves", "sera-ella", "heeloya-village"],
   },
   {
     slug: "alagalla",
@@ -66,8 +72,9 @@ export const places: Place[] = [
     blurb: "A rocky ridge above the Kadugannawa pass, with views down the old railway line.",
     fromKandy: "≈ 45 min drive",
     bestTime: "Jan – Apr",
-    image: IMG.mountains,
+    image: "/images/alagalla-peak.jpg",
     tripDestinations: ["Kadugannawa"],
+    see: [],
   },
   {
     slug: "tea-country",
@@ -76,11 +83,12 @@ export const places: Place[] = [
     lat: 6.97,
     lon: 80.77,
     label: "right",
-    blurb: "Rolling estates around Nuwara Eliya and the long-distance Pekoe Trail.",
+    blurb: "Rolling estates around Nuwara Eliya and Haputale, Horton Plains, the big waterfalls and the long-distance Pekoe Trail.",
     fromKandy: "≈ 3 h drive",
     bestTime: "Jan – Apr",
     image: IMG.tea,
-    tripDestinations: ["Hill country", "Nuwara Eliya"],
+    tripDestinations: ["Hill country", "Nuwara Eliya", "Haputale"],
+    see: ["horton-plains-eco", "horton-plains", "peak-wilderness", "st-clairs-devon", "ramboda-falls", "bakers-falls", "bambarakanda-falls", "diyaluma-falls", "white-water-rafting"],
   },
   {
     slug: "ella",
@@ -89,11 +97,12 @@ export const places: Place[] = [
     lat: 6.87,
     lon: 81.05,
     label: "right",
-    blurb: "A laid-back hill town known for Ella Rock, Little Adam's Peak and the Nine Arch Bridge.",
+    blurb: "A laid-back hill town known for Little Adam's Peak, Ravana Falls and Cave, and the Nine Arch Bridge.",
     fromKandy: "≈ 5 h drive or scenic train",
     bestTime: "Jan – Apr",
-    image: IMG.nineArch,
+    image: IMG.ellaValley,
     tripDestinations: ["Ella"],
+    see: ["ravana-falls", "ravana-cave", "dunhinda-falls"],
   },
   {
     slug: "sigiriya",
@@ -107,6 +116,7 @@ export const places: Place[] = [
     bestTime: "Jan – Apr, Jun – Sep",
     image: IMG.sigiriya,
     tripDestinations: ["Sigiriya"],
+    see: ["dambulla-cave-temple", "polonnaruwa", "sigiriya-village"],
   },
   {
     slug: "minneriya",
@@ -120,6 +130,7 @@ export const places: Place[] = [
     bestTime: "Jul – Oct",
     image: IMG.elephants,
     tripDestinations: ["Yala / Minneriya"],
+    see: ["minneriya", "wasgamuwa"],
   },
   {
     slug: "galle",
@@ -131,8 +142,9 @@ export const places: Place[] = [
     blurb: "A walled Dutch fort town of ramparts, lighthouses and quiet lanes.",
     fromKandy: "≈ 4.5 h drive",
     bestTime: "Dec – Mar",
-    image: IMG.boats,
+    image: IMG.galleAerial,
     tripDestinations: ["Galle"],
+    see: ["unawatuna", "hikkaduwa", "ambalangoda-masks", "beeralu-lace"],
   },
   {
     slug: "mirissa",
@@ -141,11 +153,12 @@ export const places: Place[] = [
     lat: 5.95,
     lon: 80.46,
     label: "right",
-    blurb: "Palm-fringed bays, snorkelling, diving and whale watching.",
+    blurb: "Palm-fringed bays from Bentota to Tangalle, with surfing, shipwreck diving and whale watching.",
     fromKandy: "≈ 5 h drive",
     bestTime: "Nov – Apr",
-    image: IMG.beachPalms,
+    image: "/images/beach-mirissa.jpg",
     tripDestinations: ["South coast", "South & east coast"],
+    see: ["mirissa", "weligama", "tangalle", "bentota", "boat-safaris", "cinnamon-plantations", "sri-lanka-diving-experience"],
   },
   {
     slug: "yala",
@@ -157,8 +170,9 @@ export const places: Place[] = [
     blurb: "Sri Lanka's best-known park and one of the best places in the world to see leopards.",
     fromKandy: "≈ 6 h drive",
     bestTime: "Feb – Jul",
-    image: IMG.leopard,
+    image: "/images/commons/yala.jpg",
     tripDestinations: ["Yala / Minneriya"],
+    see: ["yala", "udawalawe"],
   },
   {
     slug: "arugam-bay",
@@ -167,11 +181,83 @@ export const places: Place[] = [
     lat: 6.84,
     lon: 81.83,
     label: "left",
-    blurb: "A surf village on the east coast, with lagoons and empty beaches nearby.",
+    blurb: "A surf village on the east coast, close to Kumana National Park and the Pada Yatra route.",
     fromKandy: "≈ 6 h drive",
     bestTime: "May – Sep",
-    image: IMG.beachWhite,
-    tripDestinations: ["South & east coast"],
+    image: "/images/beach-arugam-bay.jpg",
+    tripDestinations: ["South & east coast", "Kumana & Kataragama"],
+    see: ["arugam-bay", "kumana"],
+  },
+  {
+    slug: "anuradhapura",
+    name: "Anuradhapura",
+    region: "triangle",
+    lat: 8.31,
+    lon: 80.4,
+    label: "left",
+    blurb: "The island's first great capital: giant stupas, the sacred Bodhi tree and ancient reservoirs.",
+    fromKandy: "≈ 3.5 h drive",
+    bestTime: "Jan – Apr, Jun – Sep",
+    image: "/images/commons/anuradhapura.jpg",
+    tripDestinations: [],
+    see: ["anuradhapura", "wilpattu"],
+  },
+  {
+    slug: "trincomalee",
+    name: "Trincomalee",
+    region: "east",
+    lat: 8.57,
+    lon: 81.23,
+    label: "right",
+    blurb: "A deep natural harbour with Nilaveli and Uppuveli beaches and the reefs of Pigeon Island.",
+    fromKandy: "≈ 4.5 h drive",
+    bestTime: "May – Sep",
+    image: "/images/commons/snorkeling.jpg",
+    tripDestinations: [],
+    see: ["nilaveli", "uppuveli", "snorkeling"],
+  },
+  {
+    slug: "pasikudah",
+    name: "Pasikudah",
+    region: "east",
+    lat: 7.93,
+    lon: 81.56,
+    label: "right",
+    blurb: "A huge, shallow bay of calm water on the east coast, ideal for families.",
+    fromKandy: "≈ 4.5 h drive",
+    bestTime: "May – Sep",
+    image: "/images/beach-pasikudah.jpg",
+    tripDestinations: [],
+    see: ["pasikudah"],
+  },
+  {
+    slug: "maha-oya",
+    name: "Maha Oya & Ampara",
+    mapName: "Maha Oya",
+    region: "east",
+    lat: 7.32,
+    lon: 81.6,
+    label: "left",
+    blurb: "Vedda villages, hot water springs, Nuwaragala's cave and the ancient Rajagala ruins.",
+    fromKandy: "≈ 3 h drive",
+    bestTime: "May – Sep",
+    image: "/images/commons/rajagala.jpg",
+    tripDestinations: ["Maha Oya"],
+    see: ["maha-oya-hot-springs", "rajagala", "nuwaragala-cave"],
+  },
+  {
+    slug: "sinharaja",
+    name: "Sinharaja & Ratnapura",
+    region: "south",
+    lat: 6.4,
+    lon: 80.45,
+    label: "left",
+    blurb: "UNESCO-listed rainforest full of endemic birds, and the gem pits and cutters of Ratnapura.",
+    fromKandy: "≈ 4 h drive",
+    bestTime: "Jan – Apr, Aug – Sep",
+    image: "/images/commons/sinharaja.jpg",
+    tripDestinations: [],
+    see: ["sinharaja", "ratnapura-gems", "gem-cutting"],
   },
 ];
 

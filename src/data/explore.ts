@@ -72,6 +72,15 @@ export interface PlaceDetails {
   bestTime?: string;
   fromKandy?: string;
   tips?: string[];
+  /** Sub-parts of this place (e.g. the caves on a hike), each shown as its own card. */
+  parts?: { title: string; items: PlacePart[] };
+}
+
+export interface PlacePart {
+  name: string;
+  blurb: string;
+  /** Leave out until there is a real photo; an icon tile is shown instead. */
+  image?: string;
 }
 
 export interface Place {

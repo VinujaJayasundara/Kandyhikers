@@ -127,7 +127,7 @@ const places: Place[] = [
   { id: "maha-oya-hot-springs", name: "Maha Oya hot water springs", category: "untouched", region: "east", duration: "1–2 hours", blurb: "Seven natural hot springs in small wells near Maha Oya, each a different temperature, used by locals for bathing." },
   { id: "rajagala", name: "Rajagala ruins, Ampara", category: "untouched", region: "east", duration: "Half day", blurb: "An ancient forest monastery on a rocky hill near Ampara, with stone pillars, stupas, drip-ledge caves and old inscriptions.", gallery: ["/images/commons/rajagala-2.jpg"] },
   { id: "nuwaragala-cave", name: "Nuwaragala Cave", category: "caves", region: "east", duration: "Full day", blurb: "A huge rock and cave complex in the eastern jungle, with ancient inscriptions and wide views.", image: "/images/nuwaragala-cave.jpg" },
-  { id: "knuckles-caves", name: "Caves of the Knuckles Mountain Range", category: "caves", region: "hills", duration: "Full day", blurb: "The cave behind Duwili Ella waterfall, the old Nitro Cave and other rock shelters along the Knuckles trails." },
+  { id: "knuckles-caves", name: "Caves of the Knuckles Mountain Range", category: "caves", region: "hills", duration: "Full day", blurb: "The cave behind Duwili Ella waterfall, the old Nitro Cave and other rock shelters along the Knuckles trails.", image: "/images/commons/knuckles-duwili-route.jpg" },
   tripPlace("ravana-cave-ella", "caves", { id: "ravana-cave", region: "hills" }), // also called Nil Diya Pokuna
 
   // Safaris and beaches (from the trip pages)

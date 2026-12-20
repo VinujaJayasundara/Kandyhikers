@@ -553,6 +553,22 @@ export const placeDetails: Record<string, PlaceDetails> = {
     bestTime: "January to April is usually the driest.",
     fromKandy: "About 1.5–2 hours by road to the trailhead",
     tips: ["Leech socks are useful after rain", "Good hiking shoes are a must"],
+    parts: {
+      title: "Caves you can visit",
+      items: [
+        {
+          name: "Duwili Ella Cave",
+          blurb:
+            "Duwili Ella, the 'dust waterfall', is named for the fine spray it throws up. Behind the falling water is a wide cave you can walk into, reached by a forest trail through the Knuckles range.",
+          image: "/images/commons/knuckles-caves.jpg",
+        },
+        {
+          name: "Nitro Cave",
+          blurb:
+            "A large cave in the Knuckles forest that is home to a huge colony of bats. Nitre (saltpetre) from the bat droppings was once collected here to make gunpowder, which gave the cave its name.",
+        },
+      ],
+    },
   },
 
   /* ───────── Safaris ───────── */

@@ -134,7 +134,7 @@ function Pin({ p, on, hover }: { p: Place; on: boolean; hover: boolean }) {
         fontSize={on ? 14 : 12.5}
         fill={on || hover ? "var(--color-ink)" : "#46504a"}
       >
-        {p.name}
+        {p.mapName ?? p.name}
       </text>
       {p.base && (
         <text x={left ? x - 12 : x + 12} y={y + 4} textAnchor={left ? "end" : "start"} className="map-label" fontSize={10} fill="#626b65" letterSpacing={1.5}>

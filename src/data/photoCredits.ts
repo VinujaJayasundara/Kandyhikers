@@ -412,5 +412,12 @@ export const photoCredits: Record<string, PhotoCredit> = {
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Rajagala_Archaeological_Site_2.jpg"
+  },
+  "/images/commons/knuckles-duwili-route.jpg": {
+    "title": "En'route to Duwili ella in Knuckels Range",
+    "author": "Dbulathwatta",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:En%27route_to_Duwili_ella_in_Knuckels_Range.jpg"
   }
 };

@@ -9,21 +9,22 @@ import { SriLankaMap, regionColor } from "./SriLankaMap";
 import type { CategoryLite } from "@/data/explore";
 import { CategoryBadge } from "@/components/CategoryIcon";
 
-export type PlaceTrip = { slug: string; title: string; duration: string; difficulty: string; cat?: CategoryLite };
+/** One thing to do at a destination: a catalog place or tour, prepared on the server. */
+export type Thing = { id: string; name: string; href: string; duration?: string; cat?: CategoryLite };
 
-/** "3 experiences" */
-function countLabel(list: PlaceTrip[]) {
-  return list.length ? `${list.length} ${list.length === 1 ? "experience" : "experiences"}` : "No trips yet";
+/** "3 things to do" */
+function countLabel(list: Thing[]) {
+  return list.length ? `${list.length} ${list.length === 1 ? "thing" : "things"} to do here` : "Ask us what to do here";
 }
 
 const base = places.find((p) => p.base)!;
 
-/** `placeTrips`: trips per place slug, prepared on the server. */
-export function DestinationMap({ placeTrips }: { placeTrips: Record<string, PlaceTrip[]> }) {
+/** `things`: what to do at each destination, by destination slug. */
+export function DestinationMap({ things }: { things: Record<string, Thing[]> }) {
   const [active, setActive] = useState(base.slug);
   const [hover, setHover] = useState<string | null>(null);
   const place = places.find((p) => p.slug === active)!;
-  const list = placeTrips[place.slug] ?? [];
+  const list = things[place.slug] ?? [];
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -110,19 +111,19 @@ export function DestinationMap({ placeTrips }: { placeTrips: Record<string, Plac
           </dl>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-muted">{countLabel(list)} here</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-muted">{countLabel(list)}</h3>
           </div>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {list.map((t) => (
-              <li key={t.slug}>
+              <li key={t.id}>
                 <Link
-                  href={`/experiences/${t.slug}`}
+                  href={t.href}
                   className="group flex items-center justify-between gap-4 rounded-2xl border border-line px-4 py-3 transition-colors hover:border-moss hover:bg-white"
                 >
                   <span className="min-w-0">
                     {t.cat && <CategoryBadge category={t.cat} variant="soft" />}
-                    <span className="mt-1.5 block font-display text-sm font-bold uppercase">{t.title}</span>
-                    <span className="text-xs text-muted">{t.duration} · {t.difficulty}</span>
+                    <span className="mt-1.5 block font-display text-sm font-bold uppercase">{t.name}</span>
+                    {t.duration && <span className="text-xs text-muted">{t.duration}</span>}
                   </span>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-muted group-hover:text-moss" />
                 </Link>
