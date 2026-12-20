@@ -181,7 +181,7 @@ export const trips: Trip[] = [
     included: ["Safari jeep", "Naturalist guide", "Bottled water"],
     excluded: ["Park entrance fees", "Meals", "Tips"],
     bring: ["Binoculars", "Neutral-coloured clothing", "Hat", "Sun protection"],
-    images: ["/images/safari-elephant-herd.jpg", "/images/safari-elephant-calf.jpg", "/images/commons/national-parks-safari.jpg", "/images/commons/yala.jpg", "/images/commons/minneriya.jpg", "/images/commons/wilpattu.jpg", "/images/commons/udawalawe.jpg", "/images/commons/wasgamuwa.jpg", "/images/commons/kumana.jpg", "/images/commons/horton-plains-sambar.jpg"],
+    images: ["/images/commons/national-parks-safari.jpg", "/images/commons/yala.jpg", "/images/commons/minneriya.jpg", "/images/commons/wilpattu.jpg", "/images/commons/udawalawe.jpg", "/images/commons/wasgamuwa.jpg", "/images/commons/kumana.jpg", "/images/commons/horton-plains-sambar.jpg"],
     featured: true,
     stops: {
       title: "Choose your national parks",
@@ -214,7 +214,8 @@ export const trips: Trip[] = [
           name: "Udawalawe",
           blurb: "Open grassland around a large reservoir, with elephant herds seen almost year-round. Close to the Elephant Transit Home.",
           meta: "South · all year",
-          image: "/images/commons/udawalawe.jpg",
+          image: "/images/safari-elephant-calf.jpg",
+          gallery: ["/images/safari-elephant-herd.jpg", "/images/safari-udawalawe-jeep.jpg", "/images/commons/udawalawe.jpg"],
         },
         {
           id: "wasgamuwa",
@@ -304,7 +305,7 @@ export const trips: Trip[] = [
     included: ["Transfers", "Trip planning"],
     excluded: ["Accommodation", "Activities"],
     bring: ["Swimwear", "Reef-safe sunscreen"],
-    images: ["/images/beach-unawatuna-2.jpg", "/images/beach-mirissa.jpg", "/images/beach-arugam-bay.jpg", "/images/beach-tangalle.jpg", "/images/beach-pasikudah.jpg", "/images/beach-hikkaduwa.jpg", "/images/beach-bentota.jpg"],
+    images: ["/images/beach-unawatuna-2.jpg", "/images/beach-mirissa.jpg", "/images/beach-arugam-bay.jpg", "/images/beach-tangalle.jpg", "/images/beach-pasikudah.jpg", "/images/beach-hikkaduwa.jpg", "/images/beach-bentota.jpg", "/images/beach-nilaveli.jpg", "/images/beach-uppuveli.jpg"],
     draft: true,
     stops: {
       title: "Beaches we can take you to",
@@ -327,7 +328,7 @@ export const trips: Trip[] = [
         {
           id: "unawatuna",
           image: "/images/beach-unawatuna-2.jpg",
-          gallery: ["/images/beach-unawatuna.jpg"],
+          gallery: ["/images/beach-unawatuna.jpg", "/images/beach-jungle-beach.jpg"],
           name: "Unawatuna",
           blurb: "A sheltered, curved bay a few minutes from Galle Fort, with calm water for swimming and snorkelling.",
           meta: "South coast · Nov – Apr",
@@ -341,6 +342,7 @@ export const trips: Trip[] = [
         },
         {
           id: "nilaveli",
+          image: "/images/beach-nilaveli.jpg",
           name: "Nilaveli",
           blurb: "Long, quiet white sand north of Trincomalee, with boat trips to snorkel the reefs of Pigeon Island.",
           meta: "East coast · May – Sep",
@@ -355,6 +357,7 @@ export const trips: Trip[] = [
         {
           id: "bentota",
           image: "/images/beach-bentota.jpg",
+          gallery: ["/images/beach-bentota-2.jpg"],
           name: "Bentota",
           blurb: "Golden sand where the Bentota river meets the sea, with river safaris, water sports and relaxed resorts.",
           meta: "West coast · Nov – Apr",
@@ -376,6 +379,7 @@ export const trips: Trip[] = [
         },
         {
           id: "uppuveli",
+          image: "/images/beach-uppuveli.jpg",
           name: "Uppuveli (Trincomalee)",
           blurb: "A relaxed beach close to Trincomalee town, its temples and harbour, with whale and dolphin trips in season.",
           meta: "East coast · May – Sep",

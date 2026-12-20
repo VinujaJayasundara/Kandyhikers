@@ -84,15 +84,15 @@ export default async function Home() {
         <div className="relative mx-auto flex min-h-[640px] max-w-[1400px] flex-col justify-end overflow-hidden rounded-[var(--radius-panel)] bg-ink text-white md:h-[calc(100svh-1.5rem)] md:max-h-[860px]">
           <Image
             src={IMG.heroSigiriya}
-            alt="Sigiriya rock rising above the forest, seen from Pidurangala"
+            alt="Aerial view of Sigiriya rock and its summit palace ruins above the forest"
             fill
             fetchPriority="high"
             loading="eager"
-            quality={60}
+            quality={75}
             sizes="100vw"
-            // The rock is in the middle of the photo, where the headline sits. Zoom in from the bottom
-            // (bottom-left on wider screens) so it moves up into the open sky, above and right of the text.
-            className="origin-bottom scale-[1.4] object-cover md:origin-bottom-left md:scale-[1.35]"
+            // A tall photo in a wide frame: show the band from the summit palace down the cliff,
+            // so the ruins sit in the upper half, above the headline.
+            className="object-cover object-[48%_36%]"
           />
           {/* Phones: darker from the middle down so the text stays readable over the bright sky. */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/45 to-black/80 md:from-black/45 md:via-transparent md:to-black/60" />
