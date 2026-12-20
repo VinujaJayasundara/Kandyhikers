@@ -75,7 +75,7 @@ export function EnquiryForm({ trips, categories = [] }: { trips: EnquiryTrip[]; 
       pickLabel && `${pickLabel}: ${picks}`,
       !registerInterest && form.date && `Preferred date: ${form.date}`,
       `Guests: ${form.guests}`,
-      form.pickup && `Pickup from: ${form.pickup}`,
+      form.pickup && `Staying at: ${form.pickup}`,
       form.email && `Email: ${form.email}`,
       form.message && `\n${form.message}`,
     ]
@@ -187,21 +187,14 @@ export function EnquiryForm({ trips, categories = [] }: { trips: EnquiryTrip[]; 
         <input id="c-guests" type="number" min={1} max={30} className={field} value={form.guests} onChange={set("guests")} />
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor="c-pickup" className={label}>Pickup location (optional)</label>
+        <label htmlFor="c-pickup" className={label}>Where are you staying? (optional)</label>
         <input
           id="c-pickup"
-          list="c-pickup-options"
           className={field}
-          placeholder="Airport, Kandy, or your hotel anywhere in Sri Lanka"
+          placeholder="Your hotel or town, e.g. Kandy"
           value={form.pickup}
           onChange={set("pickup")}
         />
-        <datalist id="c-pickup-options">
-          {site.pickup.points.map((p) => (
-            <option key={p} value={p} />
-          ))}
-        </datalist>
-        <p className="mt-1.5 text-xs text-muted">{site.pickup.line}</p>
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="c-msg" className={label}>Anything we should know?</label>

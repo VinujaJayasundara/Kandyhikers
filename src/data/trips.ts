@@ -81,7 +81,7 @@ export const trips: Trip[] = [
     included: ["Certified guide", "Transport", "Bottled water"],
     excluded: ["Site entrance ticket", "Lunch", "Tips"],
     bring: STD_BRING,
-    images: [IMG.sigiriya, IMG.sigiriyaFrescoes, IMG.sigiriyaLionPaw, IMG.sigiriyaWaterGardens, IMG.pidurangala],
+    images: ["/images/sigiriya-guest-gardens.jpg", IMG.sigiriya, IMG.sigiriyaFrescoes, IMG.sigiriyaLionPaw, IMG.sigiriyaWaterGardens, IMG.pidurangala],
     featured: true,
   },
   {

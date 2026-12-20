@@ -13,7 +13,7 @@ import { planner, usePlanner, type PlannedPlace } from "./store";
 export function planMessage(items: PlannedPlace[], categories: CategoryLite[]) {
   const name = (id: string) => categories.find((c) => c.id === id)?.name;
   const lines = items.map((p) => `• ${p.name}${name(p.category) ? ` (${name(p.category)})` : ""}`);
-  return `Hi! I'd like a custom quote for a trip with these places:\n${lines.join("\n")}\n\nDates, group size and pickup: `;
+  return `Hi! I'd like a custom quote for a trip with these places:\n${lines.join("\n")}\n\nDates and group size: `;
 }
 
 /** Floating "My trip" bar + list. Hidden until something is added, and on the contact, admin and topic pages (those have their own bar). */

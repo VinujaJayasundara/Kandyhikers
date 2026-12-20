@@ -356,6 +356,19 @@ export const placeDetails: Record<string, PlaceDetails> = {
     fromKandy: "About 1.5–2 hours by road, on the way to Nuwara Eliya",
     tips: ["The rocks near the water are slippery, so stay behind the barriers", "Wear shoes with good grip for the steps"],
   },
+  "sera-ella": {
+    overview:
+      "Sera Ella is a wide, curtain-shaped waterfall in the Matale district, on the edge of the Knuckles mountain range. The river spills over a broad rock ledge into a large pool ringed by forest, which makes it one of the prettiest waterfalls in the area. A short walk from the road leads down to the pool.",
+    highlights: [
+      "A wide, curtain-like waterfall",
+      "A large pool surrounded by forest",
+      "Scenic drive through the Knuckles foothills",
+      "Easy to combine with a Knuckles hike or village visit",
+    ],
+    bestTime: "All year. The falls are fullest after rain; take care when the river is high.",
+    fromKandy: "About 2–2.5 hours by road, via Matale",
+    tips: ["The rocks are slippery, so wear shoes with good grip", "Only swim when your guide says the water is calm"],
+  },
   "diyaluma-falls": {
     overview:
       "Diyaluma is one of Sri Lanka's highest waterfalls, dropping about 220 m off a cliff near Koslanda. The view from the bottom is impressive, but the real treat is the hike to the top, where the river forms natural rock pools with views over the plains far below.",

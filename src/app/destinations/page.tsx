@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { IMG, tripsFor } from "@/data/trips";
-import { site } from "@/data/site";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { colorOf, type CategoryLite } from "@/data/explore";
 import { getCatalog, tripCategoryMap } from "@/lib/explore";
@@ -39,7 +38,7 @@ export default async function DestinationsPage() {
       <PageHero image={IMG.pekoeTrail} eyebrow="Destinations" title="Where we'll take you">
         <p className="mt-4 max-w-xl text-white/85">
           Our base is Kandy, in the middle of the island: an hour to the cloud forest and a morning&apos;s drive to
-          the coast. {site.pickup.line}
+          the coast.
         </p>
       </PageHero>
 

@@ -70,13 +70,6 @@ export const photoCredits: Record<string, PhotoCredit> = {
     "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Zafirs-treball2.jpg"
   },
-  "/images/commons/matale-spice-gardens.jpg": {
-    "title": "Matale herbal & Spice Garden.- en2015 (7)",
-    "author": "Pierre André Leclercq",
-    "licence": "CC BY 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Matale_herbal_%26_Spice_Garden.-_en2015_(7).jpg"
-  },
   "/images/commons/cinnamon-plantations.jpg": {
     "title": "Cinnamon farmers",
     "author": "Salix Oculus",

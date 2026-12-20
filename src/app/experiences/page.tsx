@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { IMG } from "@/data/trips";
 import { regions } from "@/data/destinations";
-import { site } from "@/data/site";
 import { getCatalog, sampleTripCards, toPlaceCard } from "@/lib/explore";
 import { SampleTrips } from "@/components/planner/SampleTrips";
 import { TopicCards } from "@/components/CategoryTiles";
@@ -39,8 +38,7 @@ export default async function ExperiencesPage() {
           Choose a topic, tick the places you&apos;d like inside it, and mix as many topics as you want into one trip.
           We plan the route and send you a custom quote.
         </p>
-        <p className="mt-2 max-w-xl text-sm font-semibold text-white">{site.pickup.line}</p>
-        <p className="mt-1 max-w-xl text-sm text-white/85">Free, no-obligation quote. We usually reply within a few hours.</p>
+        <p className="mt-2 max-w-xl text-sm text-white/85">Free, no-obligation quote. We usually reply within a few hours.</p>
       </PageHero>
       <section id="sample-trips" className="mx-auto max-w-[1400px] scroll-mt-24 px-3 pt-10 sm:px-6 sm:pt-14">
         <Tag>Not sure where to start?</Tag>

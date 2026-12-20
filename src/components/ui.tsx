@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock, MessageCircle, Mountain, Plane, SlidersHorizontal } from "lucide-react";
+import { ArrowUpRight, Clock, MessageCircle, Mountain, SlidersHorizontal } from "lucide-react";
 import type { CategoryLite } from "@/data/explore";
-import { site, whatsappLink } from "@/data/site";
+import { whatsappLink } from "@/data/site";
 import type { TripCardData } from "@/data/trips";
 import { CategoryBadge } from "./CategoryIcon";
 import { colorOf } from "@/data/explore";
@@ -274,17 +274,4 @@ export function TailorMadeBanner({ className = "" }: { className?: string }) {
   );
 }
 
-/** "Free pickup" highlight: start from the airport, Kandy or anywhere in Sri Lanka. */
-export function PickupBanner({ className = "" }: { className?: string }) {
-  return (
-    <div className={`flex items-start gap-4 rounded-[var(--radius-panel)] bg-sand/60 p-5 sm:items-center sm:p-6 ${className}`}>
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white">
-        <Plane className="h-5 w-5" aria-hidden />
-      </span>
-      <div>
-        <p className="font-display text-base font-extrabold uppercase">{site.pickup.title} &amp; flexible start</p>
-        <p className="mt-1 text-sm text-ink/80">{site.pickup.line}</p>
-      </div>
-    </div>
-  );
-}
+

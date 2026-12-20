@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Mail, MapPin, MessageCircle, Phone, Clock, Plane } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
 import { IMG, trips } from "@/data/trips";
 import { site, whatsappLink } from "@/data/site";
 import { PageHero } from "@/components/ui";
@@ -28,7 +28,6 @@ export default async function ContactPage() {
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
     { icon: MapPin, label: "Office", value: site.address },
     { icon: Clock, label: "Hours", value: "Every day, 7am – 9pm (Sri Lanka time)" },
-    { icon: Plane, label: site.pickup.title, value: site.pickup.line },
   ];
 
   return (

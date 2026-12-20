@@ -8,7 +8,7 @@ import type { Catalog, Category, Place } from "./explore";
 import { photoCredits } from "./photoCredits";
 
 const categories: Category[] = [
-  { id: "cultural", name: "UNESCO Cultural & Temple", tagline: "The Cultural Triangle and more: ancient cities, cave temples and sacred relics.", color: "red", icon: "landmark" },
+  { id: "cultural", name: "UNESCO Cultural", tagline: "The Cultural Triangle and more: ancient cities, cave temples and sacred relics.", color: "red", icon: "landmark" },
   { id: "eco", name: "Nature & Rainforests", tagline: "Rainforests, cloud forests and wild mountain ranges, explored gently.", color: "teal", icon: "leaf" },
   { id: "safaris", name: "Wildlife Safaris", tagline: "Leopards, elephants and birdlife. Pick one park or several.", color: "ochre", icon: "binoculars" },
   { id: "beaches", name: "Beaches", tagline: "Surf bays, quiet coves and reefs on the south and east coasts.", color: "orange", icon: "palm" },
@@ -96,7 +96,7 @@ const places: Place[] = [
   { id: "gem-cutting", name: "Traditional gem mining & cutting", category: "gems", region: "south", duration: "Half day", blurb: "Watch miners wash gravel by hand, then see gems cut and polished on traditional lathes." },
 
   // Spices
-  { id: "matale-spice-gardens", name: "Matale spice gardens", category: "spices", region: "hills", duration: "Half day", blurb: "Walk among pepper, cardamom, cloves and nutmeg, and learn how spices are used in cooking and Ayurveda." },
+  { id: "matale-spice-gardens", name: "Matale spice gardens", category: "spices", region: "hills", duration: "Half day", blurb: "Walk among pepper, cardamom, cloves and nutmeg, and learn how spices are used in cooking and Ayurveda.", image: "/images/spices.jpg" },
   { id: "cinnamon-plantations", name: "Cinnamon plantations (south coast)", category: "spices", region: "south", duration: "Half day", blurb: "See true Ceylon cinnamon peeled and rolled by hand on a south-coast estate." },
 
   // Handicrafts
@@ -109,6 +109,7 @@ const places: Place[] = [
   // Waterfalls
   { id: "ravana-falls", name: "Ravana Falls (Ella)", category: "waterfalls", region: "hills", duration: "Half day", blurb: "A wide, tiered waterfall beside the Ella road, linked to the Ramayana legend.", image: "/images/guests/guests-08.jpg" },
   { id: "ramboda-falls", name: "Ramboda Falls", category: "waterfalls", region: "hills", duration: "1–2 hours", blurb: "A tall, powerful waterfall beside the Kandy to Nuwara Eliya road, with a short path to the viewpoint at its base.", image: "/images/ramboda-falls.jpg" },
+  { id: "sera-ella", name: "Sera Ella", category: "waterfalls", region: "hills", duration: "Half day", blurb: "A wide, curtain-like waterfall on the edge of the Knuckles range, falling into a green pool surrounded by forest.", image: "/images/sera-ella.jpg" },
   { id: "diyaluma-falls", name: "Diyaluma Falls", category: "waterfalls", region: "hills", duration: "Half day", blurb: "One of the island's highest falls, with natural rock pools to swim in at the top." },
   { id: "bambarakanda-falls", name: "Bambarakanda Falls", category: "waterfalls", region: "hills", duration: "Half day", blurb: "Sri Lanka's tallest waterfall, dropping 263 m through pine forest." },
   { id: "st-clairs-devon", name: "St. Clair's and Devon Falls", category: "waterfalls", region: "hills", duration: "Half day", blurb: "Two famous falls in the tea country around Talawakelle, best seen on the drive to Nuwara Eliya." },

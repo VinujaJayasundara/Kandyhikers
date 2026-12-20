@@ -39,8 +39,8 @@ export const guestPhotos: GuestPhoto[] = [
   g(15, ...L, "King coconut by the roadside"),
   g(11, ...L, "Under the falls"),
   g(24, ...P, "Tea estate stop"),
-  g(18, ...L, "Welcome at the airport"),
+  g(18, ...L, "Welcome to Sri Lanka"),
   g(16, ...P, "First king coconut"),
   g(7, 1400, 933, "Smiles on the temple trail"),
-  g(17, ...L, "Pickup day"),
+  g(17, ...L, "Start of the trip"),
 ];

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck, Users, Leaf, Compass, Plane, MapPinned, HeartHandshake, SlidersHorizontal, MessageCircle } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Users, Leaf, Compass, MapPinned, HeartHandshake, SlidersHorizontal, MessageCircle } from "lucide-react";
 import { IMG } from "@/data/trips";
 import { site, whatsappLink } from "@/data/site";
 import { ButtonLink, Tag } from "@/components/ui";
@@ -11,6 +11,7 @@ import { RecentReviews } from "@/components/testimonials/RecentReviews";
 import { BounceCards } from "@/components/BounceCards";
 import { guestPhotos } from "@/data/guests";
 import { FootstepTrail } from "@/components/FootstepTrail";
+import { SocialIcons } from "@/components/SocialIcons";
 
 // Five guest photos for the bouncing stack (guests-NN.jpg).
 const bounceGuests = [20, 4, 5, 12, 9].map((n) => guestPhotos.find((p) => p.src.endsWith(`-${String(n).padStart(2, "0")}.jpg`))!);
@@ -31,7 +32,7 @@ const steps = [
   {
     n: "03",
     title: "Hit the trail",
-    body: "Your certified guide picks you up from the airport, Kandy, or wherever you're staying in Sri Lanka. Water, permits and local know-how are sorted.",
+    body: "Meet your certified guide and set off on the trail. Water, permits and local know-how are sorted.",
     bg: "bg-moss text-white",
   },
 ];
@@ -60,7 +61,6 @@ const packing = [
 ];
 
 const why = [
-  { icon: Plane, title: "Free pickup", body: "From the airport, Kandy or anywhere in Sri Lanka." },
   { icon: ShieldCheck, title: "Certified guides", body: "Licensed, first-aid trained locals." },
   { icon: Users, title: "Small groups", body: "Private or up to 12 guests." },
   { icon: Leaf, title: "Responsible travel", body: "Leave-no-trace, local suppliers." },
@@ -104,10 +104,8 @@ export default async function Home() {
               Plan Your Tours in Sri Lanka with an Experienced Guide
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white sm:mt-5 sm:text-base">
-              From ancient temples to misty mountains, hidden villages to golden beaches, we plan journeys around you.
-            </p>
-            <p className="mt-4 inline-flex max-w-full items-center rounded-full bg-sun px-3.5 py-1.5 font-display text-xs font-extrabold uppercase tracking-[0.14em] text-ink sm:px-4 sm:text-sm">
-              {site.name}
+              From the UNESCO Cultural Triangle to misty cloud forests and rainforests, hidden villages to golden beaches,
+              we plan journeys around you.
             </p>
 
             <div className="mt-5 flex flex-col gap-6 text-xs sm:mt-6 sm:flex-row sm:items-end sm:justify-between sm:border-t sm:border-white/25 sm:pt-5">
@@ -121,6 +119,9 @@ export default async function Home() {
                 <ButtonLink href="/experiences" variant="light">
                   Explore Experiences
                 </ButtonLink>
+                {/* Small and quiet, so they don't compete with the two buttons. */}
+                <span className="mx-1 hidden h-6 w-px bg-white/30 sm:block" aria-hidden />
+                <SocialIcons />
               </div>
               <dl className="hidden grid-cols-3 gap-6 text-white/70 sm:grid sm:min-w-[380px]">
                 <div>
@@ -147,7 +148,7 @@ export default async function Home() {
           <div className="flex flex-col justify-between rounded-[var(--radius-panel)] bg-moss p-7 text-white sm:p-10">
             <Tag dark>Welcome</Tag>
             <div className="mt-10">
-              <h2 className="display text-3xl sm:text-4xl">Ayubowan, welcome to Kandy Hikers</h2>
+              <h2 className="display text-3xl sm:text-4xl">Ayubowan, welcome to Sri Lanka</h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/90">
                 We&apos;re a local guiding team from Kandy, in the heart of Sri Lanka. Every trip is
                 personally planned and guided by {site.leadGuide}, a local guide with more than 30 years of hiking and
@@ -366,9 +367,9 @@ export default async function Home() {
       <div className="band band-mint contours ridges mb-3 pt-14 sm:pt-16">
         <section className="mx-auto max-w-[1400px] px-3 pb-14 sm:px-6 sm:pb-16">
           <Tag>Why choose us</Tag>
-          <div data-reveal className="mt-4 grid gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line sm:grid-cols-2 lg:grid-cols-5">
+          <div data-reveal className="mt-4 grid gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line sm:grid-cols-2 lg:grid-cols-4">
             {why.map(({ icon: Icon, title, body }, i) => (
-              <div key={title} className={`p-8 ${i === 0 ? "bg-sand/60 sm:col-span-2 lg:col-span-1" : "bg-card"}`}>
+              <div key={title} className={`p-8 ${i === 0 ? "bg-sand/60" : "bg-card"}`}>
                 <Icon className="h-7 w-7 text-moss" />
                 <p className="mt-4 font-display text-base font-bold uppercase">{title}</p>
                 <p className="mt-1 text-sm text-muted">{body}</p>

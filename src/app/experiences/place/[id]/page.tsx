@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, CalendarDays, Car, Check, ChevronLeft, Clock, Info, MapPin, MessageCircle, Plane, SlidersHorizontal } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Car, Check, ChevronLeft, Clock, Info, MapPin, MessageCircle, SlidersHorizontal } from "lucide-react";
 import { getTrip } from "@/data/trips";
-import { site, whatsappLink } from "@/data/site";
+import { whatsappLink } from "@/data/site";
 import { colorOf, lite } from "@/data/explore";
 import { detailsOf, getCatalog, toPlaceCard } from "@/lib/explore";
 import { CategoryBadge } from "@/components/CategoryIcon";
 import { PlaceCard, PlacePlaceholder } from "@/components/PlaceCard";
 import { AddToTrip } from "@/components/planner/AddToTrip";
-import { PickupBanner } from "@/components/ui";
 import { PhotoCreditLine } from "@/components/PhotoCreditLine";
 import { GroupSizeNote } from "@/components/GroupSizeNote";
 
@@ -87,7 +86,6 @@ export default async function PlacePage({ params }: PageProps<"/experiences/plac
         </ul>
       )}
 
-      <PickupBanner className="mt-3" />
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_380px]">
         <div className="space-y-14">
@@ -176,16 +174,6 @@ export default async function PlacePage({ params }: PageProps<"/experiences/plac
                 <SlidersHorizontal className="h-4 w-4 text-moss" aria-hidden /> Arranged to your needs
               </p>
               <p className="mt-2 text-xs text-muted">Combine it with other places, change the pace, or make it private.</p>
-            </div>
-            <div className="mt-5 border-t border-line pt-5">
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <Plane className="h-4 w-4 text-moss" aria-hidden /> We can pick you up from
-              </p>
-              <ul className="mt-2 space-y-1 text-xs text-muted">
-                {site.pickup.points.map((p) => (
-                  <li key={p}>· {p}</li>
-                ))}
-              </ul>
             </div>
           </div>
         </aside>

@@ -19,10 +19,6 @@ export const gettingHere = [
     body: "International flights land at Bandaranaike International Airport (CMB) near Negombo. Most visitors need an Electronic Travel Authorisation (ETA) before arrival; check the official Sri Lanka immigration website for the current rules.",
   },
   {
-    title: "Airport pickup",
-    body: "We can pick you up at the airport and start your trip from there, or take you straight to your hotel in Kandy (about 3–4 hours by road). Staying elsewhere? We pick you up wherever you are in Sri Lanka.",
-  },
-  {
     title: "By train",
     body: "Trains run from Colombo Fort to Kandy in around 3 hours. The line from Kandy on to Ella is one of the most scenic rail journeys in the world, so book reserved seats early.",
   },

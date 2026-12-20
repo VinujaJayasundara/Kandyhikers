@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, Clock, MapPin, Mountain, Users, X, MessageCircle, ChevronLeft, Plane, HeartHandshake, SlidersHorizontal } from "lucide-react";
+import { Check, Clock, MapPin, Mountain, Users, X, MessageCircle, ChevronLeft, HeartHandshake, SlidersHorizontal } from "lucide-react";
 import { getTrip, toCard, trips } from "@/data/trips";
 import { site, whatsappLink } from "@/data/site";
 import { Gallery } from "@/components/Gallery";
-import { PickupBanner, TripCard } from "@/components/ui";
+import { TripCard } from "@/components/ui";
 import { CategoryBadge } from "@/components/CategoryIcon";
 import { AddToTrip } from "@/components/planner/AddToTrip";
 import { getCatalog, tripCategoryMap } from "@/lib/explore";
@@ -99,7 +99,6 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
         ))}
       </ul>
 
-      <PickupBanner className="mt-3" />
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_380px]">
         <div className="space-y-14">
@@ -220,16 +219,6 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
               <p className="mt-2 text-xs text-muted">
                 Change the dates, pace, length or route, add another trip, or make it private. Just tell us when you enquire.
               </p>
-            </div>
-            <div className="mt-5 border-t border-line pt-5">
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <Plane className="h-4 w-4 text-moss" aria-hidden /> We can pick you up from
-              </p>
-              <ul className="mt-2 space-y-1 text-xs text-muted">
-                {site.pickup.points.map((p) => (
-                  <li key={p}>· {p}</li>
-                ))}
-              </ul>
             </div>
           </div>
         </aside>
