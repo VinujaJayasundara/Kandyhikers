@@ -103,7 +103,7 @@ export default async function Home() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-sm sm:tracking-[0.2em]">
               Personally guided by {site.leadGuide}
             </p>
-            <h1 className="display mt-3 max-w-4xl text-[1.8rem] leading-[1.02] [word-spacing:0.18em] [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
+            <h1 className="display mt-3 max-w-3xl text-[1.6rem] leading-[1.05] [word-spacing:0.18em] [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-[2.5rem] lg:text-[3.25rem] xl:text-[3.6rem]">
               Plan Your Tours in Sri Lanka with an Experienced Guide
             </h1>
 
@@ -162,7 +162,7 @@ export default async function Home() {
           </div>
 
           <div className="relative min-h-[260px] overflow-hidden rounded-[var(--radius-panel)]">
-            <Image src={IMG.campfire} alt="Kandy Hikers guide with guests on a hill-country trip" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+            <Image src={IMG.guestsTea} alt="Our guide with guests in front of a tea estate in the hill country" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
           </div>
 
           <div className="rounded-[var(--radius-panel)] bg-card p-6 sm:p-8 lg:col-span-2">
