@@ -1,7 +1,7 @@
 import { Users } from "lucide-react";
 
 /** Trips that take groups of 1 to 12. Only these show the group-size box. */
-export const largeGroupTrips = ["hanthana-mountain-range", "alagalla-mountain"];
+export const largeGroupTrips = ["hanthana-mountain-range", "alagalla-mountain", "sacred-kandy-tour"];
 
 /** Small info box shown next to the enquiry buttons on the trips above. */
 export function GroupSizeNote({ className = "" }: { className?: string }) {

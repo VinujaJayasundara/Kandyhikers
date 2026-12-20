@@ -70,7 +70,7 @@ export const trips: Trip[] = [
       "A guided day at Sri Lanka's most famous UNESCO site. We start early to beat the heat and the crowds, climb through the water gardens and the Lion's Paw terrace, and finish on the summit with views across the central plains.",
     duration: "Full day",
     difficulty: "Moderate",
-    groupSize: "2–12 guests",
+    groupSize: "1–3 people",
     highlights: ["Lion's Paw terrace", "Sigiriya frescoes", "Summit palace ruins", "Water gardens"],
     itinerary: [
       { title: "Early pick-up", detail: "Hotel pick-up in Kandy and drive to Sigiriya." },
@@ -83,6 +83,54 @@ export const trips: Trip[] = [
     bring: STD_BRING,
     images: ["/images/sigiriya-guest-gardens.jpg", IMG.sigiriya, IMG.sigiriyaFrescoes, IMG.sigiriyaLionPaw, IMG.sigiriyaWaterGardens, IMG.pidurangala],
     featured: true,
+    stops: {
+      title: "What you'll see on the climb",
+      intro: "Sigiriya is far more than the rock itself. In the order you reach them, these are the parts of the site we walk you through.",
+      items: [
+        {
+          id: "water-gardens",
+          name: "Water gardens",
+          blurb: "Symmetrical pools, fountains and channels at the foot of the rock, some of the oldest landscaped gardens in the world. The fountains still work in the rainy season.",
+          image: IMG.sigiriyaWaterGardens,
+        },
+        {
+          id: "boulder-gardens",
+          name: "Boulder gardens",
+          blurb: "Winding paths between huge natural boulders, with rock shelters, caves and the notches of old buildings that once stood on top of them.",
+          image: "/images/commons/sigiriya-boulder-garden.jpg",
+        },
+        {
+          id: "terrace-gardens",
+          name: "Terrace gardens",
+          blurb: "Brick and stone terraces built up the lower slopes of the rock, linked by limestone staircases that lead to the start of the climb.",
+          image: "/images/commons/sigiriya-terrace-garden.jpg",
+        },
+        {
+          id: "frescoes",
+          name: "Frescoes",
+          blurb: "Up a spiral staircase in a sheltered pocket of the rock are the famous paintings of graceful women, still bright after some 1,500 years.",
+          image: IMG.sigiriyaFrescoes,
+        },
+        {
+          id: "mirror-wall",
+          name: "Mirror wall",
+          blurb: "A wall once polished so smooth the king could see his reflection. Visitors from the 8th century onwards scratched poems on it: some of the oldest writing in Sinhala.",
+          image: "/images/commons/sigiriya-mirror-wall.jpg",
+        },
+        {
+          id: "lion-paw",
+          name: "Lion's Paw",
+          blurb: "Two giant carved paws on a terrace halfway up, all that is left of the brick lion whose mouth was once the gateway to the summit. Sigiriya means 'Lion Rock'.",
+          image: IMG.sigiriyaLionPaw,
+        },
+        {
+          id: "summit",
+          name: "Summit",
+          blurb: "The ruins of King Kashyapa's palace, with its throne, pools and terraces, on top of the rock about 200 m above the plains, with views in every direction.",
+          image: "/images/commons/sigiriya-summit.jpg",
+        },
+      ],
+    },
   },
   {
     slug: "little-adams-peak-ella",
@@ -94,7 +142,7 @@ export const trips: Trip[] = [
       "A short, rewarding hike from Ella town: walk through the tea estates and climb the steps to the summit of Little Adam's Peak, with views across Ella Gap to Ella Rock and the southern plains. Go early for a cool start and soft morning light. We can stop at the Nine Arch Bridge on the way back if the train timings work in our favour.",
     duration: "Half day",
     difficulty: "Easy",
-    groupSize: "2–10 guests",
+    groupSize: "1–3 people",
     highlights: ["Ella Gap viewpoint", "Tea estate trail", "Summit Buddha statue", "Nine Arch Bridge"],
     itinerary: [
       { title: "Start in Ella", detail: "Early start from your hotel in Ella town." },
@@ -118,7 +166,7 @@ export const trips: Trip[] = [
       "Build your own safari: pick one park or several and we plan the route, the jeeps and the timing around the seasons. Yala for leopards, Minneriya for the elephant gathering, Wilpattu for quiet lakes, and more. We work with operators who keep a respectful distance from the animals.",
     duration: "Half day to multi-day",
     difficulty: "Easy",
-    groupSize: "Up to 6 per jeep",
+    groupSize: "1–3 people",
     highlights: ["Leopard tracking", "Elephant herds", "Birdwatching"],
     itinerary: [
       { title: "Pick-up", detail: "Early pick-up and drive to the park gate." },
@@ -197,7 +245,7 @@ export const trips: Trip[] = [
       "Try scuba diving on a shallow reef with a certified instructor. The session covers a pool or shore briefing, kit fitting and a guided dive. Certified divers can book deeper wreck and reef dives.",
     duration: "Half day",
     difficulty: "Easy",
-    groupSize: "1–4 per instructor",
+    groupSize: "1–3 people",
     highlights: ["Coral reef", "Tropical fish", "Certified instructor"],
     itinerary: [
       { title: "Briefing", detail: "Safety briefing and equipment fitting." },
@@ -219,7 +267,7 @@ export const trips: Trip[] = [
       "A half-day walk through Sri Lanka's hill capital: the Temple of the Sacred Tooth Relic, the Kandy Lake promenade, the royal botanical gardens at Peradeniya and an evening cultural show.",
     duration: "Half day",
     difficulty: "Easy",
-    groupSize: "2–12 guests",
+    groupSize: "1–12 people",
     highlights: ["Sri Dalada Maligawa", "Kandy Lake", "Peradeniya Gardens", "Kandyan dance"],
     itinerary: [
       { title: "Temple of the Tooth", detail: "Guided visit at puja time." },
@@ -242,7 +290,7 @@ export const trips: Trip[] = [
       "A flexible coastal add-on. We arrange transfers and recommend stays on the south or east coast depending on the monsoon season, with optional snorkelling and whale-watching.",
     duration: "2–4 days",
     difficulty: "Easy",
-    groupSize: "Any",
+    groupSize: "1–3 people",
     highlights: ["Palm-lined bays", "Snorkelling", "Seasonal whale watching"],
     itinerary: [
       { title: "Transfer", detail: "Private transfer from Kandy to the coast." },
@@ -340,7 +388,7 @@ export const trips: Trip[] = [
       "A guided walk inside the UNESCO-listed Galle Fort: ramparts, the lighthouse, colonial churches and the boutique lanes, finishing with a sunset on the walls.",
     duration: "Half day",
     difficulty: "Easy",
-    groupSize: "2–12 guests",
+    groupSize: "1–3 people",
     highlights: ["Fort ramparts", "Lighthouse", "Colonial architecture", "Sunset on the walls"],
     itinerary: [
       { title: "Ramparts", detail: "Walk the fort walls." },
@@ -389,7 +437,7 @@ export const trips: Trip[] = [
       "A full-day trek in the Knuckles Conservation Forest north-east of Kandy, through cloud forest and cardamom plantations to ridge viewpoints and waterfalls.",
     duration: "Full day",
     difficulty: "Challenging",
-    groupSize: "2–10 guests",
+    groupSize: "1–3 people",
     highlights: ["Cloud forest", "Waterfalls", "Village lunch"],
     itinerary: [
       { title: "Drive", detail: "Early drive from Kandy to the reserve." },
@@ -413,7 +461,7 @@ export const trips: Trip[] = [
       "Walk one or more stages of the Pekoe Trail along old tea-estate roads, between colonial bungalows, factories and hill-country villages.",
     duration: "1 day per stage",
     difficulty: "Moderate",
-    groupSize: "2–10 guests",
+    groupSize: "1–3 people",
     highlights: ["Tea estates", "Colonial bungalows", "Hill-country villages"],
     itinerary: [
       { title: "Stage start", detail: "Transfer to the chosen stage." },
@@ -436,7 +484,7 @@ export const trips: Trip[] = [
       "Hunasgiriya is one of the less-visited peaks near the Knuckles range. Steep jungle trails open up to a rocky summit with long views.",
     duration: "5–6 hrs",
     difficulty: "Challenging",
-    groupSize: "2–8 guests",
+    groupSize: "1–3 people",
     highlights: ["Quiet trails", "Rocky summit", "Knuckles views"],
     itinerary: [
       { title: "Trailhead", detail: "Drive to the village trailhead." },
@@ -483,7 +531,7 @@ export const trips: Trip[] = [
       "The Devil's Staircase is one of Sri Lanka's most dramatic mountain trails: a steep, winding route through tea country and forest, with wide views over the southern hills as you climb.",
     duration: "Full day",
     difficulty: "Challenging",
-    groupSize: "2–8 guests",
+    groupSize: "1–3 people",
     highlights: ["Steep zig-zag climbs", "Tea-country views", "Forest sections"],
     itinerary: [
       { title: "Early start", detail: "Pick-up and drive to the trailhead." },
@@ -506,7 +554,7 @@ export const trips: Trip[] = [
       "A short but steep climb to the Ravana Cave above Ella, also known as Nil Diya Pokuna ('blue water pool') for the clear pool inside, lit blue by light from the entrance. The cave is linked to the legend of King Ravana. It's full of mystery and history, and the views back over the hill country are worth every step.",
     duration: "Half day",
     difficulty: "Moderate",
-    groupSize: "2–10 guests",
+    groupSize: "1–3 people",
     highlights: ["Ravana legend and history", "Nil Diya Pokuna, the clear blue cave pool", "Cave visit", "Hill-country views"],
     itinerary: [
       { title: "Meet in Ella", detail: "Meet your guide in Ella town." },
@@ -529,7 +577,7 @@ export const trips: Trip[] = [
       "The Pada Yatra is one of Sri Lanka's oldest traditions: a foot pilgrimage to the sacred town of Kataragama, walked by Hindu, Buddhist and Vedda devotees alike. The final jungle stretch covers about 90 km through Kumana and Yala, with nights spent in the jungle along the way. We walk with you at the pilgrims' pace, in a spirit of respect, and arrive in Kataragama in time for the Esala festival.",
     duration: "Multi-day",
     difficulty: "Challenging",
-    groupSize: "2–8 guests",
+    groupSize: "1–3 people",
     highlights: ["About 90 km on foot", "Kumana & Yala jungle route", "Nights in the jungle", "Arrival for the Esala festival"],
     itinerary: [
       { title: "Okanda", detail: "Meet the pilgrims at Okanda, where the jungle route through Kumana opens." },
@@ -559,7 +607,7 @@ export const trips: Trip[] = [
       "The Vedda, who call themselves Wanniyala-Aetto (\"forest dwellers\"), are the island's indigenous people. At Pollebedda, near Maha Oya, members of the community welcome small groups into their village to share their way of life in their own words: how they live with the forest, their language, their beliefs and the changes they face today. This is a visit, not a show. The community decides what is shared, part of the fee goes directly to the village, and photos are only taken with permission.",
     duration: "Full day",
     difficulty: "Easy",
-    groupSize: "2–8 guests",
+    groupSize: "1–3 people",
     highlights: ["Visit led by the community", "Life with the forest", "Fee shared with the village", "Small groups only"],
     itinerary: [
       { title: "Drive to Maha Oya", detail: "Morning drive from Kandy through the Mahiyanganaya hills." },
@@ -584,7 +632,7 @@ export const trips: Trip[] = [
       "A forest walk with Vedda guides who grew up in these jungles. They show how their families have lived from the forest for generations: finding honey and medicinal plants, reading animal tracks, and the hunting skills and customs passed down from their ancestors. The walk is shaped by our hosts, and they decide what they share. Part of the fee goes directly to the community.",
     duration: "Half day",
     difficulty: "Moderate",
-    groupSize: "2–8 guests",
+    groupSize: "1–3 people",
     highlights: ["Walk with Vedda guides", "Forest knowledge & medicinal plants", "Hunting heritage & customs", "Fee shared with the community"],
     itinerary: [
       { title: "Meet your guides", detail: "Meet the Vedda guides at the edge of the forest near Maha Oya." },
@@ -610,7 +658,7 @@ export const trips: Trip[] = [
       "Nuwara Eliya sits at nearly 1,900 m, the highest town in Sri Lanka. Its cool climate, colonial buildings and rolling tea estates earned it the name \"Little England\". We build the day (or two) around the places you most want to see, from a tea factory visit to sunrise at Moon Plains.",
     duration: "1–2 days",
     difficulty: "Easy",
-    groupSize: "2–12 guests",
+    groupSize: "1–3 people",
     highlights: ["Tea factory visit", "Gregory Lake", "Colonial post office", "Moon Plains viewpoint"],
     itinerary: [
       { title: "Drive up from Kandy", detail: "About 2.5 hours through tea country, with waterfall stops on the way." },

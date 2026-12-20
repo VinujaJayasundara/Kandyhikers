@@ -62,7 +62,7 @@ const packing = [
 
 const why = [
   { icon: ShieldCheck, title: "Certified guides", body: "Licensed, first-aid trained locals." },
-  { icon: Users, title: "Small groups", body: "Private or up to 12 guests." },
+  { icon: Users, title: "Small groups", body: "Up to 12 around Kandy, 1–3 further afield." },
   { icon: Leaf, title: "Responsible travel", body: "Leave-no-trace, local suppliers." },
   { icon: Compass, title: "Tailor-made", body: "Every journey planned around you." },
 ];

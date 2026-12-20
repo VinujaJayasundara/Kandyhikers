@@ -95,7 +95,7 @@ export const faq = [
   },
   {
     title: "Are trips private or shared?",
-    body: "Both. Most experiences can be private for your group, or you can join others to share the cost. Groups are kept to 12 people at most.",
+    body: "Both. Most experiences can be private for your group, or you can join others to share the cost. Groups are up to 12 people around Kandy, and 1–3 people on trips further afield.",
   },
   {
     title: "Do you pick up from my hotel?",

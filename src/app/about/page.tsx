@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const values = [
   { icon: ShieldCheck, title: "Safety first", body: "Licensed guides with first-aid training, checked routes and a plan B for weather." },
-  { icon: Users, title: "Small groups", body: "Private trips or groups of up to 12, so the pace suits you." },
+  { icon: Users, title: "Small groups", body: "Up to 12 people around Kandy and 1–3 on trips further afield, so the pace suits you." },
   { icon: Leaf, title: "Leave no trace", body: "We carry out what we carry in and keep to marked trails." },
   { icon: HeartHandshake, title: "Local first", body: "Village guides, family-run guesthouses and local cooks wherever we can." },
   { icon: Compass, title: "Tailor-made", body: "Every route can be adjusted to your fitness, time and interests." },

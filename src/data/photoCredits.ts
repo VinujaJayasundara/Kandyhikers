@@ -419,5 +419,33 @@ export const photoCredits: Record<string, PhotoCredit> = {
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:En%27route_to_Duwili_ella_in_Knuckels_Range.jpg"
+  },
+  "/images/commons/sigiriya-boulder-garden.jpg": {
+    "title": "Sigiriya boulder gardens 22",
+    "author": "Cherubino",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sigiriya_boulder_gardens_22.JPG"
+  },
+  "/images/commons/sigiriya-terrace-garden.jpg": {
+    "title": "Sigiriya terraced gardens 01",
+    "author": "Cherubino",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sigiriya_terraced_gardens_01.JPG"
+  },
+  "/images/commons/sigiriya-mirror-wall.jpg": {
+    "title": "Sigiriya mirror wall 02",
+    "author": "Cherubino",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sigiriya_mirror_wall_02.JPG"
+  },
+  "/images/commons/sigiriya-summit.jpg": {
+    "title": "Sigiriya summit ruins1",
+    "author": "Shoka at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sigiriya_summit_ruins1.jpg"
   }
 };
