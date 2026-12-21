@@ -49,7 +49,14 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHero image={IMG.campfire} eyebrow="About us" title="Local guides, from the hills of Kandy">
+      <PageHero
+        image={IMG.aboutGuests}
+        alt={`${site.leadGuide} with three guests in front of the green tea hills at Labookellie`}
+        heightClass="min-h-[560px] sm:min-h-[640px]"
+        imageClass="object-[75%_18%]"
+        overlayClass="from-black/70 via-black/10 to-black/20"
+        titleClass="lg:max-w-[40rem]"
+        eyebrow="About us" title="Local guides, from the hills of Kandy">
         <p className="mt-4 max-w-xl text-white/85">Certified local experts. Unforgettable trails. Responsible tourism.</p>
       </PageHero>
 

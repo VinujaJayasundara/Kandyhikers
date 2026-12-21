@@ -21,6 +21,7 @@ const P = [1050, 1400] as const; // portrait 3:4
 export const guestPhotos: GuestPhoto[] = [
   g(5, 1400, 1131, "Sigiriya at golden hour"),
   g(20, ...L, "Labookellie tea estate"),
+  g(25, 1400, 1176, "Relaxing between adventures"),
   g(4, ...L, "Up close with the elephants"),
   g(9, ...L, "Waterfall selfie stop"),
   g(12, ...L, "Dambulla cave temple"),
