@@ -9,6 +9,9 @@ import { site } from "./site";
 export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
+  | { type: "h3"; text: string }
+  | { type: "table"; head: string[]; rows: string[][] }
+  | { type: "trip"; slug: string; label: string } // link to a tour page
   | { type: "list"; items: string[] }
   | { type: "tip"; text: string }
   | { type: "image"; src: string; alt: string; caption?: string };
@@ -18,9 +21,11 @@ export type PostCategory = "Trail guides" | "Culture" | "Planning" | "Wildlife";
 export interface Post {
   slug: string;
   title: string;
+  seoTitle?: string; // shorter title for Google, if the headline is long
   excerpt: string;
   category: PostCategory;
   date: string; // ISO yyyy-mm-dd
+  updated?: string; // ISO yyyy-mm-dd, after a real rewrite
   author: string;
   image: string;
   relatedTrips: string[]; // trip slugs
@@ -32,32 +37,62 @@ const TEAM = `${site.name} team`;
 
 export const posts: Post[] = [
   {
-    slug: "choosing-a-hike-near-kandy",
-    title: "Hanthana, Knuckles or Alagalla? Choosing a hike near Kandy",
-    excerpt: "Three very different mountains within easy reach of Kandy. Here's how to pick the one that suits your time, fitness and taste.",
+    slug: "choosing-a-hike-near-kandy", // keep: this address is already in Google's sitemap
+    title: "Best hikes near Kandy: Hanthana, Knuckles, Alagalla & Hunasgiriya",
+    seoTitle: "Best Hikes near Kandy: 4 Guided Trails Compared",
+    excerpt: "Four guided hikes near Kandy compared by time, difficulty and scenery, so you can pick the one that suits your day and your legs.",
     category: "Trail guides",
     date: "2026-11-10",
+    updated: "2026-12-21",
     author: TEAM,
-    image: IMG.forest,
-    relatedTrips: ["hanthana-mountain-range", "knuckles-mountain-range", "alagalla-mountain"],
+    image: IMG.hanthanaRidge,
+    relatedTrips: ["hanthana-mountain-range", "knuckles-mountain-range", "alagalla-mountain", "hunasgiriya-hike"],
     draft: true,
     body: [
-      { type: "p", text: "One of the best things about staying in Kandy is how quickly you can leave the town behind. Within an hour you can be on a grassy ridge, deep in cloud forest or scrambling up a rocky peak. The question we get most often is simply: which one should I do?" },
-      { type: "h2", text: "Hanthana: the easy escape" },
-      { type: "p", text: "Hanthana rises right behind the city, so it's the quickest to reach. The trail crosses open grassland and a series of rounded peaks, with views back over Kandy and out across the hill country. It's a good half-day option if you only have a morning free, or if you want a moderate warm-up before something bigger." },
-      { type: "h2", text: "Knuckles: the wild one" },
-      { type: "p", text: "The Knuckles Range is part of the Central Highlands UNESCO World Heritage Site, and it feels remote in a way few places near a city do. Trails pass through cloud forest, small villages and waterfalls, and the weather can change fast. Plan a full day, bring a rain layer and expect to get muddy." },
-      { type: "image", src: IMG.mountains, alt: "Forested mountain ridge in the hill country", caption: "Cloud often sits on the higher ridges by mid-morning, so we start early." },
-      { type: "h2", text: "Alagalla: the climber's choice" },
-      { type: "p", text: "Alagalla sits above the Kadugannawa pass, west of Kandy. It's shorter than a full Knuckles trek but steeper, with rocky sections near the top. The reward is a wide view down the pass and the old railway line winding through it." },
-      { type: "h2", text: "Quick comparison" },
-      { type: "list", items: [
-        "Short on time: Hanthana.",
-        "Want forest, villages and wildlife: Knuckles.",
-        "Want a steep, rocky summit: Alagalla.",
-        "Travelling with children or beginners: Hanthana, at an easy pace.",
+      { type: "p", text: "One of the best things about staying in Kandy is how quickly you can leave the town behind. There are open ridges, cloud forest and rocky summits all around it. The question we get most often is simply: which hike should I do?" },
+      { type: "p", text: "The short answer: choose Hanthana if it's your first hike or you're short on time, Knuckles for a full day in wild forest, Alagalla for a rocky climb, and Hunasgiriya for a tough, quiet summit." },
+      { type: "h2", text: "The four hikes at a glance" },
+      { type: "table", head: ["Hike", "Time", "Difficulty", "Best for"], rows: [
+        ["Hanthana", "4–6 hours", "Moderate", "First hikes and views over Kandy"],
+        ["Knuckles", "Full day", "Challenging", "Cloud forest, waterfalls and villages"],
+        ["Alagalla", "3.5–4.5 hours", "Moderate to challenging", "Rock scrambles and railway views"],
+        ["Hunasgiriya", "5–6 hours", "Challenging", "Quiet trails and a rocky summit"],
       ] },
-      { type: "tip", text: "Whichever you pick, start early. Trails are cooler, views are clearer and you're back before the usual afternoon showers." },
+      { type: "h2", text: "Hanthana: the classic Kandy hike" },
+      { type: "p", text: "Hanthana rises right behind the city, so it's the quickest to reach. The trail starts near the Hanthana tea estate, crosses open grassland and a series of peaks, and comes back down through pine forest. On a clear morning you look back over the whole of Kandy." },
+      { type: "p", text: "It's the best choice if you only have half a day, or if you want a warm-up before something bigger." },
+      { type: "trip", slug: "hanthana-mountain-range", label: "See the Hanthana hike" },
+      { type: "h2", text: "Knuckles: the wild one" },
+      { type: "p", text: "The Knuckles range, north-east of Kandy, is part of the Central Highlands UNESCO World Heritage Site, and it feels remote in a way few places near a city do. The trek goes through cloud forest and cardamom plantations to viewpoints and waterfalls, with a home-cooked lunch in a village." },
+      { type: "image", src: IMG.knucklesGuide, alt: "Kandy Hikers guide standing on a rock above the forested Knuckles mountains", caption: "Looking out over the forest in the Knuckles range." },
+      { type: "p", text: "The weather can change fast here. Plan a full day, bring a rain layer and leech socks, and expect to get muddy." },
+      { type: "trip", slug: "knuckles-mountain-range", label: "See the Knuckles hike" },
+      { type: "h2", text: "Alagalla: the climber's choice" },
+      { type: "p", text: "Alagalla stands above the Kadugannawa pass, between Kandy and Colombo. It's shorter than a day in Knuckles but steeper, with a forest trail first and rocky sections near the top. The reward is a wide view down the pass, with the old railway line winding through it." },
+      { type: "trip", slug: "alagalla-mountain", label: "See the Alagalla hike" },
+      { type: "h2", text: "Hunasgiriya: the quiet summit" },
+      { type: "p", text: "Hunasgiriya is one of the less-visited peaks near the Knuckles range. Steep jungle trails open up to a rocky summit with long views across the mountains. Choose it if you're fit, have hiked before and would rather not share the trail." },
+      { type: "image", src: "/images/commons/hunasgiriya.jpg", alt: "View over a lake and distant hills from the Hunasgiriya area" },
+      { type: "trip", slug: "hunasgiriya-hike", label: "See the Hunasgiriya hike" },
+      { type: "h2", text: "Which one should you choose?" },
+      { type: "list", items: [
+        "Only half a day free: Hanthana or Alagalla.",
+        "New to hiking: Hanthana, at an easy pace.",
+        "Forest, waterfalls and village life: Knuckles.",
+        "A steep, rocky climb: Alagalla.",
+        "Fit, experienced and looking for quiet: Hunasgiriya.",
+        "A bigger group: Hanthana or Alagalla. We keep Knuckles and Hunasgiriya to small groups of up to three.",
+      ] },
+      { type: "tip", text: "Whichever you pick, start early. Trails are cooler, views are clearer and you're more likely to be back before afternoon showers." },
+      { type: "h2", text: "Common questions" },
+      { type: "h3", text: "What is the easiest hike near Kandy?" },
+      { type: "p", text: "Of these four, Hanthana. It's rated moderate, so you'll still need reasonable fitness, but there's no long, steep climb like the one on Hunasgiriya." },
+      { type: "h3", text: "Can I hike Knuckles as a day trip from Kandy?" },
+      { type: "p", text: "Yes. We leave Kandy early, hike with a guide and drive back the same day. Keep the whole day free for it." },
+      { type: "h3", text: "Do I need a guide?" },
+      { type: "p", text: "We recommend one. Mist can come in quickly and paths aren't always easy to follow, especially in Knuckles and on Hunasgiriya. A guide also sets the pace and changes the plan if the weather turns." },
+      { type: "h3", text: "What should I bring?" },
+      { type: "p", text: "Shoes with good grip, a rain layer, water, a snack and sun protection. Add leech socks for forest trails in the wet months." },
     ],
   },
   {
@@ -144,7 +179,7 @@ export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 
 export function readingMinutes(post: Post) {
   const words = post.body
-    .map((b) => (b.type === "list" ? b.items.join(" ") : b.type === "image" ? "" : b.text))
+    .map((b) => (b.type === "list" ? b.items.join(" ") : b.type === "table" ? b.rows.flat().join(" ") : b.type === "image" || b.type === "trip" ? "" : b.text))
     .join(" ")
     .split(/\s+/).length;
   return Math.max(1, Math.round(words / 200));

@@ -89,7 +89,7 @@ export function placeLd(place: { id: string; name: string; description: string; 
 }
 
 /** A journal post. */
-export function articleLd(post: { slug: string; title: string; excerpt: string; date: string; author: string; image: string }): Ld {
+export function articleLd(post: { slug: string; title: string; excerpt: string; date: string; updated?: string; author: string; image: string }): Ld {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -98,6 +98,7 @@ export function articleLd(post: { slug: string; title: string; excerpt: string; 
     url: `${site.url}/journal/${post.slug}`,
     image: absolute(post.image),
     datePublished: post.date,
+    dateModified: post.updated ?? post.date,
     author: { "@type": "Organization", name: post.author, url: site.url },
     publisher: { "@id": ORG_ID },
   };

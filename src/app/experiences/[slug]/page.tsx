@@ -16,6 +16,8 @@ import { TripStops } from "@/components/TripStops";
 import { GroupSizeNote, largeGroupTrips } from "@/components/GroupSizeNote";
 import { Carousel } from "@/components/Carousel";
 import { getSeason } from "@/lib/seasons";
+import { sortedPosts } from "@/data/journal";
+import { PostCard } from "@/components/PostCard";
 import { tripSeo } from "@/data/seo";
 import { JsonLd, tripLd } from "@/components/JsonLd";
 
@@ -40,6 +42,7 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
   const trip = getTrip(slug);
   if (!trip) notFound();
 
+  const guides = sortedPosts.filter((p) => p.relatedTrips.includes(trip.slug)).slice(0, 3);
   const season = trip.seasonal ? await getSeason(trip.slug) : null;
   const catalog = await getCatalog();
   const tripCats = tripCategoryMap(catalog);
@@ -230,6 +233,17 @@ export default async function TripPage({ params }: PageProps<"/experiences/[slug
       </div>
 
       <TripReviews trip={trip.slug} title={trip.title} />
+
+      {guides.length > 0 && (
+        <section className="mt-20">
+          <h2 className="display text-3xl text-moss-dark">Read before you go</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {guides.map((p) => (
+              <PostCard key={p.slug} post={p} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="mt-20">

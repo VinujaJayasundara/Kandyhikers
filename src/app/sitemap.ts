@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...trips.map((t) => page(`/experiences/${t.slug}`, 0.9)),
     ...categories.map((c) => page(`/experiences/type/${c.id}`, 0.7)),
     ...places.filter((p) => detailsOf(p)).map((p) => page(`/experiences/place/${p.id}`, 0.7)),
-    ...posts.map((p) => page(`/journal/${p.slug}`, 0.5, "yearly", p.date)),
+    ...posts.map((p) => page(`/journal/${p.slug}`, 0.5, "yearly", p.updated ?? p.date)),
     page("/terms", 0.2, "yearly"),
     page("/cancellation-policy", 0.2, "yearly"),
     page("/privacy", 0.2, "yearly"),

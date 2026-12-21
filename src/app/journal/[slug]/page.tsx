@@ -6,6 +6,7 @@ import { ChevronLeft, Lightbulb } from "lucide-react";
 import { formatDate, getPost, posts, readingMinutes, sortedPosts, type Block } from "@/data/journal";
 import { getTrip, toCard } from "@/data/trips";
 import { ButtonLink, Tag, TripCard } from "@/components/ui";
+import { PhotoCreditLine } from "@/components/PhotoCreditLine";
 import { PostCard } from "@/components/PostCard";
 import { JsonLd, articleLd } from "@/components/JsonLd";
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
   const post = getPost(slug);
   if (!post) return {};
   return {
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     alternates: { canonical: `/journal/${post.slug}` },
     openGraph: { type: "article", publishedTime: post.date, images: [post.image] },
@@ -29,8 +30,42 @@ function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case "h2":
       return <h2 className="display pt-6 text-2xl text-moss-dark sm:text-3xl">{block.text}</h2>;
+    case "h3":
+      return <h3 className="pt-2 font-display text-lg font-bold text-ink">{block.text}</h3>;
     case "p":
       return <p>{block.text}</p>;
+    case "table":
+      return (
+        <div className="overflow-x-auto rounded-2xl bg-card" tabIndex={0} role="region" aria-label="Comparison table">
+          <table className="w-full min-w-[34rem] text-left text-sm">
+            <thead className="bg-moss-dark text-white">
+              <tr>
+                {block.head.map((h) => (
+                  <th key={h} scope="col" className="px-4 py-3 font-semibold">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map(([first, ...rest]) => (
+                <tr key={first} className="border-t border-line">
+                  <th scope="row" className="px-4 py-3 font-semibold text-ink">{first}</th>
+                  {rest.map((c) => (
+                    <td key={c} className="px-4 py-3">{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    case "trip":
+      return (
+        <p>
+          <Link href={`/experiences/${block.slug}`} className="font-semibold text-moss underline underline-offset-4 hover:text-moss-dark">
+            {block.label} →
+          </Link>
+        </p>
+      );
     case "list":
       return (
         <ul className="list-disc space-y-2 pl-5 marker:text-moss">
@@ -53,6 +88,7 @@ function BlockView({ block }: { block: Block }) {
             <Image src={block.src} alt={block.alt} fill sizes="(min-width:768px) 720px, 100vw" className="object-cover" />
           </div>
           {block.caption && <figcaption className="mt-2 text-center text-xs text-muted">{block.caption}</figcaption>}
+          <PhotoCreditLine src={block.src} className="mt-2 text-center" />
         </figure>
       );
   }
@@ -79,7 +115,8 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
         <h1 className="display mt-4 text-4xl text-moss-dark sm:text-5xl">{post.title}</h1>
         <p className="mt-4 text-lg text-muted">{post.excerpt}</p>
         <p className="mt-6 text-sm text-muted">
-          {post.author} · <time dateTime={post.date}>{formatDate(post.date)}</time> · {readingMinutes(post)} min read
+          {post.author} · <time dateTime={post.date}>{formatDate(post.date)}</time>
+          {post.updated && <> · Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></>} · {readingMinutes(post)} min read
         </p>
       </header>
 
@@ -101,7 +138,7 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
             <h2 className="display text-3xl text-moss-dark">Do it with a guide</h2>
             <ButtonLink href="/contact" variant="outline">Ask us about it</ButtonLink>
           </div>
-          <div data-reveal-children className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal-children className={`mt-6 grid gap-4 sm:grid-cols-2 ${trips.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {trips.map((t) => (
               <TripCard key={t.slug} trip={toCard(t)} />
             ))}
