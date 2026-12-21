@@ -11,12 +11,12 @@ export const site = {
   url: siteUrl,
   tagline: "Tailor-made tours in Sri Lanka with an experienced guide",
   description:
-    "Plan your tours in Sri Lanka with an experienced local guide, Subhau Jayasundara: temples, misty mountains, hidden villages and golden beaches, planned around you.",
+    "Plan your tours in Sri Lanka with experienced local guide Major Subahu Jayasundara (Rtd): temples, misty mountains, villages and beaches, planned around you.",
   address: "Kandy, Sri Lanka", // home-based: never put the street address on the site
   phone: "+94 71 429 3251",
   email: "ivorjaysundara@gmail.com",
   whatsapp: "94714293251", // digits only, country code first
-  leadGuide: "Subhau Jayasundara",
+  leadGuide: "Major Subahu Jayasundara (Rtd)",
   // Group sizes we guide, shown on every place and tour page.
   socials: {
     facebook: "https://www.facebook.com/kandy.hikers.2025",

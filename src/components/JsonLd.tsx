@@ -40,7 +40,7 @@ export function organizationLd(): Ld {
       addressCountry: "LK",
     },
     areaServed: { "@type": "Country", name: "Sri Lanka" },
-    founder: { "@type": "Person", name: site.leadGuide, jobTitle: "Lead guide" },
+    founder: { "@type": "Person", name: "Subahu Jayasundara", honorificPrefix: "Major", honorificSuffix: "(Rtd)", jobTitle: "Lead guide" },
     sameAs: Object.values(site.socials),
   };
 }
