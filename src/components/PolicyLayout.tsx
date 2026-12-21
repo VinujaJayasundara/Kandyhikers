@@ -83,8 +83,8 @@ export function PolicyLayout({
             <h2 className="font-display font-bold uppercase text-ink">Questions?</h2>
             <p className="mt-2 text-muted">
               Contact {site.name} at{" "}
-              <a href={`mailto:${site.email}`} className="font-semibold text-moss underline">{site.email}</a>, call{" "}
-              {site.phone}, or write to us at {site.address}.
+              <a href={`mailto:${site.email}`} className="font-semibold text-moss underline">{site.email}</a> or call{" "}
+              {site.phone}. We are based in {site.address}.
             </p>
           </section>
         </article>

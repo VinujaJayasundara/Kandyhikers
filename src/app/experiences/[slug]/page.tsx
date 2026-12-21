@@ -16,6 +16,7 @@ import { TripStops } from "@/components/TripStops";
 import { GroupSizeNote, largeGroupTrips } from "@/components/GroupSizeNote";
 import { Carousel } from "@/components/Carousel";
 import { getSeason } from "@/lib/seasons";
+import { tripSeo } from "@/data/seo";
 import { JsonLd, tripLd } from "@/components/JsonLd";
 
 export function generateStaticParams() {
@@ -27,8 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/experiences/[slug
   const trip = getTrip(slug);
   if (!trip) return {};
   return {
-    title: trip.title,
-    description: trip.summary,
+    title: tripSeo[slug]?.title ?? trip.title,
+    description: tripSeo[slug]?.description ?? trip.summary,
     alternates: { canonical: `/experiences/${trip.slug}` },
     openGraph: { images: [trip.images[0]] },
   };

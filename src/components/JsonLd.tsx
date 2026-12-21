@@ -35,7 +35,6 @@ export function organizationLd(): Ld {
     email: site.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "109 Ampitiya Road",
       addressLocality: "Kandy",
       addressRegion: "Central Province",
       addressCountry: "LK",

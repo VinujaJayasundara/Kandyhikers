@@ -13,9 +13,9 @@ import { StickyMap } from "./StickyMap";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/destinations" },
-  title: "Destinations",
+  title: "Places to Visit in Sri Lanka",
   description:
-    "Where we guide in Sri Lanka: Kandy and the hill country, the Knuckles, Ella, the Cultural Triangle, the south and east coasts, and wild places most travellers never see.",
+    "Where we guide in Sri Lanka: Kandy and the hill country, Knuckles, Ella, the Cultural Triangle, the south and east coasts, and quieter wild places.",
 };
 
 const months = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];

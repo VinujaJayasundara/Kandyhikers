@@ -12,6 +12,7 @@ import { PlaceCard, PlacePlaceholder } from "@/components/PlaceCard";
 import { AddToTrip } from "@/components/planner/AddToTrip";
 import { PhotoCreditLine } from "@/components/PhotoCreditLine";
 import { GroupSizeNote, largeGroupTrips } from "@/components/GroupSizeNote";
+import { placeSeo } from "@/data/seo";
 import { JsonLd, placeLd } from "@/components/JsonLd";
 
 // Places added later in /admin/catalog render on first visit, so this route may block.
@@ -28,8 +29,8 @@ export async function generateMetadata({ params }: PageProps<"/experiences/place
   if (!place) return {};
   const card = toPlaceCard(place);
   return {
-    title: place.name,
-    description: place.blurb,
+    title: placeSeo[id]?.title ?? place.name,
+    description: placeSeo[id]?.description ?? place.blurb,
     alternates: { canonical: `/experiences/place/${place.id}` },
     openGraph: card.image ? { images: [card.image] } : undefined,
   };

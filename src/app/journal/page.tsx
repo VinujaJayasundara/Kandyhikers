@@ -6,7 +6,7 @@ import { PostCard } from "@/components/PostCard";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/journal" },
-  title: "Journal",
+  title: "Sri Lanka Hiking & Travel Journal",
   description: "Trail guides, travel tips and stories from Sri Lanka's hills, temples and wild places.",
 };
 

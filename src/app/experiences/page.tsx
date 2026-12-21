@@ -12,9 +12,9 @@ import { RecentReviews } from "@/components/testimonials/RecentReviews";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/experiences" },
-  title: "Experiences",
+  title: "Sri Lanka Tours, Hikes & Safaris",
   description:
-    "Cultural, eco, community, adventure, safari, beach and hidden experiences across Sri Lanka. Mix any places into one custom trip.",
+    "Choose from hikes, cultural tours, safaris, beaches, waterfalls and village visits across Sri Lanka, and mix any places into one custom trip.",
 };
 
 export default async function ExperiencesPage() {

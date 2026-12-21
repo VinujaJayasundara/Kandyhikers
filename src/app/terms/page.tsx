@@ -17,7 +17,7 @@ export default function TermsPage() {
       title="Booking terms"
       intro={
         <p>
-          These terms apply when you book a guided experience with {site.name}, based at {site.address}. By confirming
+          These terms apply when you book a guided experience with {site.name}, based in {site.address}. By confirming
           a booking you agree to them, so please read them before you book.
         </p>
       }

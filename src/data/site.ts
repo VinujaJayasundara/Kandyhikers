@@ -12,7 +12,7 @@ export const site = {
   tagline: "Tailor-made tours in Sri Lanka with an experienced guide",
   description:
     "Plan your tours in Sri Lanka with an experienced local guide, Subhau Jayasundara: temples, misty mountains, hidden villages and golden beaches, planned around you.",
-  address: "109 Ampitiya Road, Kandy, Sri Lanka",
+  address: "Kandy, Sri Lanka", // home-based: never put the street address on the site
   phone: "+94 71 429 3251",
   email: "ivorjaysundara@gmail.com",
   whatsapp: "94714293251", // digits only, country code first

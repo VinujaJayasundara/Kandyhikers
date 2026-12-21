@@ -11,8 +11,8 @@ import { MapEmbed } from "./MapEmbed";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
-  title: "Contact",
-  description: "Plan your Sri Lanka hike or tour with a certified local guide in Kandy.",
+  title: "Contact a Local Tour Guide in Kandy",
+  description: "Plan your Sri Lanka hike or tour with a certified local guide in Kandy. Message us on WhatsApp, call or email with your dates and interests.",
 };
 
 export default async function ContactPage() {
@@ -27,7 +27,7 @@ export default async function ContactPage() {
     { icon: MessageCircle, label: "WhatsApp", value: site.phone, href: whatsappLink() },
     { icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { icon: MapPin, label: "Office", value: site.address },
+    { icon: MapPin, label: "Based in", value: site.address },
     { icon: Clock, label: "Hours", value: "Every day, 7am – 9pm (Sri Lanka time)" },
   ];
 

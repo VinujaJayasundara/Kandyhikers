@@ -10,7 +10,7 @@ import { guestPhotos } from "@/data/guests";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
-  title: "About",
+  title: "Local Tour & Hiking Guides in Kandy",
   description: `Meet the certified local guides behind ${site.name}, based in Kandy, Sri Lanka.`,
 };
 

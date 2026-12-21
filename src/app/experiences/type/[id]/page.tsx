@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, ChevronLeft } from "lucide-react";
 import { getCatalog, toPlaceCard } from "@/lib/explore";
 import { colorOf, lite, type PlaceCardData } from "@/data/explore";
+import { topicSeo } from "@/data/seo";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { TailorMadeBanner } from "@/components/ui";
 import { TopicPlaces } from "@/components/planner/TopicPlaces";
@@ -18,7 +19,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/experiences/type/[id]">): Promise<Metadata> {
   const { id } = await params;
   const c = (await getCatalog()).categories.find((x) => x.id === id);
-  return c ? { title: c.name, description: c.tagline, alternates: { canonical: `/experiences/type/${c.id}` } } : {};
+  if (!c) return {};
+  return {
+    title: topicSeo[id]?.title ?? c.name,
+    description: topicSeo[id]?.description ?? c.tagline,
+    alternates: { canonical: `/experiences/type/${c.id}` },
+  };
 }
 
 export default async function CategoryPage({ params }: PageProps<"/experiences/type/[id]">) {
