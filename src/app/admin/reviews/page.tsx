@@ -39,9 +39,9 @@ async function Moderation() {
       <div className="mt-6 rounded-[var(--radius-panel)] bg-card p-6 text-sm leading-relaxed text-muted">
         <p className="font-semibold text-ink">Moderation is off.</p>
         <p className="mt-2">
-          New reviews currently go live straight away. To check them first, set an <code>ADMIN_PASSWORD</code>{" "}
+          New reviews go live straight away. To hide or delete them here, set an <code>ADMIN_PASSWORD</code>{" "}
           environment variable (Vercel → Settings → Environment Variables, or <code>.env.local</code> locally) and
-          redeploy. New reviews will then wait here until you approve them.
+          redeploy.
         </p>
       </div>
     );

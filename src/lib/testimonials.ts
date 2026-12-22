@@ -31,10 +31,10 @@ export interface Testimonial {
 }
 
 /**
- * Reviews need an admin's approval when ADMIN_PASSWORD is set (approve them at /admin/reviews).
- * Without it, new reviews show immediately.
+ * New reviews show on the site straight away; an admin can hide or delete them at /admin/reviews.
+ * Set REVIEW_APPROVAL=on to make new reviews wait for approval there instead.
  */
-export const REQUIRE_APPROVAL = Boolean(process.env.ADMIN_PASSWORD);
+export const REQUIRE_APPROVAL = process.env.REVIEW_APPROVAL === "on";
 
 export const TESTIMONIALS_TAG = "testimonials";
 
