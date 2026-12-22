@@ -120,6 +120,10 @@ export const topicSeo: Record<string, Seo> = {
 
 export const placeSeo: Record<string, Seo> = {
   "kandy-nature": { title: "Nature Around Kandy" },
+  ambuluwawa: {
+    title: "Ambuluwawa Tower, Gampola",
+    description: "Visit Ambuluwawa near Kandy with a local guide: a forested peak with a spiral white tower and wide views over the hill country.",
+  },
   sinharaja: { title: "Sinharaja Rainforest" },
   "horton-plains-eco": { title: "Horton Plains Cloud Forest" },
   "horton-plains": { title: "Horton Plains National Park" },

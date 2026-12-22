@@ -414,6 +414,22 @@ export const placeDetails: Record<string, PlaceDetails> = {
     fromKandy: "About 15–20 minutes by road",
     tips: ["Wear leech socks in the wet season", "Go with a guide for the longer trails"],
   },
+  "ambuluwawa": {
+    overview:
+      "Ambuluwawa is a forested mountain above Gampola, about an hour from Kandy, protected as a biodiversity complex. At the summit, around 1,000 m up, stands a tall white tower with a spiral stairway winding up its spire, and a centre where Buddhist, Hindu, Muslim and Christian places of worship stand side by side. From the top you look out over layer after layer of green hills and mountain ranges.",
+    highlights: [
+      "Climbing the spiral stairway of the tower",
+      "Wide views over the central hills and mountain ranges",
+      "Forest and flowering trees on the road up",
+      "Places of worship of four faiths at the summit",
+    ],
+    bestTime: "All year. Go in the morning, before clouds and haze roll in.",
+    fromKandy: "About 1 hour by road, via Gampola",
+    tips: [
+      "The top of the stairway is very narrow and open, so skip the last part if you don't like heights",
+      "Wear shoes with good grip and dress modestly for the places of worship",
+    ],
+  },
   "maha-oya-hot-springs": {
     overview:
       "Near the town of Maha Oya, on the road towards the east coast, seven natural hot springs rise into small stone-lined wells. Each well has a slightly different temperature, and local people come to bathe in the warm water, which is believed to ease aches and pains. It is a short, unusual stop on the way to Ampara or the Vedda village at Pollebedda.",
