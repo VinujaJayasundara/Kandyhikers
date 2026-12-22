@@ -18,7 +18,13 @@ export const PHOTO_MAX_SIDE = 1600;
 export const PHOTO_MAX_BYTES = 25 * 1024 * 1024;
 /** After resizing, a photo is far smaller; this is the server-side ceiling. */
 export const PHOTO_UPLOAD_MAX_BYTES = 5 * 1024 * 1024;
+/** Largest upload (after compression, or the original when the browser can't compress). */
 export const VIDEO_MAX_BYTES = 80 * 1024 * 1024;
+/** Original videos up to this size are accepted when the browser can shrink them first. */
+export const VIDEO_PICK_MAX_BYTES = 600 * 1024 * 1024;
+/** Videos are re-encoded in the browser to this longest side (720p) and bitrate before upload. */
+export const VIDEO_MAX_SIDE = 1280;
+export const VIDEO_BITRATE = 2_000_000;
 export const VIDEO_MAX_SECONDS = 120;
 
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
